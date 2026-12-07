@@ -1,0 +1,78 @@
+{
+  "decision": "CONDITIONAL_CONTROLLED_BENEFIT",
+  "title_preserved": true,
+  "article_modified": false,
+  "source": "review 2(1).docx",
+  "new_contribution": "same-track fuzzy coherence as an additional feature of weak-proposal verifier",
+  "mathematics": "C=max_i min(L_i,R_i), I=min(max_i L_i,max_i R_i), C<=I, D=I-C; C>=alpha iff the alpha-cuts intersect",
+  "primary_budget": 0.01,
+  "rows": [
+    {
+      "domain": "rail_initial",
+      "cap": 461,
+      "baseline_tp": 2739,
+      "baseline_fp": 461,
+      "coherent_tp": 2801,
+      "coherent_fp": 461,
+      "relative_gain": 0.022635998539612956,
+      "fixed_baseline_tp": 3074,
+      "fixed_baseline_fp": 612,
+      "fixed_coherent_tp": 3209,
+      "fixed_coherent_fp": 644
+    },
+    {
+      "domain": "rail_new_masks",
+      "cap": 456,
+      "baseline_tp": 2893,
+      "baseline_fp": 456,
+      "coherent_tp": 3014,
+      "coherent_fp": 456,
+      "relative_gain": 0.041825095057034245,
+      "fixed_baseline_tp": 3267,
+      "fixed_baseline_fp": 610,
+      "fixed_coherent_tp": 3414,
+      "fixed_coherent_fp": 632
+    },
+    {
+      "domain": "rail_static_clutter",
+      "cap": 456,
+      "baseline_tp": 3041,
+      "baseline_fp": 456,
+      "coherent_tp": 3169,
+      "coherent_fp": 456,
+      "relative_gain": 0.04209141729694177,
+      "fixed_baseline_tp": 3222,
+      "fixed_baseline_fp": 519,
+      "fixed_coherent_tp": 3357,
+      "fixed_coherent_fp": 539
+    },
+    {
+      "domain": "independent_artificial",
+      "cap": 112,
+      "baseline_tp": 1024,
+      "baseline_fp": 111,
+      "coherent_tp": 1023,
+      "coherent_fp": 112,
+      "relative_gain": -0.0009765625,
+      "fixed_baseline_tp": 983,
+      "fixed_baseline_fp": 90,
+      "fixed_coherent_tp": 1008,
+      "fixed_coherent_fp": 99
+    }
+  ],
+  "geometry_alternatives": 12,
+  "proposal_verification_alternatives": 9,
+  "source_annotation_commit": "ce1b2cf8434712a28c1fc2757724687c52844cd6",
+  "test_sets": "RailEye3D held-out stations for new verifier, previously inspected dataset; new artificial masks and static clutter; independently generated artificial scenes; actual MOT17 split for exploratory transfer",
+  "fixed_threshold_budget_guarantee": false,
+  "actual_railway_detector_not_tested": true,
+  "real_mot17_same_track_effect": "not confirmed",
+  "artificial_scene_same_track_effect": "essentially no difference at primary matched FP",
+  "frozen_original_B7": true,
+  "workflow_runs": {
+    "geometry": 47887037879,
+    "raw": 47887329391,
+    "rescue": 47887944110,
+    "stress": 47888855090
+  }
+}
