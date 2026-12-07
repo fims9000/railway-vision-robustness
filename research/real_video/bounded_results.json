@@ -1,0 +1,1157 @@
+[
+  {
+    "groups": 10,
+    "candidate_windows": 59,
+    "name_errors": {},
+    "archive": "Freight Rail.zip",
+    "checksum": "md5:33e4bb6f6ee5b4ea3012ec3a178cad5c",
+    "selected_windows": 24,
+    "completed_windows": 24,
+    "groups_completed": 10,
+    "frames": 192,
+    "class_counts": {
+      "truck": 97,
+      "car": 67,
+      "cycle": 55,
+      "person": 156,
+      "people": 4
+    },
+    "shape_types": {},
+    "errors": [],
+    "range_bytes": 143209567,
+    "inference896": 20.338666591999967,
+    "inference1280": 47.956257401000016,
+    "postprocessing_all_variants": 4.61728678299994,
+    "clips": [
+      {
+        "scene": "7.13",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/image/7.13.7_26:3",
+        "role": "tune",
+        "gt": 0,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 9
+      },
+      {
+        "scene": "7.8",
+        "clip": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/2 Weak light/image/7.8.4_5:15",
+        "role": "tune",
+        "gt": 0,
+        "frames": 6,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "8.6",
+        "clip": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/image/8.6.7_28:8",
+        "role": "test",
+        "gt": 17,
+        "frames": 10,
+        "base_tp": 17,
+        "base_fp": 2
+      },
+      {
+        "scene": "7.31",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/1 Strong light/image/7.31.4_28:12",
+        "role": "tune",
+        "gt": 0,
+        "frames": 5,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.11",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/image/7.11.2_23:8",
+        "role": "test",
+        "gt": 0,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 5
+      },
+      {
+        "scene": "7.19",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/image/7.19.9_6:6",
+        "role": "tune",
+        "gt": 0,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "8.3",
+        "clip": "Freight Rail/Dataset_1/Obstacle/5 Single fork/5 Light night/image/8.3.35_0:1",
+        "role": "tune",
+        "gt": 5,
+        "frames": 5,
+        "base_tp": 3,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.28",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/5 Light night/image/7.28.30_26:1",
+        "role": "tune",
+        "gt": 0,
+        "frames": 5,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.12",
+        "clip": "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/5 Light night/image/7.12.16_15:13",
+        "role": "tune",
+        "gt": 16,
+        "frames": 8,
+        "base_tp": 3,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.24",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/1 Strong light/image/7.24.2_15:8",
+        "role": "tune",
+        "gt": 11,
+        "frames": 7,
+        "base_tp": 9,
+        "base_fp": 1
+      },
+      {
+        "scene": "7.13",
+        "clip": "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/2 Weak light/image/7.13.02_1:6",
+        "role": "tune",
+        "gt": 22,
+        "frames": 10,
+        "base_tp": 22,
+        "base_fp": 18
+      },
+      {
+        "scene": "7.8",
+        "clip": "Freight Rail/Dataset_1/Obstacle/5 Single fork/2 Weak light/image/7.8.4_4:8",
+        "role": "tune",
+        "gt": 0,
+        "frames": 6,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "8.6",
+        "clip": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/image/8.6.11_28:3",
+        "role": "test",
+        "gt": 15,
+        "frames": 10,
+        "base_tp": 8,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.31",
+        "clip": "Freight Rail/Dataset_1/Obstacle/5 Single fork/1 Strong light/image/7.31.12_7:9",
+        "role": "tune",
+        "gt": 0,
+        "frames": 6,
+        "base_tp": 0,
+        "base_fp": 7
+      },
+      {
+        "scene": "7.11",
+        "clip": "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/image/7.11.2_11:6",
+        "role": "test",
+        "gt": 14,
+        "frames": 10,
+        "base_tp": 14,
+        "base_fp": 1
+      },
+      {
+        "scene": "7.19",
+        "clip": "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/2 Weak light/image/7.19.11_25:10",
+        "role": "tune",
+        "gt": 10,
+        "frames": 10,
+        "base_tp": 10,
+        "base_fp": 3
+      },
+      {
+        "scene": "7.28",
+        "clip": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/3 Rain/image/7.28.9_3:12",
+        "role": "tune",
+        "gt": 0,
+        "frames": 9,
+        "base_tp": 0,
+        "base_fp": 3
+      },
+      {
+        "scene": "7.12",
+        "clip": "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/5 Light night/image/7.12.16_3:6",
+        "role": "tune",
+        "gt": 10,
+        "frames": 10,
+        "base_tp": 1,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.24",
+        "clip": "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/image/7.24.2_19:9",
+        "role": "tune",
+        "gt": 7,
+        "frames": 5,
+        "base_tp": 7,
+        "base_fp": 11
+      },
+      {
+        "scene": "7.13",
+        "clip": "Freight Rail/Dataset_1/Obstacle/5 Single fork/2 Weak light/image/7.13.2_24:1",
+        "role": "tune",
+        "gt": 0,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "7.8",
+        "clip": "Freight Rail/Dataset_1/Obstacle/1 Single straight/4 Dusk/image/7.8.20_9:15",
+        "role": "tune",
+        "gt": 7,
+        "frames": 6,
+        "base_tp": 5,
+        "base_fp": 11
+      },
+      {
+        "scene": "7.31",
+        "clip": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/image/7.31.11_28:5",
+        "role": "tune",
+        "gt": 0,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 18
+      },
+      {
+        "scene": "7.11",
+        "clip": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/3 Rain/image/7.11.01_0:1",
+        "role": "test",
+        "gt": 9,
+        "frames": 9,
+        "base_tp": 9,
+        "base_fp": 4
+      },
+      {
+        "scene": "7.19",
+        "clip": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/2 Weak light/image/7.19.10_4:3",
+        "role": "tune",
+        "gt": 13,
+        "frames": 5,
+        "base_tp": 9,
+        "base_fp": 7
+      }
+    ]
+  },
+  {
+    "domain": "freight",
+    "base_tp": 48,
+    "base_fp": 12,
+    "gt": 55,
+    "policy": {
+      "0.0": {
+        "method": "raw896",
+        "thresholds": {
+          "raw896": 0.3221834897994995,
+          "raw1280": 0.25693055987358093,
+          "static_residual": 0.13198699521140406,
+          "flow_residual": 0.16020333753061794,
+          "union_conf": 0.415759414434433,
+          "union_residual": 0.16663380014924728
+        },
+        "tune_tp": {
+          "raw896": 70,
+          "raw1280": 69,
+          "static_residual": 70,
+          "flow_residual": 69,
+          "union_conf": 67,
+          "union_residual": 70
+        },
+        "tune_fp": {
+          "raw896": 67,
+          "raw1280": 84,
+          "static_residual": 88,
+          "flow_residual": 80,
+          "union_conf": 68,
+          "union_residual": 84
+        }
+      },
+      "0.01": {
+        "method": "raw896",
+        "thresholds": {
+          "raw896": 0.3221834897994995,
+          "raw1280": 0.25693055987358093,
+          "static_residual": 0.13198699521140406,
+          "flow_residual": 0.16020333753061794,
+          "union_conf": 0.415759414434433,
+          "union_residual": 0.16663380014924728
+        },
+        "tune_tp": {
+          "raw896": 70,
+          "raw1280": 69,
+          "static_residual": 70,
+          "flow_residual": 69,
+          "union_conf": 67,
+          "union_residual": 70
+        },
+        "tune_fp": {
+          "raw896": 67,
+          "raw1280": 84,
+          "static_residual": 88,
+          "flow_residual": 80,
+          "union_conf": 68,
+          "union_residual": 84
+        }
+      },
+      "0.02": {
+        "method": "union_residual",
+        "thresholds": {
+          "raw896": 0.3221834897994995,
+          "raw1280": 0.25693055987358093,
+          "static_residual": 0.12552286931833648,
+          "flow_residual": 0.13198699521140406,
+          "union_conf": 0.415759414434433,
+          "union_residual": 0.14505664575773206
+        },
+        "tune_tp": {
+          "raw896": 70,
+          "raw1280": 69,
+          "static_residual": 71,
+          "flow_residual": 70,
+          "union_conf": 67,
+          "union_residual": 71
+        },
+        "tune_fp": {
+          "raw896": 67,
+          "raw1280": 84,
+          "static_residual": 91,
+          "flow_residual": 90,
+          "union_conf": 68,
+          "union_residual": 90
+        }
+      }
+    },
+    "results": [
+      {
+        "method": "raw896",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.3221834897994995,
+        "tp": 45,
+        "fp": 5,
+        "fn": 10,
+        "delta_tp": -3,
+        "delta_fp": -7,
+        "matched_tp": 45,
+        "matched_fp": 5,
+        "cap": 12
+      },
+      {
+        "method": "raw1280",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.25693055987358093,
+        "tp": 48,
+        "fp": 11,
+        "fn": 7,
+        "delta_tp": 0,
+        "delta_fp": -1,
+        "matched_tp": 48,
+        "matched_fp": 6,
+        "cap": 12
+      },
+      {
+        "method": "static_residual",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.13198699521140406,
+        "tp": 47,
+        "fp": 9,
+        "fn": 8,
+        "delta_tp": -1,
+        "delta_fp": -3,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "cap": 12
+      },
+      {
+        "method": "flow_residual",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.16020333753061794,
+        "tp": 46,
+        "fp": 2,
+        "fn": 9,
+        "delta_tp": -2,
+        "delta_fp": -10,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "cap": 12
+      },
+      {
+        "method": "union_conf",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.415759414434433,
+        "tp": 45,
+        "fp": 5,
+        "fn": 10,
+        "delta_tp": -3,
+        "delta_fp": -7,
+        "matched_tp": 48,
+        "matched_fp": 11,
+        "cap": 12
+      },
+      {
+        "method": "union_residual",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.16663380014924728,
+        "tp": 47,
+        "fp": 5,
+        "fn": 8,
+        "delta_tp": -1,
+        "delta_fp": -7,
+        "matched_tp": 47,
+        "matched_fp": 5,
+        "cap": 12
+      },
+      {
+        "method": "raw896",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.3221834897994995,
+        "tp": 45,
+        "fp": 5,
+        "fn": 10,
+        "delta_tp": -3,
+        "delta_fp": -7,
+        "matched_tp": 45,
+        "matched_fp": 5,
+        "cap": 12
+      },
+      {
+        "method": "raw1280",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.25693055987358093,
+        "tp": 48,
+        "fp": 11,
+        "fn": 7,
+        "delta_tp": 0,
+        "delta_fp": -1,
+        "matched_tp": 48,
+        "matched_fp": 6,
+        "cap": 12
+      },
+      {
+        "method": "static_residual",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.13198699521140406,
+        "tp": 47,
+        "fp": 9,
+        "fn": 8,
+        "delta_tp": -1,
+        "delta_fp": -3,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "cap": 12
+      },
+      {
+        "method": "flow_residual",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.16020333753061794,
+        "tp": 46,
+        "fp": 2,
+        "fn": 9,
+        "delta_tp": -2,
+        "delta_fp": -10,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "cap": 12
+      },
+      {
+        "method": "union_conf",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.415759414434433,
+        "tp": 45,
+        "fp": 5,
+        "fn": 10,
+        "delta_tp": -3,
+        "delta_fp": -7,
+        "matched_tp": 48,
+        "matched_fp": 11,
+        "cap": 12
+      },
+      {
+        "method": "union_residual",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.16663380014924728,
+        "tp": 47,
+        "fp": 5,
+        "fn": 8,
+        "delta_tp": -1,
+        "delta_fp": -7,
+        "matched_tp": 47,
+        "matched_fp": 5,
+        "cap": 12
+      },
+      {
+        "method": "raw896",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.3221834897994995,
+        "tp": 45,
+        "fp": 5,
+        "fn": 10,
+        "delta_tp": -3,
+        "delta_fp": -7,
+        "matched_tp": 45,
+        "matched_fp": 5,
+        "cap": 13
+      },
+      {
+        "method": "raw1280",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.25693055987358093,
+        "tp": 48,
+        "fp": 11,
+        "fn": 7,
+        "delta_tp": 0,
+        "delta_fp": -1,
+        "matched_tp": 48,
+        "matched_fp": 6,
+        "cap": 13
+      },
+      {
+        "method": "static_residual",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.12552286931833648,
+        "tp": 48,
+        "fp": 12,
+        "fn": 7,
+        "delta_tp": 0,
+        "delta_fp": 0,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "cap": 13
+      },
+      {
+        "method": "flow_residual",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.13198699521140406,
+        "tp": 47,
+        "fp": 9,
+        "fn": 8,
+        "delta_tp": -1,
+        "delta_fp": -3,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "cap": 13
+      },
+      {
+        "method": "union_conf",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.415759414434433,
+        "tp": 45,
+        "fp": 5,
+        "fn": 10,
+        "delta_tp": -3,
+        "delta_fp": -7,
+        "matched_tp": 48,
+        "matched_fp": 11,
+        "cap": 13
+      },
+      {
+        "method": "union_residual",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.14505664575773206,
+        "tp": 47,
+        "fp": 10,
+        "fn": 8,
+        "delta_tp": -1,
+        "delta_fp": -2,
+        "matched_tp": 48,
+        "matched_fp": 13,
+        "cap": 13
+      }
+    ],
+    "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  },
+  {
+    "groups": 8,
+    "candidate_windows": 68,
+    "name_errors": {},
+    "archive": "Metro.zip",
+    "checksum": "md5:de7d0cb72f906de5bfe42137c335445d",
+    "selected_windows": 24,
+    "completed_windows": 20,
+    "groups_completed": 7,
+    "frames": 168,
+    "class_counts": {
+      "person": 560,
+      "cube": 279,
+      "pyramid": 96,
+      "car": 136,
+      "sphere": 46
+    },
+    "shape_types": {
+      "rectangle": 1117
+    },
+    "errors": [
+      {
+        "clip": "Metro/Dataset_i/Visible/Obstacle/1 Depot/image/20201112205235114:533",
+        "error": "AssertionError: "
+      },
+      {
+        "clip": "Metro/Dataset_i/Visible/Obstacle/1 Depot/image/20201112205138523:3",
+        "error": "AssertionError: "
+      },
+      {
+        "clip": "Metro/Dataset_i/Visible/Obstacle/1 Depot/image/20201112210132165:79",
+        "error": "AssertionError: "
+      },
+      {
+        "clip": "Metro/Dataset_i/Visible/Obstacle/1 Depot/image/20201112205235114:603",
+        "error": "AssertionError: "
+      }
+    ],
+    "range_bytes": 282265489,
+    "inference896": 17.448073975999932,
+    "inference1280": 41.99618074600011,
+    "postprocessing_all_variants": 5.7765233439999975,
+    "clips": [
+      {
+        "scene": "20210305",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20210305012139:26",
+        "role": "test",
+        "gt": 14,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201120",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201120014118:103",
+        "role": "test",
+        "gt": 30,
+        "frames": 10,
+        "base_tp": 14,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201106",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201106013424:343",
+        "role": "test",
+        "gt": 20,
+        "frames": 10,
+        "base_tp": 13,
+        "base_fp": 10
+      },
+      {
+        "scene": "20201224",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20201224015201191:525",
+        "role": "test",
+        "gt": 42,
+        "frames": 10,
+        "base_tp": 5,
+        "base_fp": 0
+      },
+      {
+        "scene": "20210115",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20210115020430616:31",
+        "role": "test",
+        "gt": 59,
+        "frames": 10,
+        "base_tp": 4,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201113",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201113013847:426",
+        "role": "test",
+        "gt": 10,
+        "frames": 5,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20210226",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20210226014144:33",
+        "role": "test",
+        "gt": 10,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20210305",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20210305012139:54",
+        "role": "test",
+        "gt": 18,
+        "frames": 7,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201120",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201120014118:137",
+        "role": "test",
+        "gt": 30,
+        "frames": 10,
+        "base_tp": 11,
+        "base_fp": 1
+      },
+      {
+        "scene": "20201106",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201106013424:324",
+        "role": "test",
+        "gt": 16,
+        "frames": 8,
+        "base_tp": 5,
+        "base_fp": 5
+      },
+      {
+        "scene": "20201224",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20201224015201191:464",
+        "role": "test",
+        "gt": 36,
+        "frames": 10,
+        "base_tp": 9,
+        "base_fp": 0
+      },
+      {
+        "scene": "20210115",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021011502020435:93",
+        "role": "test",
+        "gt": 60,
+        "frames": 10,
+        "base_tp": 14,
+        "base_fp": 20
+      },
+      {
+        "scene": "20201113",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201113013847:552",
+        "role": "test",
+        "gt": 12,
+        "frames": 6,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20210226",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20210226014144:116",
+        "role": "test",
+        "gt": 10,
+        "frames": 10,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201120",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201120014118:119",
+        "role": "test",
+        "gt": 29,
+        "frames": 10,
+        "base_tp": 7,
+        "base_fp": 1
+      },
+      {
+        "scene": "20201106",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201106013424:270",
+        "role": "test",
+        "gt": 10,
+        "frames": 5,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201224",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/20201224015201191:10",
+        "role": "test",
+        "gt": 15,
+        "frames": 6,
+        "base_tp": 0,
+        "base_fp": 0
+      },
+      {
+        "scene": "20201113",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201113013847:732",
+        "role": "test",
+        "gt": 14,
+        "frames": 7,
+        "base_tp": 4,
+        "base_fp": 3
+      },
+      {
+        "scene": "20201120",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201120014118:148",
+        "role": "test",
+        "gt": 27,
+        "frames": 8,
+        "base_tp": 25,
+        "base_fp": 2
+      },
+      {
+        "scene": "20201106",
+        "clip": "Metro/Dataset_i/Visible/Obstacle/2 Platform/image/20201106013424:293",
+        "role": "test",
+        "gt": 12,
+        "frames": 6,
+        "base_tp": 0,
+        "base_fp": 6
+      }
+    ]
+  },
+  {
+    "domain": "metro",
+    "base_tp": 111,
+    "base_fp": 48,
+    "gt": 474,
+    "policy": {
+      "0.0": {
+        "method": "raw896",
+        "thresholds": {
+          "raw896": 0.3221834897994995,
+          "raw1280": 0.25693055987358093,
+          "static_residual": 0.13198699521140406,
+          "flow_residual": 0.16020333753061794,
+          "union_conf": 0.415759414434433,
+          "union_residual": 0.16663380014924728
+        },
+        "tune_tp": {
+          "raw896": 70,
+          "raw1280": 69,
+          "static_residual": 70,
+          "flow_residual": 69,
+          "union_conf": 67,
+          "union_residual": 70
+        },
+        "tune_fp": {
+          "raw896": 67,
+          "raw1280": 84,
+          "static_residual": 88,
+          "flow_residual": 80,
+          "union_conf": 68,
+          "union_residual": 84
+        }
+      },
+      "0.01": {
+        "method": "raw896",
+        "thresholds": {
+          "raw896": 0.3221834897994995,
+          "raw1280": 0.25693055987358093,
+          "static_residual": 0.13198699521140406,
+          "flow_residual": 0.16020333753061794,
+          "union_conf": 0.415759414434433,
+          "union_residual": 0.16663380014924728
+        },
+        "tune_tp": {
+          "raw896": 70,
+          "raw1280": 69,
+          "static_residual": 70,
+          "flow_residual": 69,
+          "union_conf": 67,
+          "union_residual": 70
+        },
+        "tune_fp": {
+          "raw896": 67,
+          "raw1280": 84,
+          "static_residual": 88,
+          "flow_residual": 80,
+          "union_conf": 68,
+          "union_residual": 84
+        }
+      },
+      "0.02": {
+        "method": "union_residual",
+        "thresholds": {
+          "raw896": 0.3221834897994995,
+          "raw1280": 0.25693055987358093,
+          "static_residual": 0.12552286931833648,
+          "flow_residual": 0.13198699521140406,
+          "union_conf": 0.415759414434433,
+          "union_residual": 0.14505664575773206
+        },
+        "tune_tp": {
+          "raw896": 70,
+          "raw1280": 69,
+          "static_residual": 71,
+          "flow_residual": 70,
+          "union_conf": 67,
+          "union_residual": 71
+        },
+        "tune_fp": {
+          "raw896": 67,
+          "raw1280": 84,
+          "static_residual": 91,
+          "flow_residual": 90,
+          "union_conf": 68,
+          "union_residual": 90
+        }
+      }
+    },
+    "results": [
+      {
+        "method": "raw896",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.3221834897994995,
+        "tp": 74,
+        "fp": 2,
+        "fn": 400,
+        "delta_tp": -37,
+        "delta_fp": -46,
+        "matched_tp": 122,
+        "matched_fp": 48,
+        "cap": 48
+      },
+      {
+        "method": "raw1280",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.25693055987358093,
+        "tp": 109,
+        "fp": 45,
+        "fn": 365,
+        "delta_tp": -2,
+        "delta_fp": -3,
+        "matched_tp": 111,
+        "matched_fp": 45,
+        "cap": 48
+      },
+      {
+        "method": "static_residual",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.13198699521140406,
+        "tp": 120,
+        "fp": 52,
+        "fn": 354,
+        "delta_tp": 9,
+        "delta_fp": 4,
+        "matched_tp": 117,
+        "matched_fp": 47,
+        "cap": 48
+      },
+      {
+        "method": "flow_residual",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.16020333753061794,
+        "tp": 114,
+        "fp": 44,
+        "fn": 360,
+        "delta_tp": 3,
+        "delta_fp": -4,
+        "matched_tp": 118,
+        "matched_fp": 47,
+        "cap": 48
+      },
+      {
+        "method": "union_conf",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.415759414434433,
+        "tp": 87,
+        "fp": 20,
+        "fn": 387,
+        "delta_tp": -24,
+        "delta_fp": -28,
+        "matched_tp": 107,
+        "matched_fp": 46,
+        "cap": 48
+      },
+      {
+        "method": "union_residual",
+        "budget": 0,
+        "selected": "raw896",
+        "threshold": 0.16663380014924728,
+        "tp": 116,
+        "fp": 44,
+        "fn": 358,
+        "delta_tp": 5,
+        "delta_fp": -4,
+        "matched_tp": 119,
+        "matched_fp": 47,
+        "cap": 48
+      },
+      {
+        "method": "raw896",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.3221834897994995,
+        "tp": 74,
+        "fp": 2,
+        "fn": 400,
+        "delta_tp": -37,
+        "delta_fp": -46,
+        "matched_tp": 126,
+        "matched_fp": 49,
+        "cap": 49
+      },
+      {
+        "method": "raw1280",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.25693055987358093,
+        "tp": 109,
+        "fp": 45,
+        "fn": 365,
+        "delta_tp": -2,
+        "delta_fp": -3,
+        "matched_tp": 113,
+        "matched_fp": 49,
+        "cap": 49
+      },
+      {
+        "method": "static_residual",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.13198699521140406,
+        "tp": 120,
+        "fp": 52,
+        "fn": 354,
+        "delta_tp": 9,
+        "delta_fp": 4,
+        "matched_tp": 119,
+        "matched_fp": 49,
+        "cap": 49
+      },
+      {
+        "method": "flow_residual",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.16020333753061794,
+        "tp": 114,
+        "fp": 44,
+        "fn": 360,
+        "delta_tp": 3,
+        "delta_fp": -4,
+        "matched_tp": 119,
+        "matched_fp": 49,
+        "cap": 49
+      },
+      {
+        "method": "union_conf",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.415759414434433,
+        "tp": 87,
+        "fp": 20,
+        "fn": 387,
+        "delta_tp": -24,
+        "delta_fp": -28,
+        "matched_tp": 108,
+        "matched_fp": 49,
+        "cap": 49
+      },
+      {
+        "method": "union_residual",
+        "budget": 0.01,
+        "selected": "raw896",
+        "threshold": 0.16663380014924728,
+        "tp": 116,
+        "fp": 44,
+        "fn": 358,
+        "delta_tp": 5,
+        "delta_fp": -4,
+        "matched_tp": 119,
+        "matched_fp": 47,
+        "cap": 49
+      },
+      {
+        "method": "raw896",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.3221834897994995,
+        "tp": 74,
+        "fp": 2,
+        "fn": 400,
+        "delta_tp": -37,
+        "delta_fp": -46,
+        "matched_tp": 127,
+        "matched_fp": 50,
+        "cap": 51
+      },
+      {
+        "method": "raw1280",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.25693055987358093,
+        "tp": 109,
+        "fp": 45,
+        "fn": 365,
+        "delta_tp": -2,
+        "delta_fp": -3,
+        "matched_tp": 114,
+        "matched_fp": 50,
+        "cap": 51
+      },
+      {
+        "method": "static_residual",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.12552286931833648,
+        "tp": 123,
+        "fp": 54,
+        "fn": 351,
+        "delta_tp": 12,
+        "delta_fp": 6,
+        "matched_tp": 120,
+        "matched_fp": 50,
+        "cap": 51
+      },
+      {
+        "method": "flow_residual",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.13198699521140406,
+        "tp": 120,
+        "fp": 52,
+        "fn": 354,
+        "delta_tp": 9,
+        "delta_fp": 4,
+        "matched_tp": 119,
+        "matched_fp": 49,
+        "cap": 51
+      },
+      {
+        "method": "union_conf",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.415759414434433,
+        "tp": 87,
+        "fp": 20,
+        "fn": 387,
+        "delta_tp": -24,
+        "delta_fp": -28,
+        "matched_tp": 108,
+        "matched_fp": 49,
+        "cap": 51
+      },
+      {
+        "method": "union_residual",
+        "budget": 0.02,
+        "selected": "union_residual",
+        "threshold": 0.14505664575773206,
+        "tp": 119,
+        "fp": 48,
+        "fn": 355,
+        "delta_tp": 8,
+        "delta_fp": 0,
+        "matched_tp": 119,
+        "matched_fp": 47,
+        "cap": 51
+      }
+    ],
+    "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+  }
+]
