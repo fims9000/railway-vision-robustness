@@ -11,7 +11,8 @@ RADIUS=2
 def gray(im):
     h,w=im.shape[:2];s=min(1.,MAX_W/w)
     g=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
-    return cv2.resize(g,(max(1,round(w*s)),max(1,round(h*s))),s
+    size=(max(1,round(w*s)),max(1,round(h*s)))
+    return cv2.resize(g,size),s
 
 def optical_pair(a,b):
     # Dense DIS optical flow; pairs at both time directions.
