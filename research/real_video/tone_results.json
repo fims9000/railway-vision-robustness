@@ -1,0 +1,978 @@
+[
+  [
+    {
+      "archive": "Freight Rail.zip",
+      "selected": 91,
+      "completed": 91,
+      "errors": [],
+      "classes": {},
+      "range_bytes": 65406424,
+      "groups": [
+        "F:7.11",
+        "F:7.12",
+        "F:7.13",
+        "F:7.19",
+        "F:7.24",
+        "F:7.8",
+        "F:8.3",
+        "F:8.6"
+      ],
+      "roles": {
+        "test": 25,
+        "tune": 20,
+        "fit": 46
+      }
+    },
+    {
+      "archive": "Metro.zip",
+      "selected": 84,
+      "completed": 84,
+      "errors": [],
+      "classes": {
+        "person": 310,
+        "cube": 172,
+        "pyramid": 60,
+        "sphere": 32
+      },
+      "range_bytes": 130709008,
+      "groups": [
+        "M:20201106",
+        "M:20201113",
+        "M:20201120",
+        "M:20201224",
+        "M:20210115",
+        "M:20210226",
+        "M:20210305"
+      ],
+      "roles": {
+        "tune": 24,
+        "test": 24,
+        "fit": 36
+      }
+    }
+  ],
+  {
+    "domain": "all",
+    "base_tp": 45,
+    "base_fp": 10,
+    "gt": 76,
+    "test_frames": 49,
+    "policy": {
+      "0.0": {
+        "method": "head",
+        "thresholds": {
+          "raw": 0.27402663230895996,
+          "gamma": 0.2669169306755066,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.31901228427886963
+        },
+        "tune_counts": {
+          "raw": [
+            32,
+            21
+          ],
+          "gamma": [
+            33,
+            23
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            41,
+            22
+          ]
+        }
+      },
+      "0.01": {
+        "method": "head",
+        "thresholds": {
+          "raw": 0.27402663230895996,
+          "gamma": 0.2669169306755066,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.31901228427886963
+        },
+        "tune_counts": {
+          "raw": [
+            32,
+            21
+          ],
+          "gamma": [
+            33,
+            23
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            41,
+            22
+          ]
+        }
+      },
+      "0.02": {
+        "method": "larger",
+        "thresholds": {
+          "raw": 0.2410818189382553,
+          "gamma": 0.2522713840007782,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.30760088562965393
+        },
+        "tune_counts": {
+          "raw": [
+            33,
+            24
+          ],
+          "gamma": [
+            35,
+            24
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            42,
+            24
+          ]
+        }
+      }
+    },
+    "results": [
+      {
+        "method": "raw",
+        "budget": 0,
+        "threshold": 0.27402663230895996,
+        "tp": 45,
+        "fp": 9,
+        "fn": 31,
+        "matched_tp": 45,
+        "matched_fp": 9,
+        "cap": 10,
+        "proposal_ceiling": 56
+      },
+      {
+        "method": "gamma",
+        "budget": 0,
+        "threshold": 0.2669169306755066,
+        "tp": 45,
+        "fp": 15,
+        "fn": 31,
+        "matched_tp": 44,
+        "matched_fp": 6,
+        "cap": 10,
+        "proposal_ceiling": 57
+      },
+      {
+        "method": "tone",
+        "budget": 0,
+        "threshold": 0.32449477910995483,
+        "tp": 45,
+        "fp": 9,
+        "fn": 31,
+        "matched_tp": 45,
+        "matched_fp": 5,
+        "cap": 10,
+        "proposal_ceiling": 55
+      },
+      {
+        "method": "head",
+        "budget": 0,
+        "threshold": 0.44736894965171814,
+        "tp": 39,
+        "fp": 4,
+        "fn": 37,
+        "matched_tp": 46,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 69
+      },
+      {
+        "method": "larger",
+        "budget": 0,
+        "threshold": 0.31901228427886963,
+        "tp": 45,
+        "fp": 13,
+        "fn": 31,
+        "matched_tp": 43,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 56
+      },
+      {
+        "method": "raw",
+        "budget": 0.01,
+        "threshold": 0.27402663230895996,
+        "tp": 45,
+        "fp": 9,
+        "fn": 31,
+        "matched_tp": 45,
+        "matched_fp": 9,
+        "cap": 10,
+        "proposal_ceiling": 56
+      },
+      {
+        "method": "gamma",
+        "budget": 0.01,
+        "threshold": 0.2669169306755066,
+        "tp": 45,
+        "fp": 15,
+        "fn": 31,
+        "matched_tp": 44,
+        "matched_fp": 6,
+        "cap": 10,
+        "proposal_ceiling": 57
+      },
+      {
+        "method": "tone",
+        "budget": 0.01,
+        "threshold": 0.32449477910995483,
+        "tp": 45,
+        "fp": 9,
+        "fn": 31,
+        "matched_tp": 45,
+        "matched_fp": 5,
+        "cap": 10,
+        "proposal_ceiling": 55
+      },
+      {
+        "method": "head",
+        "budget": 0.01,
+        "threshold": 0.44736894965171814,
+        "tp": 39,
+        "fp": 4,
+        "fn": 37,
+        "matched_tp": 46,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 69
+      },
+      {
+        "method": "larger",
+        "budget": 0.01,
+        "threshold": 0.31901228427886963,
+        "tp": 45,
+        "fp": 13,
+        "fn": 31,
+        "matched_tp": 43,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 56
+      },
+      {
+        "method": "raw",
+        "budget": 0.02,
+        "threshold": 0.2410818189382553,
+        "tp": 45,
+        "fp": 14,
+        "fn": 31,
+        "matched_tp": 45,
+        "matched_fp": 9,
+        "cap": 11,
+        "proposal_ceiling": 56
+      },
+      {
+        "method": "gamma",
+        "budget": 0.02,
+        "threshold": 0.2522713840007782,
+        "tp": 45,
+        "fp": 18,
+        "fn": 31,
+        "matched_tp": 44,
+        "matched_fp": 6,
+        "cap": 11,
+        "proposal_ceiling": 57
+      },
+      {
+        "method": "tone",
+        "budget": 0.02,
+        "threshold": 0.32449477910995483,
+        "tp": 45,
+        "fp": 9,
+        "fn": 31,
+        "matched_tp": 45,
+        "matched_fp": 5,
+        "cap": 11,
+        "proposal_ceiling": 55
+      },
+      {
+        "method": "head",
+        "budget": 0.02,
+        "threshold": 0.44736894965171814,
+        "tp": 39,
+        "fp": 4,
+        "fn": 37,
+        "matched_tp": 49,
+        "matched_fp": 11,
+        "cap": 11,
+        "proposal_ceiling": 69
+      },
+      {
+        "method": "larger",
+        "budget": 0.02,
+        "threshold": 0.30760088562965393,
+        "tp": 46,
+        "fp": 14,
+        "fn": 30,
+        "matched_tp": 44,
+        "matched_fp": 11,
+        "cap": 11,
+        "proposal_ceiling": 56
+      }
+    ]
+  },
+  {
+    "domain": "F",
+    "base_tp": 39,
+    "base_fp": 10,
+    "gt": 41,
+    "test_frames": 25,
+    "policy": {
+      "0.0": {
+        "method": "head",
+        "thresholds": {
+          "raw": 0.27402663230895996,
+          "gamma": 0.2669169306755066,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.31901228427886963
+        },
+        "tune_counts": {
+          "raw": [
+            32,
+            21
+          ],
+          "gamma": [
+            33,
+            23
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            41,
+            22
+          ]
+        }
+      },
+      "0.01": {
+        "method": "head",
+        "thresholds": {
+          "raw": 0.27402663230895996,
+          "gamma": 0.2669169306755066,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.31901228427886963
+        },
+        "tune_counts": {
+          "raw": [
+            32,
+            21
+          ],
+          "gamma": [
+            33,
+            23
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            41,
+            22
+          ]
+        }
+      },
+      "0.02": {
+        "method": "larger",
+        "thresholds": {
+          "raw": 0.2410818189382553,
+          "gamma": 0.2522713840007782,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.30760088562965393
+        },
+        "tune_counts": {
+          "raw": [
+            33,
+            24
+          ],
+          "gamma": [
+            35,
+            24
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            42,
+            24
+          ]
+        }
+      }
+    },
+    "results": [
+      {
+        "method": "raw",
+        "budget": 0,
+        "threshold": 0.27402663230895996,
+        "tp": 39,
+        "fp": 9,
+        "fn": 2,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "gamma",
+        "budget": 0,
+        "threshold": 0.2669169306755066,
+        "tp": 40,
+        "fp": 15,
+        "fn": 1,
+        "matched_tp": 40,
+        "matched_fp": 4,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "tone",
+        "budget": 0,
+        "threshold": 0.32449477910995483,
+        "tp": 40,
+        "fp": 9,
+        "fn": 1,
+        "matched_tp": 40,
+        "matched_fp": 5,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "head",
+        "budget": 0,
+        "threshold": 0.44736894965171814,
+        "tp": 29,
+        "fp": 1,
+        "fn": 12,
+        "matched_tp": 34,
+        "matched_fp": 7,
+        "cap": 10,
+        "proposal_ceiling": 38
+      },
+      {
+        "method": "larger",
+        "budget": 0,
+        "threshold": 0.31901228427886963,
+        "tp": 40,
+        "fp": 13,
+        "fn": 1,
+        "matched_tp": 39,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "raw",
+        "budget": 0.01,
+        "threshold": 0.27402663230895996,
+        "tp": 39,
+        "fp": 9,
+        "fn": 2,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "gamma",
+        "budget": 0.01,
+        "threshold": 0.2669169306755066,
+        "tp": 40,
+        "fp": 15,
+        "fn": 1,
+        "matched_tp": 40,
+        "matched_fp": 4,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "tone",
+        "budget": 0.01,
+        "threshold": 0.32449477910995483,
+        "tp": 40,
+        "fp": 9,
+        "fn": 1,
+        "matched_tp": 40,
+        "matched_fp": 5,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "head",
+        "budget": 0.01,
+        "threshold": 0.44736894965171814,
+        "tp": 29,
+        "fp": 1,
+        "fn": 12,
+        "matched_tp": 34,
+        "matched_fp": 7,
+        "cap": 10,
+        "proposal_ceiling": 38
+      },
+      {
+        "method": "larger",
+        "budget": 0.01,
+        "threshold": 0.31901228427886963,
+        "tp": 40,
+        "fp": 13,
+        "fn": 1,
+        "matched_tp": 39,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "raw",
+        "budget": 0.02,
+        "threshold": 0.2410818189382553,
+        "tp": 39,
+        "fp": 14,
+        "fn": 2,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "gamma",
+        "budget": 0.02,
+        "threshold": 0.2522713840007782,
+        "tp": 40,
+        "fp": 18,
+        "fn": 1,
+        "matched_tp": 40,
+        "matched_fp": 4,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "tone",
+        "budget": 0.02,
+        "threshold": 0.32449477910995483,
+        "tp": 40,
+        "fp": 9,
+        "fn": 1,
+        "matched_tp": 40,
+        "matched_fp": 5,
+        "cap": 10,
+        "proposal_ceiling": 41
+      },
+      {
+        "method": "head",
+        "budget": 0.02,
+        "threshold": 0.44736894965171814,
+        "tp": 29,
+        "fp": 1,
+        "fn": 12,
+        "matched_tp": 34,
+        "matched_fp": 7,
+        "cap": 10,
+        "proposal_ceiling": 38
+      },
+      {
+        "method": "larger",
+        "budget": 0.02,
+        "threshold": 0.30760088562965393,
+        "tp": 40,
+        "fp": 14,
+        "fn": 1,
+        "matched_tp": 39,
+        "matched_fp": 10,
+        "cap": 10,
+        "proposal_ceiling": 41
+      }
+    ]
+  },
+  {
+    "domain": "M",
+    "base_tp": 6,
+    "base_fp": 0,
+    "gt": 35,
+    "test_frames": 24,
+    "policy": {
+      "0.0": {
+        "method": "head",
+        "thresholds": {
+          "raw": 0.27402663230895996,
+          "gamma": 0.2669169306755066,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.31901228427886963
+        },
+        "tune_counts": {
+          "raw": [
+            32,
+            21
+          ],
+          "gamma": [
+            33,
+            23
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            41,
+            22
+          ]
+        }
+      },
+      "0.01": {
+        "method": "head",
+        "thresholds": {
+          "raw": 0.27402663230895996,
+          "gamma": 0.2669169306755066,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.31901228427886963
+        },
+        "tune_counts": {
+          "raw": [
+            32,
+            21
+          ],
+          "gamma": [
+            33,
+            23
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            41,
+            22
+          ]
+        }
+      },
+      "0.02": {
+        "method": "larger",
+        "thresholds": {
+          "raw": 0.2410818189382553,
+          "gamma": 0.2522713840007782,
+          "tone": 0.32449477910995483,
+          "head": 0.44736894965171814,
+          "larger": 0.30760088562965393
+        },
+        "tune_counts": {
+          "raw": [
+            33,
+            24
+          ],
+          "gamma": [
+            35,
+            24
+          ],
+          "tone": [
+            32,
+            20
+          ],
+          "head": [
+            41,
+            20
+          ],
+          "larger": [
+            42,
+            24
+          ]
+        }
+      }
+    },
+    "results": [
+      {
+        "method": "raw",
+        "budget": 0,
+        "threshold": 0.27402663230895996,
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 15
+      },
+      {
+        "method": "gamma",
+        "budget": 0,
+        "threshold": 0.2669169306755066,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 16
+      },
+      {
+        "method": "tone",
+        "budget": 0,
+        "threshold": 0.32449477910995483,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 8,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 14
+      },
+      {
+        "method": "head",
+        "budget": 0,
+        "threshold": 0.44736894965171814,
+        "tp": 10,
+        "fp": 3,
+        "fn": 25,
+        "matched_tp": 6,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 31
+      },
+      {
+        "method": "larger",
+        "budget": 0,
+        "threshold": 0.31901228427886963,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 15
+      },
+      {
+        "method": "raw",
+        "budget": 0.01,
+        "threshold": 0.27402663230895996,
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 15
+      },
+      {
+        "method": "gamma",
+        "budget": 0.01,
+        "threshold": 0.2669169306755066,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 16
+      },
+      {
+        "method": "tone",
+        "budget": 0.01,
+        "threshold": 0.32449477910995483,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 8,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 14
+      },
+      {
+        "method": "head",
+        "budget": 0.01,
+        "threshold": 0.44736894965171814,
+        "tp": 10,
+        "fp": 3,
+        "fn": 25,
+        "matched_tp": 6,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 31
+      },
+      {
+        "method": "larger",
+        "budget": 0.01,
+        "threshold": 0.31901228427886963,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 15
+      },
+      {
+        "method": "raw",
+        "budget": 0.02,
+        "threshold": 0.2410818189382553,
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 15
+      },
+      {
+        "method": "gamma",
+        "budget": 0.02,
+        "threshold": 0.2522713840007782,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 16
+      },
+      {
+        "method": "tone",
+        "budget": 0.02,
+        "threshold": 0.32449477910995483,
+        "tp": 5,
+        "fp": 0,
+        "fn": 30,
+        "matched_tp": 8,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 14
+      },
+      {
+        "method": "head",
+        "budget": 0.02,
+        "threshold": 0.44736894965171814,
+        "tp": 10,
+        "fp": 3,
+        "fn": 25,
+        "matched_tp": 6,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 31
+      },
+      {
+        "method": "larger",
+        "budget": 0.02,
+        "threshold": 0.30760088562965393,
+        "tp": 6,
+        "fp": 0,
+        "fn": 29,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "cap": 0,
+        "proposal_ceiling": 15
+      }
+    ]
+  },
+  {
+    "train": {
+      "kind": "tone",
+      "epochs": 4,
+      "trainable": 12,
+      "losses": [
+        7.172931330544608,
+        7.116123154049828,
+        7.153792131514776,
+        8.586952300298782
+      ],
+      "parameter_delta_l2": 3.498791456222534,
+      "seconds": 46.068133940999985
+    },
+    "head": {
+      "kind": "head",
+      "epochs": 4,
+      "trainable": 897664,
+      "losses": [
+        5.037433249609811,
+        3.7105330512637185,
+        3.265635955901373,
+        2.760824788184393
+      ],
+      "parameter_delta_l2": 0.9209381937980652,
+      "seconds": 26.365438679999983
+    },
+    "tone_weights": [
+      [
+        1.320356011390686,
+        -1.0394318103790283,
+        1.2755995988845825
+      ],
+      [
+        0.2453908920288086,
+        -0.3951888382434845,
+        0.1317613273859024
+      ],
+      [
+        -1.271889567375183,
+        1.0621408224105835,
+        -1.2290562391281128
+      ],
+      [
+        -1.0541067123413086,
+        1.1377639770507812,
+        -0.9459395408630371
+      ]
+    ],
+    "timing": {
+      "raw": 13.04981575499994,
+      "gamma": 13.64284077799988,
+      "tone": 17.139024270999926,
+      "head": 12.996256402999961,
+      "larger": 33.40265715899977
+    },
+    "base_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "larger_sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "train_frames": 82,
+    "eval_frames": 93,
+    "seconds": 300.698964764,
+    "scope": "exploratory previously inspected MRSI source groups, new small Metro filename-hash sample; no independent railway validation or safety claim"
+  }
+]
