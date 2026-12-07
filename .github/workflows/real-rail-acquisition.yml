@@ -1,0 +1,23 @@
+name: Real railway data acquisition audit (separate development protocol)
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/acquire_rail.py', '.github/workflows/real-rail-acquisition.yml']
+permissions:
+  contents: read
+jobs:
+  acquisition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python research/real_video/acquire_rail.py --output rail_audit --scratch "$RUNNER_TEMP/railgoerl24"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-rail-acquisition-audit
+          path: rail_audit/
+          if-no-files-found: warn
