@@ -1,0 +1,1570 @@
+{
+  "source": "https://zenodo.org/api/records/5732905",
+  "scope": "public metadata and byte-range ZIP inventory; no images or GT rows exported",
+  "license": {
+    "id": "cc-by-4.0"
+  },
+  "access": "open",
+  "archives": [
+    {
+      "name": "Freight Rail.zip",
+      "size": 13067759513,
+      "files": 23998,
+      "extensions": {
+        ".png": 23046,
+        ".xml": 952
+      },
+      "image_dirs": [
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/2 Weak light/image",
+          1348
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/2 Weak light/image",
+          1082
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/2 Weak light/image",
+          1063
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/2 Weak light/image",
+          847
+        ],
+        [
+          "Freight Rail/Dataset_11/image",
+          780
+        ],
+        [
+          "Freight Rail/Dataset_11/label",
+          780
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/6 Dark night/image",
+          779
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/2 Weak light/image",
+          731
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/3 Rain/image",
+          662
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/1 Strong light/image",
+          654
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/5 Light night/image",
+          627
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/3 Rain/image",
+          627
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/3 Rain/image",
+          581
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/3 Rain/image",
+          574
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/2 Weak light/image",
+          567
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/5 Light night/image",
+          517
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/2 Weak light/image",
+          506
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/4 Dusk/image",
+          491
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/4 Dusk/image",
+          483
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/3 Rain/image",
+          457
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/5 Light night/image",
+          369
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/5 Light night/image",
+          367
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/5 Light night/image",
+          366
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/1 Strong light/image",
+          343
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/3 Rain/image",
+          304
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/5 Light night/image",
+          304
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/1 Strong light/image",
+          293
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/2 Weak light/image",
+          290
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/4 Dusk/image",
+          290
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/2 Weak light/label",
+          284
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/1 Strong light/image",
+          279
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/3 Rain/image",
+          259
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/1 Strong light/image",
+          231
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/2 Weak light/label",
+          231
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/3 Rain/label",
+          222
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/2 Weak light/label",
+          215
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/2 Weak light/label",
+          186
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/2 Weak light/image",
+          182
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/4 Dusk/image",
+          177
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/4 Dusk/image",
+          177
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/3 Rain/label",
+          159
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/5 Light night/image",
+          159
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/image",
+          153
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/1 Strong light/label",
+          146
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/1 Strong light/image",
+          142
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/5 Light night/image",
+          140
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/3 Rain/label",
+          131
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/6 Dark night/image",
+          130
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/2 Weak light/label",
+          127
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/2 Weak light/label",
+          126
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/4 Dusk/label",
+          125
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/6 Dark night/image",
+          125
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/image",
+          115
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/3 Rain/label",
+          108
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/2 Weak light/image",
+          101
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/5 Light night/label",
+          99
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/4 Dusk/label",
+          99
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/4 Dusk/image",
+          93
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/1 Strong light/label",
+          90
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/6 Dark night/image",
+          80
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/image",
+          77
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/4 Dusk/label",
+          75
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/1 Strong light/label",
+          71
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/6 Dark night/label",
+          69
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/1 Strong light/label",
+          60
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/5 Light night/label",
+          60
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/1 Strong light/label",
+          59
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/3 Rain/label",
+          56
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/1 Strong light/image",
+          50
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/3 Rain/label",
+          49
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/2 Multiple straights/4 Dusk/label",
+          46
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/4 Dusk/label",
+          40
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/3 Rain/image",
+          31
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/3 Rain/image",
+          30
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/5 Light night/label",
+          30
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/1 Strong light/image",
+          27
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/1 Strong light/label",
+          27
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/4 Dusk/image",
+          25
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/6 Dark night/image",
+          20
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/6 Dark night/image",
+          20
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/6 Dark night/label",
+          15
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/5 Light night/label",
+          14
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/5 Light night/label",
+          14
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/6 Dark night/label",
+          14
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/3 Rain/image",
+          12
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/4 Dusk/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/1 Strong light/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/6 Dark night/label",
+          8
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/3 Rain/image",
+          7
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/4 Dusk/image",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/5 Light night/image",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/5 Light night/image",
+          5
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/6 Dark night/label",
+          5
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/5 Light night/label",
+          4
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/4 Dusk/label",
+          4
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/6 Dark night/label",
+          4
+        ]
+      ],
+      "label_dirs": [
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/label",
+          153
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/3 Rain/label",
+          100
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/label",
+          96
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/5 Light night/label",
+          89
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/2 Weak light/label",
+          80
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/2 Weak light/label",
+          74
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label",
+          70
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/2 Weak light/label",
+          56
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/1 Strong light/label",
+          50
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/2 Weak light/label",
+          42
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/3 Rain/label",
+          31
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/1 Strong light/label",
+          23
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/4 Dusk/label",
+          19
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/3 Rain/label",
+          12
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/4 Dusk/label",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/1 Strong light/label",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/3 Rain/label",
+          7
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/4 Dusk/label",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/5 Light night/label",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/5 Light night/label",
+          5
+        ]
+      ],
+      "label_examples": [
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/7.24.2_19_10.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/7.24.2_19_11.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/7.24.2_19_12.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/7.24.2_19_13.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/7.24.2_19_9.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/8.6.2_27_1.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/8.6.2_27_2.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/8.6.2_27_3.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/8.6.4_16_1.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/8.6.4_16_2.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/8.6.4_16_3.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_1.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_10.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_11.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_12.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_13.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_14.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_15.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_16.xml",
+        "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_17.xml"
+      ],
+      "schemas": [
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/label/7.24.2_19_10.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "cycle",
+            "people"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/label/7.11.2_11_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/1 Single straight/3 Rain/label/7.28.13_4_4.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "cycle"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/1 Single straight/4 Dusk/label/7.8.20_9_15.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/2 Weak light/label/7.13.02_0_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/5 Light night/label/7.12.16_15_13.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/1 Strong light/label/7.24.2_13_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/label/7.11.2_23_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "car"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/3 Rain/label/7.28.11_18_14.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "cycle"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/4 Dusk/label/7.8.20_17_13.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/5 Light night/label/7.28.30_25_20.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "truck"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/label/7.24.2_12_18.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/2 Weak light/label/7.11.3_29_10.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "truck"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/3 Rain/label/7.11.01_0_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/4 Dusk/label/8.3.32_25_10.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "truck"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/5 Single fork/1 Strong light/label/7.31.10_24_10.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "cycle"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/5 Single fork/2 Weak light/label/7.11.6_0_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "truck"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/5 Single fork/3 Rain/label/7.12.13_2_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/5 Single fork/5 Light night/label/8.3.35_0_1.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/1 Strong light/label/7.31.3_25_18.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "car"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        },
+        {
+          "path": "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/2 Weak light/label/7.11.2_12_11.xml",
+          "format": ".xml",
+          "root": "annotation",
+          "classes": [
+            "car",
+            "person"
+          ],
+          "tags": [
+            "annotation",
+            "bndbox",
+            "database",
+            "depth",
+            "difficult",
+            "filename",
+            "folder",
+            "height",
+            "name",
+            "object",
+            "path",
+            "pose",
+            "segmented",
+            "size",
+            "source",
+            "truncated",
+            "width",
+            "xmax",
+            "xmin",
+            "ymax",
+            "ymin"
+          ]
+        }
+      ],
+      "paired_names_by_image_dir": [
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/2 Weak light/image",
+          153
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/3 Rain/image",
+          100
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/1 Strong light/image",
+          96
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/1 Strong light/image",
+          94
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/5 Light night/image",
+          89
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/2 Weak light/image",
+          89
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/2 Weak light/image",
+          80
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/2 Weak light/image",
+          80
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/2 Multiple straights/2 Weak light/image",
+          74
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/2 Weak light/image",
+          70
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/2 Weak light/image",
+          57
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/2 Weak light/image",
+          56
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/2 Weak light/image",
+          56
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/1 Strong light/image",
+          50
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/1 Strong light/image",
+          47
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/2 Weak light/image",
+          42
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/2 Weak light/image",
+          42
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/3 Rain/image",
+          32
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/3 Rain/image",
+          31
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/3 Rain/image",
+          30
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/1 Strong light/image",
+          23
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/1 Strong light/image",
+          23
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/4 Small curvature curve/4 Dusk/image",
+          19
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/4 Small curvature curve/4 Dusk/image",
+          18
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/3 Rain/image",
+          12
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/1 Strong light/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/4 Dusk/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/6 Multiple forks/1 Strong light/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/1 Strong light/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/3 Rain/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/4 Dusk/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/6 Multiple forks/1 Strong light/image",
+          11
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/3 Rain/image",
+          7
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/1 Single straight/4 Dusk/image",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/3 Large curvature curve/5 Light night/image",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/1 Single straight/4 Dusk/image",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/3 Large curvature curve/5 Light night/image",
+          6
+        ],
+        [
+          "Freight Rail/Dataset_1/Obstacle/5 Single fork/5 Light night/image",
+          5
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/5 Light night/image",
+          5
+        ],
+        [
+          "Freight Rail/Dataset_1/Track area/5 Single fork/3 Rain/image",
+          4
+        ]
+      ],
+      "range_bytes": 4233553,
+      "status": "LISTED"
+    },
+    {
+      "name": "Metro.zip",
+      "size": 8834447243,
+      "files": 12370,
+      "extensions": {
+        ".png": 9733,
+        ".json": 2637
+      },
+      "image_dirs": [
+        [
+          "Metro/Dataset_m/Infrared",
+          1500
+        ],
+        [
+          "Metro/Dataset_m/Infrared_registration",
+          1500
+        ],
+        [
+          "Metro/Dataset_m/Visible",
+          1500
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image",
+          1249
+        ],
+        [
+          "Metro/Dataset_i/Visible/Track area/3 Tunnel/image",
+          542
+        ],
+        [
+          "Metro/Dataset_i/Visible/Track area/3 Tunnel/label",
+          542
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/2 Platform/image",
+          481
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Obstacle/1 Depot/image",
+          442
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Track area/1 Depot/image",
+          417
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Track area/1 Depot/label",
+          417
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/1 Depot/image",
+          300
+        ],
+        [
+          "Metro/Dataset_i/Visible/Track area/2 Platform/image",
+          235
+        ],
+        [
+          "Metro/Dataset_i/Visible/Track area/2 Platform/label",
+          235
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Obstacle/2 Platform/image",
+          165
+        ],
+        [
+          "Metro/Dataset_i/Visible/Track area/1 Depot/image",
+          57
+        ],
+        [
+          "Metro/Dataset_i/Visible/Track area/1 Depot/label",
+          57
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Track area/3 Tunnel/image",
+          29
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Track area/3 Tunnel/label",
+          29
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Track area/2 Platform/image",
+          18
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Track area/2 Platform/label",
+          18
+        ]
+      ],
+      "label_dirs": [
+        [
+          "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/label",
+          1249
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/2 Platform/label",
+          481
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label",
+          442
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/1 Depot/label",
+          300
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Obstacle/2 Platform/label",
+          165
+        ]
+      ],
+      "label_examples": [
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_1.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_10.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_100.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_104.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_107.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_108.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_109.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_11.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_110.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_118.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_119.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_121.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_128.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_139.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_141.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_142.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_143.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_144.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_146.json",
+        "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_147.json"
+      ],
+      "schemas": [
+        {
+          "path": "Metro/Dataset_i/Infrared/Obstacle/1 Depot/label/20201029191109_1.json",
+          "format": ".json",
+          "type": "dict",
+          "keys": [
+            "version",
+            "flags",
+            "shapes",
+            "lineColor",
+            "fillColor",
+            "imagePath",
+            "imageData",
+            "imageHeight",
+            "imageWidth"
+          ]
+        },
+        {
+          "path": "Metro/Dataset_i/Infrared/Obstacle/2 Platform/label/20201106013424_Infrared_114.json",
+          "format": ".json",
+          "type": "dict",
+          "keys": [
+            "version",
+            "flags",
+            "shapes",
+            "imagePath",
+            "imageData",
+            "imageHeight",
+            "imageWidth"
+          ]
+        },
+        {
+          "path": "Metro/Dataset_i/Visible/Obstacle/1 Depot/label/20201112205138523_1.json",
+          "format": ".json",
+          "type": "dict",
+          "keys": [
+            "version",
+            "flags",
+            "shapes",
+            "imagePath",
+            "imageData",
+            "imageHeight",
+            "imageWidth"
+          ]
+        },
+        {
+          "path": "Metro/Dataset_i/Visible/Obstacle/2 Platform/label/20201106013424_177.json",
+          "format": ".json",
+          "type": "dict",
+          "keys": [
+            "version",
+            "flags",
+            "shapes",
+            "imagePath",
+            "imageData",
+            "imageHeight",
+            "imageWidth"
+          ]
+        },
+        {
+          "path": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/label/2020122401172525_1.json",
+          "format": ".json",
+          "type": "dict",
+          "keys": [
+            "version",
+            "flags",
+            "shapes",
+            "imagePath",
+            "imageData",
+            "imageHeight",
+            "imageWidth"
+          ]
+        }
+      ],
+      "paired_names_by_image_dir": [
+        [
+          "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image",
+          1249
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/2 Platform/image",
+          481
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Obstacle/1 Depot/image",
+          442
+        ],
+        [
+          "Metro/Dataset_i/Visible/Obstacle/1 Depot/image",
+          300
+        ],
+        [
+          "Metro/Dataset_i/Infrared/Obstacle/2 Platform/image",
+          165
+        ]
+      ],
+      "range_bytes": 4873956,
+      "status": "LISTED"
+    }
+  ],
+  "status": "LISTED"
+}

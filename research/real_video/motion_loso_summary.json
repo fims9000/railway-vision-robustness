@@ -1,0 +1,272 @@
+[
+  {
+    "budget": 0,
+    "method": "raw",
+    "tp": 6502,
+    "fp": 923,
+    "delta_tp": -7,
+    "delta_fp": -14,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "spatial_lr",
+    "tp": 6212,
+    "fp": 929,
+    "delta_tp": -297,
+    "delta_fp": -8,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "static_lr",
+    "tp": 6069,
+    "fp": 981,
+    "delta_tp": -440,
+    "delta_fp": 44,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "flow_lr",
+    "tp": 6094,
+    "fp": 958,
+    "delta_tp": -415,
+    "delta_fp": 21,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "joint_lr",
+    "tp": 6197,
+    "fp": 1009,
+    "delta_tp": -312,
+    "delta_fp": 72,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "spatial_gb",
+    "tp": 5564,
+    "fp": 771,
+    "delta_tp": -945,
+    "delta_fp": -166,
+    "scenes_positive": 1
+  },
+  {
+    "budget": 0,
+    "method": "static_gb",
+    "tp": 5634,
+    "fp": 814,
+    "delta_tp": -875,
+    "delta_fp": -123,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "flow_gb",
+    "tp": 5815,
+    "fp": 844,
+    "delta_tp": -694,
+    "delta_fp": -93,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "joint_gb",
+    "tp": 5780,
+    "fp": 783,
+    "delta_tp": -729,
+    "delta_fp": -154,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0,
+    "method": "selected",
+    "tp": 6473,
+    "fp": 944,
+    "delta_tp": -36,
+    "delta_fp": 7,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "raw",
+    "tp": 6570,
+    "fp": 995,
+    "delta_tp": 61,
+    "delta_fp": 58,
+    "scenes_positive": 4
+  },
+  {
+    "budget": 0.01,
+    "method": "spatial_lr",
+    "tp": 6275,
+    "fp": 1024,
+    "delta_tp": -234,
+    "delta_fp": 87,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "static_lr",
+    "tp": 6128,
+    "fp": 1047,
+    "delta_tp": -381,
+    "delta_fp": 110,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "flow_lr",
+    "tp": 6147,
+    "fp": 1064,
+    "delta_tp": -362,
+    "delta_fp": 127,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "joint_lr",
+    "tp": 6280,
+    "fp": 1182,
+    "delta_tp": -229,
+    "delta_fp": 245,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "spatial_gb",
+    "tp": 5601,
+    "fp": 854,
+    "delta_tp": -908,
+    "delta_fp": -83,
+    "scenes_positive": 1
+  },
+  {
+    "budget": 0.01,
+    "method": "static_gb",
+    "tp": 5669,
+    "fp": 863,
+    "delta_tp": -840,
+    "delta_fp": -74,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "flow_gb",
+    "tp": 5848,
+    "fp": 922,
+    "delta_tp": -661,
+    "delta_fp": -15,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "joint_gb",
+    "tp": 5821,
+    "fp": 868,
+    "delta_tp": -688,
+    "delta_fp": -69,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.01,
+    "method": "selected",
+    "tp": 6570,
+    "fp": 995,
+    "delta_tp": 61,
+    "delta_fp": 58,
+    "scenes_positive": 4
+  },
+  {
+    "budget": 0.02,
+    "method": "raw",
+    "tp": 6585,
+    "fp": 1016,
+    "delta_tp": 76,
+    "delta_fp": 79,
+    "scenes_positive": 6
+  },
+  {
+    "budget": 0.02,
+    "method": "spatial_lr",
+    "tp": 6346,
+    "fp": 1112,
+    "delta_tp": -163,
+    "delta_fp": 175,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "static_lr",
+    "tp": 6204,
+    "fp": 1175,
+    "delta_tp": -305,
+    "delta_fp": 238,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "flow_lr",
+    "tp": 6209,
+    "fp": 1133,
+    "delta_tp": -300,
+    "delta_fp": 196,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "joint_lr",
+    "tp": 6325,
+    "fp": 1259,
+    "delta_tp": -184,
+    "delta_fp": 322,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "spatial_gb",
+    "tp": 5621,
+    "fp": 894,
+    "delta_tp": -888,
+    "delta_fp": -43,
+    "scenes_positive": 1
+  },
+  {
+    "budget": 0.02,
+    "method": "static_gb",
+    "tp": 5723,
+    "fp": 942,
+    "delta_tp": -786,
+    "delta_fp": 5,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "flow_gb",
+    "tp": 5895,
+    "fp": 1003,
+    "delta_tp": -614,
+    "delta_fp": 66,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "joint_gb",
+    "tp": 5860,
+    "fp": 924,
+    "delta_tp": -649,
+    "delta_fp": -13,
+    "scenes_positive": 0
+  },
+  {
+    "budget": 0.02,
+    "method": "selected",
+    "tp": 6585,
+    "fp": 1016,
+    "delta_tp": 76,
+    "delta_fp": 79,
+    "scenes_positive": 6
+  }
+]
