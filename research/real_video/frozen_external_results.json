@@ -1,0 +1,418 @@
+[
+  {
+    "tag": "EXTERNAL_INVENTORY",
+    "data": {
+      "archive": "Freight Rail.zip",
+      "groups": {
+        "8.1": {
+          "labels_sampled": 3,
+          "positive": 3,
+          "negative": 0,
+          "ambiguous": 0,
+          "completed": 3
+        },
+        "8.5": {
+          "labels_sampled": 2,
+          "positive": 0,
+          "negative": 2,
+          "ambiguous": 0,
+          "completed": 2
+        }
+      },
+      "errors": [],
+      "inventory": {
+        "7.11": 222,
+        "7.12": 93,
+        "7.13": 130,
+        "7.19": 104,
+        "7.24": 43,
+        "7.28": 60,
+        "7.31": 106,
+        "7.8": 126,
+        "8.1": 3,
+        "8.3": 26,
+        "8.5": 2,
+        "8.6": 37
+      },
+      "new_groups": [
+        "8.1",
+        "8.5"
+      ],
+      "range_bytes": 7202561
+    }
+  },
+  {
+    "tag": "EXTERNAL_INVENTORY",
+    "data": {
+      "archive": "Metro.zip",
+      "groups": {
+        "20210313": {
+          "labels_sampled": 48,
+          "positive": 48,
+          "negative": 0,
+          "ambiguous": 0,
+          "completed": 24
+        }
+      },
+      "errors": [],
+      "inventory": {
+        "20201106": 129,
+        "20201112": 300,
+        "20201113": 307,
+        "20201120": 45,
+        "20201224": 672,
+        "20210115": 172,
+        "20210226": 107,
+        "20210305": 59,
+        "20210313": 239
+      },
+      "new_groups": [
+        "20210313"
+      ],
+      "range_bytes": 50093643
+    }
+  },
+  {
+    "tag": "FROZEN_SUMMARY",
+    "data": {
+      "source": "mrsi_new",
+      "frames": 29,
+      "groups": 3,
+      "totals": [
+        {
+          "method": "raw",
+          "tp": 9,
+          "fp": 7,
+          "fn": 61,
+          "gt": 70,
+          "frames": 29
+        },
+        {
+          "method": "head",
+          "tp": 16,
+          "fp": 3,
+          "fn": 54,
+          "gt": 70,
+          "frames": 29
+        },
+        {
+          "method": "shared_head",
+          "tp": 15,
+          "fp": 7,
+          "fn": 55,
+          "gt": 70,
+          "frames": 29
+        },
+        {
+          "method": "larger",
+          "tp": 3,
+          "fp": 4,
+          "fn": 67,
+          "gt": 70,
+          "frames": 29
+        },
+        {
+          "method": "raw1280",
+          "tp": 2,
+          "fp": 2,
+          "fn": 68,
+          "gt": 70,
+          "frames": 29
+        },
+        {
+          "method": "flip",
+          "tp": 9,
+          "fp": 7,
+          "fn": 61,
+          "gt": 70,
+          "frames": 29
+        },
+        {
+          "method": "pretrained_ensemble",
+          "tp": 8,
+          "fp": 6,
+          "fn": 62,
+          "gt": 70,
+          "frames": 29
+        }
+      ],
+      "per_group": [
+        {
+          "group": "F:8.1",
+          "method": "raw",
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.1",
+          "method": "head",
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.1",
+          "method": "shared_head",
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.1",
+          "method": "larger",
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.1",
+          "method": "raw1280",
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.1",
+          "method": "flip",
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.1",
+          "method": "pretrained_ensemble",
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "gt": 3,
+          "frames": 3
+        },
+        {
+          "group": "F:8.5",
+          "method": "raw",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "F:8.5",
+          "method": "head",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "F:8.5",
+          "method": "shared_head",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "F:8.5",
+          "method": "larger",
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "F:8.5",
+          "method": "raw1280",
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "F:8.5",
+          "method": "flip",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "F:8.5",
+          "method": "pretrained_ensemble",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 2
+        },
+        {
+          "group": "M:20210313",
+          "method": "raw",
+          "tp": 7,
+          "fp": 1,
+          "fn": 60,
+          "gt": 67,
+          "frames": 24
+        },
+        {
+          "group": "M:20210313",
+          "method": "head",
+          "tp": 15,
+          "fp": 3,
+          "fn": 52,
+          "gt": 67,
+          "frames": 24
+        },
+        {
+          "group": "M:20210313",
+          "method": "shared_head",
+          "tp": 13,
+          "fp": 1,
+          "fn": 54,
+          "gt": 67,
+          "frames": 24
+        },
+        {
+          "group": "M:20210313",
+          "method": "larger",
+          "tp": 1,
+          "fp": 0,
+          "fn": 66,
+          "gt": 67,
+          "frames": 24
+        },
+        {
+          "group": "M:20210313",
+          "method": "raw1280",
+          "tp": 0,
+          "fp": 0,
+          "fn": 67,
+          "gt": 67,
+          "frames": 24
+        },
+        {
+          "group": "M:20210313",
+          "method": "flip",
+          "tp": 7,
+          "fp": 1,
+          "fn": 60,
+          "gt": 67,
+          "frames": 24
+        },
+        {
+          "group": "M:20210313",
+          "method": "pretrained_ensemble",
+          "tp": 6,
+          "fp": 1,
+          "fn": 61,
+          "gt": 67,
+          "frames": 24
+        }
+      ],
+      "times": {
+        "preprocessing": 0.22311945299998115,
+        "shared_head": 4.187881543999993,
+        "raw": 2.997479042000009,
+        "larger": 7.9344849380000255,
+        "raw1280": 7.772114320000014,
+        "flip_extra": 3.0517374929999903
+      },
+      "gain_groups": 1,
+      "pass_preregistered": false,
+      "scope": "frozen policy; no test threshold search; group source identifiers are not proof of independent capture events"
+    }
+  },
+  {
+    "tag": "UAV_INVENTORY",
+    "data": {
+      "source": "https://zenodo.org/api/records/12606374",
+      "checksums": [
+        "md5:a8623d1a7ca405b2604ee7ae3c36aab0",
+        "md5:0fcc2bcb3f7a8fcad96d493253fa3924"
+      ],
+      "errors": [],
+      "v1_dirs": {
+        "V1 UAV-RSOD_Dataset for Segmentation/1 Images": 315,
+        "V1 UAV-RSOD_Dataset for Segmentation/2 Annotations/2.1 Labelling/Rail Inside": 315,
+        "V1 UAV-RSOD_Dataset for Segmentation/2 Annotations/2.1 Labelling/Rail Lines": 315,
+        "V1 UAV-RSOD_Dataset for Segmentation/2 Annotations/2.2 Masking/Rail Inside": 315,
+        "V1 UAV-RSOD_Dataset for Segmentation/2 Annotations/2.2 Masking/Rail Lines": 315
+      },
+      "v2_dirs": {
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images": 5,
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test": 782,
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/train": 3222
+      },
+      "label_examples": [
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1051.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1052.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1053.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1054.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1055.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1056.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1057.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1058.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1059.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1060.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1061.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1062.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1063.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1064.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1065.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1066.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1067.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1068.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1069.xml",
+        "V2 UAV-RSOD_Dataset for Obstacle Detection/images/test/1070.xml"
+      ],
+      "byte_crc_candidates": 0,
+      "verified": 0,
+      "classes": {},
+      "range_bytes_v1": 193492,
+      "range_bytes_v2": 438372
+    }
+  },
+  {
+    "tag": "FROZEN_STATUS",
+    "data": [
+      {
+        "source": "mrsi_new",
+        "frames": 29,
+        "groups": 3,
+        "times": {
+          "preprocessing": 0.22311945299998115,
+          "shared_head": 4.187881543999993,
+          "raw": 2.997479042000009,
+          "larger": 7.9344849380000255,
+          "raw1280": 7.772114320000014,
+          "flip_extra": 3.0517374929999903
+        },
+        "gain_groups": 1,
+        "pass_preregistered": false,
+        "scope": "frozen policy; no test threshold search; group source identifiers are not proof of independent capture events"
+      },
+      {
+        "source": "uav_original",
+        "status": "NO_ELIGIBLE_IMAGES"
+      }
+    ]
+  }
+]
