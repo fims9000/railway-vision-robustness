@@ -1,0 +1,23 @@
+name: RailEye annotation audit
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/selective_recovery_audit/audit.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git init -q "$RUNNER_TEMP/raileye"
+          git -C "$RUNNER_TEMP/raileye" fetch --depth 1 https://github.com/raileye3d/raileye3d_dataset.git ce1b2cf8434712a28c1fc2757724687c52844cd6
+          git -C "$RUNNER_TEMP/raileye" checkout --detach FETCH_HEAD
+          python research/selective_recovery_audit/audit.py "$RUNNER_TEMP/raileye" audit/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raileye-annotation-audit
+          path: audit/
