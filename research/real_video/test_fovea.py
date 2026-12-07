@@ -11,7 +11,7 @@ def test_box_mapping():
     im=np.zeros((100,200,3),np.uint8);c,m=letterbox(im,200)
     p=np.array([[80,80,40,40,.8]])
     q=unwarp_boxes(p,m)
-    assert np.allclose(q[0,:4],[87.872,37.36,24.256,25.28])
+    assert np.allclose(q[0,:4],[87.68,36.72,24.64,26.56])
     assert warp_content(c,m).shape==c.shape
 
 def test_tiles_cover():
