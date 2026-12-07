@@ -1,0 +1,55 @@
+{
+  "scientific_superiority": "NOT_CONFIRMED",
+  "real_railway_detector": "NOT_EVALUATED",
+  "frozen_v2": {
+    "controlled_ablation": {
+      "wrong_pairs_local": 2290,
+      "wrong_pairs_group": 1750,
+      "restored_tp_local": 6652,
+      "restored_tp_group": 6620
+    },
+    "dense_baseline": {
+      "restored_tp_global": 5945,
+      "restored_tp_group": 6620,
+      "IDF1_global_best": 0.206936329748032,
+      "IDF1_group": 0.17271184475434548,
+      "identity_margin_pass": false
+    }
+  },
+  "mot17_preservation": {
+    "scope": "exploratory, previously inspected MOT17",
+    "HOTA_ByteTrack_original": 0.5035778839127768,
+    "HOTA_ByteTrack_preserved": 0.5054060672930775,
+    "HOTA_ByteTrack_linear": 0.5060267519951592,
+    "HOTA_OCSORT_original": 0.49690060793080926,
+    "HOTA_OCSORT_preserved": 0.49834748598286405,
+    "HOTA_OCSORT_linear": 0.4990476574301624,
+    "empty_candidate_pools": 10,
+    "total_tracker_sequence_cases": 14,
+    "local_group_identical": true
+  },
+  "mot20_external": {
+    "run": 47880982436,
+    "original_HOTA": 0.5466589060259025,
+    "preserved_HOTA": 0.5468662224881671,
+    "original_IDF1": 0.6775650861958115,
+    "preserved_IDF1": 0.6780831899166426,
+    "additional_tp": 35,
+    "additional_fp": 13,
+    "local_group_identical": true
+  },
+  "v3": {
+    "unit": 5,
+    "betas": [
+      0.05,
+      0.2
+    ],
+    "local_unit_tests": 9,
+    "development_comparisons": 540,
+    "external_comparisons": 192,
+    "external_solver_success": 128,
+    "controlled_external_run": 47882030595,
+    "superiority": false
+  },
+  "disposition": "Close current method comparison without further parameter search on inspected data. Report conditional risk/recovery trade-off and mathematical properties, not detector improvement. Main and B7 unchanged."
+}
