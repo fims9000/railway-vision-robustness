@@ -1,0 +1,160 @@
+[
+  {
+    "tag": "DATE_AUDIT",
+    "data": {
+      "source": "https://zenodo.org/api/records/5732905",
+      "date": "20210313",
+      "errors": [],
+      "groups": {
+        "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572": {
+          "eligible": 239,
+          "completed": 239
+        }
+      },
+      "eligible": 239,
+      "range_bytes": 323910231
+    }
+  },
+  {
+    "tag": "FROZEN_SUMMARY",
+    "data": {
+      "source": "metro_full_date",
+      "frames": 239,
+      "groups": 1,
+      "totals": [
+        {
+          "method": "raw",
+          "tp": 41,
+          "fp": 5,
+          "fn": 626,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "method": "head",
+          "tp": 193,
+          "fp": 39,
+          "fn": 474,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "method": "shared_head",
+          "tp": 129,
+          "fp": 10,
+          "fn": 538,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "method": "larger",
+          "tp": 6,
+          "fp": 2,
+          "fn": 661,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "method": "raw1280",
+          "tp": 8,
+          "fp": 0,
+          "fn": 659,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "method": "flip",
+          "tp": 41,
+          "fp": 5,
+          "fn": 626,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "method": "pretrained_ensemble",
+          "tp": 31,
+          "fp": 2,
+          "fn": 636,
+          "gt": 667,
+          "frames": 239
+        }
+      ],
+      "per_group": [
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "raw",
+          "tp": 41,
+          "fp": 5,
+          "fn": 626,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "head",
+          "tp": 193,
+          "fp": 39,
+          "fn": 474,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "shared_head",
+          "tp": 129,
+          "fp": 10,
+          "fn": 538,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "larger",
+          "tp": 6,
+          "fp": 2,
+          "fn": 661,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "raw1280",
+          "tp": 8,
+          "fp": 0,
+          "fn": 659,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "flip",
+          "tp": 41,
+          "fp": 5,
+          "fn": 626,
+          "gt": 667,
+          "frames": 239
+        },
+        {
+          "group": "Metro/Dataset_i/Visible/Obstacle/3 Tunnel/image/2021031301251572",
+          "method": "pretrained_ensemble",
+          "tp": 31,
+          "fp": 2,
+          "fn": 636,
+          "gt": 667,
+          "frames": 239
+        }
+      ],
+      "times": {
+        "preprocessing": 1.1503866399995104,
+        "shared_head": 35.86301383399996,
+        "raw": 26.188213729999916,
+        "larger": 78.69138329099997,
+        "raw1280": 73.180077665,
+        "flip_extra": 26.62815326899988
+      },
+      "gain_groups": 0,
+      "pass_preregistered": false,
+      "scope": "frozen policy; no test threshold search; group source identifiers are not proof of independent capture events"
+    }
+  }
+]
