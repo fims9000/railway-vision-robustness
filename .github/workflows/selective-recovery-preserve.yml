@@ -1,0 +1,37 @@
+name: Exploratory identity preserving correction
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths:
+      - 'research/selective_recovery_preserve/preserve_ids.py'
+      - '.github/workflows/selective-recovery-preserve.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1
+      - name: Fetch pinned development annotations
+        run: |
+          git init -q "$RUNNER_TEMP/raileye"
+          git -C "$RUNNER_TEMP/raileye" fetch --depth 1 https://github.com/raileye3d/raileye3d_dataset.git ce1b2cf8434712a28c1fc2757724687c52844cd6
+          git -C "$RUNNER_TEMP/raileye" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/raileye" rev-parse HEAD)" = ce1b2cf8434712a28c1fc2757724687c52844cd6
+      - name: Exploratory preserving existing identities
+        run: python research/selective_recovery_preserve/preserve_ids.py --rail-root "$RUNNER_TEMP/raileye" --mot-root "$RUNNER_TEMP/mot" --output preserve_results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identity-preserving-exploration
+          path: preserve_results/
+          retention-days: 30
