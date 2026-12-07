@@ -1,0 +1,76 @@
+{
+  "confirm": false,
+  "baseline": {
+    "method": "fragments",
+    "operating": 0.0,
+    "box_threshold": 0.0,
+    "added_tp": 0,
+    "added_fp": 0,
+    "wrong_pairs": 0,
+    "correct_pairs": 0,
+    "idf1": 0.2544575795179936,
+    "recall": 0.6794326241134752,
+    "precision": 0.9213664691851966
+  },
+  "path_group": {
+    "method": "path_group",
+    "operating": 0.2,
+    "box_threshold": 0.5,
+    "added_tp": 1167,
+    "added_fp": 655,
+    "wrong_pairs": 384,
+    "correct_pairs": 1204,
+    "idf1": 0.37196399950684256,
+    "recall": 0.745645390070922,
+    "precision": 0.8868344692624334
+  },
+  "path_local": {
+    "method": "path_local",
+    "operating": 0.2,
+    "box_threshold": 0.5,
+    "added_tp": 1167,
+    "added_fp": 663,
+    "wrong_pairs": 505,
+    "correct_pairs": 1478,
+    "idf1": 0.39184025637865155,
+    "recall": 0.745645390070922,
+    "precision": 0.8863559722128549
+  },
+  "strongest_feasible_global": {
+    "method": "global_linear",
+    "operating": 0.65,
+    "box_threshold": 0.0,
+    "added_tp": 878,
+    "added_fp": 409,
+    "wrong_pairs": 229,
+    "correct_pairs": 1187,
+    "idf1": 0.3704284057789338,
+    "recall": 0.7292482269503546,
+    "precision": 0.8998179781573789
+  },
+  "best_feasible_idf1": {
+    "method": "global_selective",
+    "operating": 0.65,
+    "box_threshold": 0.5,
+    "added_tp": 865,
+    "added_fp": 356,
+    "wrong_pairs": 229,
+    "correct_pairs": 1187,
+    "idf1": 0.37094494865433536,
+    "recall": 0.7285106382978723,
+    "precision": 0.9030806020537347
+  },
+  "relative_gain": 0.32915717539863326,
+  "gate_checks": {
+    "recovery": true,
+    "identity": true,
+    "ablation": true,
+    "solver": true
+  },
+  "gate_pass": null,
+  "solver_status": {
+    "0": 360
+  },
+  "max_mipgap": 0.009999773569269265,
+  "trials": 1485
+}
