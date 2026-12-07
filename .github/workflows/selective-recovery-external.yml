@@ -1,0 +1,36 @@
+name: External MOT20 identity-preserving validation
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/selective_recovery_external/**', '.github/workflows/selective-recovery-external.yml']
+permissions:
+  contents: read
+jobs:
+  mot20:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1
+      - name: Fetch data directly from source
+        run: |
+          git init -q "$RUNNER_TEMP/raileye"
+          git -C "$RUNNER_TEMP/raileye" fetch --depth 1 https://github.com/raileye3d/raileye3d_dataset.git ce1b2cf8434712a28c1fc2757724687c52844cd6
+          git -C "$RUNNER_TEMP/raileye" checkout --detach FETCH_HEAD
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 240 https://omnomnom.vision.rwth-aachen.de/data/TrackEval/data.zip -o "$RUNNER_TEMP/trackeval.zip"
+          sha256sum "$RUNNER_TEMP/trackeval.zip"
+      - name: Evaluate frozen variants on independent actual tracks
+        run: python research/selective_recovery_external/mot20_external.py --rail-root "$RUNNER_TEMP/raileye" --archive "$RUNNER_TEMP/trackeval.zip" --output external_results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mot20-external-evidence
+          path: external_results/
+          if-no-files-found: warn
