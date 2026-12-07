@@ -6,7 +6,6 @@ import argparse,json,time,zipfile,hashlib,os
 from pathlib import Path,PurePosixPath
 from collections import Counter,defaultdict
 import cv2,numpy as np,requests,torch
-from scipy.spatial.distance import cdist
 from skimage.metrics import structural_similarity
 from ultralytics import YOLO
 from run_frozen_external import get_record,UAV,eval_records
@@ -51,8 +50,10 @@ def provenance(a,b):
     x=thumb(a,192);y=thumb(b,192)
     mae=float(np.abs(x-y).mean())
     s=float(structural_similarity(x,y,channel_axis=2,data_range=1.))
-    gx=cv2.Sobel(cv2.cvtColor(x,cv2.COLOR_BGR2GRAY),cv2.CV_32F,1,1).ravel()
-    gy=cv2.Sobel(cv2.cvtColor(y,cv2.COLOR_BGR2GRAY),cv2.CV_32F,1,1).ravel()
+    def gradient(im):
+        gray=cv2.cvtColor(im,cv2.COLOR_BGR2GRAY)
+        return np.concatenate([cv2.Sobel(gray,cv2.CV_32F,dx,dy).ravel() for dx,dy in ((1,0),(0,1))])
+    gx,gy=gradient(x),gradient(y)
     den=np.linalg.norm(gx)*np.linalg.norm(gy);corr=float(gx@gy/den) if den>1e-8 else 0.
     return dict(mae=mae,ssim=s,edge_corr=corr,pass_check=mae<=MAX_MAE and s>=MIN_SSIM and corr>=MIN_EDGE_CORR)
 
