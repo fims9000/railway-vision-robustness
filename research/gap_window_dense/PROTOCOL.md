@@ -1,0 +1,2 @@
+# Exploratory sensitivity, after first gap-window pilot
+No new independent test. No method change or score tuning. Add static center score q*r*(L-r+1) and 20 evenly spaced repair-count fractions (5% increments). Compare window method at .25/.50/.75 against all baseline configurations that have no more actual FP and no more accepted boxes. This is a retrospective descriptive envelope, not a threshold deployment rule. Report all results, including adverse points. Preserve source protocol and v1 results. All source data previously inspected.
