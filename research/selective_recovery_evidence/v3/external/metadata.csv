@@ -1,0 +1,5 @@
+tracker,sequence,observations,tracks,candidate_edges
+MPNTrack,MOT20-01,14031,83,21
+MPNTrack,MOT20-02,100479,371,142
+MPNTrack,MOT20-03,252944,769,118
+MPNTrack,MOT20-05,506310,1604,584

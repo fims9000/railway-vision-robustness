@@ -1,0 +1,27 @@
+{
+  "scope": "external MOT20 train labels used only in evaluation; actual published TrackEval example tracks; identity-preserving correction fixed after exploratory MOT17",
+  "archive_sha256": "148a4bdf56f8cb32f9bde4b3d70717242cbb2e61900ef0101abc4652e268f2a5",
+  "methods": [
+    "original",
+    "same_id_linear",
+    "same_id_selective",
+    "global_preserve",
+    "preserve_local",
+    "preserve_group"
+  ],
+  "trackers": [
+    "MPNTrack"
+  ],
+  "sequences": [
+    "MOT20-01",
+    "MOT20-02",
+    "MOT20-03",
+    "MOT20-05"
+  ],
+  "train_stations": [
+    "00",
+    "02",
+    "06"
+  ],
+  "seconds": 273.67
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "exploratory development-only; controlled GT-derived fragments; no confirmation stations or MOT20 used",
+  "stations": [
+    "00",
+    "02",
+    "06"
+  ],
+  "trials": 540,
+  "seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "seconds": 22.35,
+  "solver_status": {
+    "0": 360
+  }
+}
