@@ -41,7 +41,7 @@ def main(rail,root,out):
    for seq in seqs:
     a,_=track(seq,cls);b=identity_selective(a,lm,bm);fs=whole_tracks(b);es=edge_candidates(fs);score(es,lm,bm);n=sum(len(f) for f in fs);results={'original':a,'same_id_linear':same_id_linear(a),'same_id_selective':b}
     for key,g in [('preserve_local',False),('preserve_group',True)]:
-     l,f,m=solve(es,len(fs),.2*len(fs),.2*n,g);results[key]=pred_rows(fs,l,f)[0];diag.append(dict(tracker=name,sequence=seq.name,method=key,**m))
+     l,f,m=solve(es,len(fs),.2*len(fs),.2*n,g);results[key]=pred_rows(fs,l,f)[0];m.setdefault('objective',0.0);diag.append(dict(tracker=name,sequence=seq.name,method=key,**m))
     for key,v in results.items():write(tmp/name/key/(seq.name+'.txt'),v)
     print('tracked',name,seq.name,flush=True)
    for key in methods:
