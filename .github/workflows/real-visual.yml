@@ -1,0 +1,31 @@
+name: Actual RGB detector and targeted re-detection pilot
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/visual.py', 'research/real_video/run_visual.py', 'research/real_video/test_visual.py', '.github/workflows/real-visual.yml']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      YOLO_CONFIG_DIR: /tmp/ultralytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200
+      - run: python -m pytest -q research/real_video/test_visual.py
+      - run: python research/real_video/run_visual.py benchmark --mot-root "$RUNNER_TEMP/mot" --output visual_results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-visual-pilot-evidence
+          path: visual_results/
+          if-no-files-found: warn
