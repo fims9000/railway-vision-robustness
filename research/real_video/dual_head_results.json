@@ -1,0 +1,2218 @@
+[
+  [
+    {
+      "archive": "Freight Rail.zip",
+      "selected": 91,
+      "completed": 91,
+      "errors": [],
+      "classes": {},
+      "range_bytes": 65406424,
+      "groups": [
+        "F:7.11",
+        "F:7.12",
+        "F:7.13",
+        "F:7.19",
+        "F:7.24",
+        "F:7.8",
+        "F:8.3",
+        "F:8.6"
+      ],
+      "roles": {
+        "test": 25,
+        "tune": 20,
+        "fit": 46
+      }
+    },
+    {
+      "archive": "Metro.zip",
+      "selected": 108,
+      "completed": 108,
+      "errors": [],
+      "classes": {
+        "person": 353,
+        "cube": 198,
+        "pyramid": 60,
+        "sphere": 32
+      },
+      "range_bytes": 163562953,
+      "groups": [
+        "M:20201106",
+        "M:20201113",
+        "M:20201120",
+        "M:20201224",
+        "M:20210115",
+        "M:20210226",
+        "M:20210305"
+      ],
+      "roles": {
+        "tune": 24,
+        "test": 48,
+        "fit": 36
+      }
+    }
+  ],
+  {
+    "policy": {
+      "0.0": {
+        "method": "larger",
+        "thresholds": {
+          "raw": [
+            0.6695524454116821
+          ],
+          "head": [
+            0.6568748950958252
+          ],
+          "larger": [
+            0.3605068624019623
+          ],
+          "raw1280": [
+            0.6885526180267334
+          ],
+          "shared_head": [
+            0.25,
+            0.8
+          ],
+          "pretrained_ensemble": [
+            0.3,
+            0.4
+          ],
+          "flip_ensemble": [
+            0.25,
+            1.01
+          ],
+          "equal_head": [
+            0.8,
+            0.8
+          ]
+        },
+        "tune_counts": {
+          "raw": [
+            22,
+            9
+          ],
+          "head": [
+            20,
+            4
+          ],
+          "larger": [
+            39,
+            18
+          ],
+          "raw1280": [
+            25,
+            8
+          ],
+          "shared_head": [
+            34,
+            23
+          ],
+          "pretrained_ensemble": [
+            38,
+            22
+          ],
+          "flip_ensemble": [
+            32,
+            23
+          ],
+          "equal_head": [
+            12,
+            5
+          ]
+        }
+      },
+      "0.01": {
+        "method": "larger",
+        "thresholds": {
+          "raw": [
+            0.6695524454116821
+          ],
+          "head": [
+            0.6568748950958252
+          ],
+          "larger": [
+            0.3605068624019623
+          ],
+          "raw1280": [
+            0.6885526180267334
+          ],
+          "shared_head": [
+            0.25,
+            0.8
+          ],
+          "pretrained_ensemble": [
+            0.3,
+            0.4
+          ],
+          "flip_ensemble": [
+            0.25,
+            1.01
+          ],
+          "equal_head": [
+            0.8,
+            0.8
+          ]
+        },
+        "tune_counts": {
+          "raw": [
+            22,
+            9
+          ],
+          "head": [
+            20,
+            4
+          ],
+          "larger": [
+            39,
+            18
+          ],
+          "raw1280": [
+            25,
+            8
+          ],
+          "shared_head": [
+            34,
+            23
+          ],
+          "pretrained_ensemble": [
+            38,
+            22
+          ],
+          "flip_ensemble": [
+            32,
+            23
+          ],
+          "equal_head": [
+            12,
+            5
+          ]
+        }
+      },
+      "0.02": {
+        "method": "larger",
+        "thresholds": {
+          "raw": [
+            0.6695524454116821
+          ],
+          "head": [
+            0.6568748950958252
+          ],
+          "larger": [
+            0.3605068624019623
+          ],
+          "raw1280": [
+            0.6885526180267334
+          ],
+          "shared_head": [
+            0.25,
+            0.8
+          ],
+          "pretrained_ensemble": [
+            0.3,
+            0.4
+          ],
+          "flip_ensemble": [
+            0.25,
+            1.01
+          ],
+          "equal_head": [
+            0.8,
+            0.8
+          ]
+        },
+        "tune_counts": {
+          "raw": [
+            22,
+            9
+          ],
+          "head": [
+            20,
+            4
+          ],
+          "larger": [
+            39,
+            18
+          ],
+          "raw1280": [
+            25,
+            8
+          ],
+          "shared_head": [
+            34,
+            23
+          ],
+          "pretrained_ensemble": [
+            38,
+            22
+          ],
+          "flip_ensemble": [
+            32,
+            23
+          ],
+          "equal_head": [
+            12,
+            5
+          ]
+        }
+      }
+    },
+    "results": [
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 35,
+        "fp": 1,
+        "fn": 74,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 46,
+        "matched_fp": 3,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 32,
+        "fp": 0,
+        "fn": 77,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 51,
+        "matched_fp": 10,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 47,
+        "fp": 10,
+        "fn": 62,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 48,
+        "matched_fp": 10,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 33,
+        "fp": 0,
+        "fn": 76,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 47,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 50,
+        "fp": 10,
+        "fn": 59,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 63,
+        "matched_fp": 9,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 48,
+        "fp": 11,
+        "fn": 61,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 46,
+        "fp": 10,
+        "fn": 63,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 49,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 30,
+        "fp": 0,
+        "fn": 79,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 60,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 30,
+        "fp": 1,
+        "fn": 11,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 22,
+        "fp": 0,
+        "fn": 19,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 34,
+        "matched_fp": 7,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 38,
+        "fp": 10,
+        "fn": 3,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 10,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 29,
+        "fp": 0,
+        "fn": 12,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 4,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 39,
+        "fp": 10,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 39,
+        "fp": 11,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 39,
+        "fp": 10,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 41,
+        "matched_fp": 8,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 21,
+        "fp": 0,
+        "fn": 20,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 4,
+        "frames": 25
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 63,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 10,
+        "fp": 0,
+        "fn": 58,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 21,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 10,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 64,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 8,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 11,
+        "fp": 0,
+        "fn": 57,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 15,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 9,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 61,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 10,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 14,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 35,
+        "fp": 1,
+        "fn": 74,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 46,
+        "matched_fp": 3,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 32,
+        "fp": 0,
+        "fn": 77,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 51,
+        "matched_fp": 10,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 47,
+        "fp": 10,
+        "fn": 62,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 48,
+        "matched_fp": 10,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 33,
+        "fp": 0,
+        "fn": 76,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 47,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 50,
+        "fp": 10,
+        "fn": 59,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 63,
+        "matched_fp": 9,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 48,
+        "fp": 11,
+        "fn": 61,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 46,
+        "fp": 10,
+        "fn": 63,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 49,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 30,
+        "fp": 0,
+        "fn": 79,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 60,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 30,
+        "fp": 1,
+        "fn": 11,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 22,
+        "fp": 0,
+        "fn": 19,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 34,
+        "matched_fp": 7,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 38,
+        "fp": 10,
+        "fn": 3,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 10,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 29,
+        "fp": 0,
+        "fn": 12,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 4,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 39,
+        "fp": 10,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 39,
+        "fp": 11,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 39,
+        "fp": 10,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 41,
+        "matched_fp": 8,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 21,
+        "fp": 0,
+        "fn": 20,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 4,
+        "frames": 25
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 63,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 10,
+        "fp": 0,
+        "fn": 58,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 21,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 10,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 64,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 8,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 11,
+        "fp": 0,
+        "fn": 57,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 15,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 9,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 61,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 10,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 14,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 35,
+        "fp": 1,
+        "fn": 74,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 46,
+        "matched_fp": 3,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 32,
+        "fp": 0,
+        "fn": 77,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 51,
+        "matched_fp": 10,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 47,
+        "fp": 10,
+        "fn": 62,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 49,
+        "matched_fp": 11,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 33,
+        "fp": 0,
+        "fn": 76,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 47,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 50,
+        "fp": 10,
+        "fn": 59,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 63,
+        "matched_fp": 9,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 48,
+        "fp": 11,
+        "fn": 61,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 48,
+        "matched_fp": 9,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 46,
+        "fp": 10,
+        "fn": 63,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 49,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 30,
+        "fp": 0,
+        "fn": 79,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 11,
+        "matched_tp": 60,
+        "matched_fp": 8,
+        "frames": 73
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 30,
+        "fp": 1,
+        "fn": 11,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 22,
+        "fp": 0,
+        "fn": 19,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 34,
+        "matched_fp": 7,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 38,
+        "fp": 10,
+        "fn": 3,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 10,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 29,
+        "fp": 0,
+        "fn": 12,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 4,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 39,
+        "fp": 10,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 39,
+        "fp": 11,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 3,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 39,
+        "fp": 10,
+        "fn": 2,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 41,
+        "matched_fp": 8,
+        "frames": 25
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 21,
+        "fp": 0,
+        "fn": 20,
+        "gt": 41,
+        "base_tp": 39,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 39,
+        "matched_fp": 4,
+        "frames": 25
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "raw",
+        "threshold": [
+          0.6695524454116821
+        ],
+        "tp": 5,
+        "fp": 0,
+        "fn": 63,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 7,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "head",
+        "threshold": [
+          0.6568748950958252
+        ],
+        "tp": 10,
+        "fp": 0,
+        "fn": 58,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 21,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "larger",
+        "threshold": [
+          0.3605068624019623
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 10,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "raw1280",
+        "threshold": [
+          0.6885526180267334
+        ],
+        "tp": 4,
+        "fp": 0,
+        "fn": 64,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 8,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 11,
+        "fp": 0,
+        "fn": 57,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 15,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "pretrained_ensemble",
+        "threshold": [
+          0.3,
+          0.4
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 9,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "flip_ensemble",
+        "threshold": [
+          0.25,
+          1.01
+        ],
+        "tp": 7,
+        "fp": 0,
+        "fn": 61,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 10,
+        "matched_fp": 0,
+        "frames": 48
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "equal_head",
+        "threshold": [
+          0.8,
+          0.8
+        ],
+        "tp": 9,
+        "fp": 0,
+        "fn": 59,
+        "gt": 68,
+        "base_tp": 7,
+        "base_fp": 0,
+        "cap": 0,
+        "matched_tp": 14,
+        "matched_fp": 0,
+        "frames": 48
+      }
+    ],
+    "tune": [
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "raw",
+        "tp": 22,
+        "fp": 9,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "head",
+        "tp": 20,
+        "fp": 4,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "larger",
+        "tp": 39,
+        "fp": 18,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "raw1280",
+        "tp": 25,
+        "fp": 8,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "shared_head",
+        "tp": 34,
+        "fp": 23,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "pretrained_ensemble",
+        "tp": 38,
+        "fp": 22,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "flip_ensemble",
+        "tp": 32,
+        "fp": 23,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0,
+        "method": "equal_head",
+        "tp": 12,
+        "fp": 5,
+        "cap": 23
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "raw",
+        "tp": 16,
+        "fp": 9,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "head",
+        "tp": 9,
+        "fp": 3,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "larger",
+        "tp": 20,
+        "fp": 18,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "raw1280",
+        "tp": 16,
+        "fp": 8,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "shared_head",
+        "tp": 16,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "pretrained_ensemble",
+        "tp": 19,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "flip_ensemble",
+        "tp": 16,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0,
+        "method": "equal_head",
+        "tp": 8,
+        "fp": 5,
+        "cap": 22
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "raw",
+        "tp": 6,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "head",
+        "tp": 11,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "larger",
+        "tp": 19,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "raw1280",
+        "tp": 9,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "shared_head",
+        "tp": 18,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "pretrained_ensemble",
+        "tp": 19,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "flip_ensemble",
+        "tp": 16,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0,
+        "method": "equal_head",
+        "tp": 4,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "raw",
+        "tp": 22,
+        "fp": 9,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "head",
+        "tp": 20,
+        "fp": 4,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "larger",
+        "tp": 39,
+        "fp": 18,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "raw1280",
+        "tp": 25,
+        "fp": 8,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "shared_head",
+        "tp": 34,
+        "fp": 23,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "pretrained_ensemble",
+        "tp": 38,
+        "fp": 22,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "flip_ensemble",
+        "tp": 32,
+        "fp": 23,
+        "cap": 23
+      },
+      {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "equal_head",
+        "tp": 12,
+        "fp": 5,
+        "cap": 23
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "raw",
+        "tp": 16,
+        "fp": 9,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "head",
+        "tp": 9,
+        "fp": 3,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "larger",
+        "tp": 20,
+        "fp": 18,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "raw1280",
+        "tp": 16,
+        "fp": 8,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "shared_head",
+        "tp": 16,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "pretrained_ensemble",
+        "tp": 19,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "flip_ensemble",
+        "tp": 16,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.01,
+        "method": "equal_head",
+        "tp": 8,
+        "fp": 5,
+        "cap": 22
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "raw",
+        "tp": 6,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "head",
+        "tp": 11,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "larger",
+        "tp": 19,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "raw1280",
+        "tp": 9,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "shared_head",
+        "tp": 18,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "pretrained_ensemble",
+        "tp": 19,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "flip_ensemble",
+        "tp": 16,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.01,
+        "method": "equal_head",
+        "tp": 4,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "raw",
+        "tp": 22,
+        "fp": 9,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "head",
+        "tp": 20,
+        "fp": 4,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "larger",
+        "tp": 39,
+        "fp": 18,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "raw1280",
+        "tp": 25,
+        "fp": 8,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "shared_head",
+        "tp": 34,
+        "fp": 23,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "pretrained_ensemble",
+        "tp": 38,
+        "fp": 22,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "flip_ensemble",
+        "tp": 32,
+        "fp": 23,
+        "cap": 24
+      },
+      {
+        "domain": "all",
+        "budget": 0.02,
+        "method": "equal_head",
+        "tp": 12,
+        "fp": 5,
+        "cap": 24
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "raw",
+        "tp": 16,
+        "fp": 9,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "head",
+        "tp": 9,
+        "fp": 3,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "larger",
+        "tp": 20,
+        "fp": 18,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "raw1280",
+        "tp": 16,
+        "fp": 8,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "shared_head",
+        "tp": 16,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "pretrained_ensemble",
+        "tp": 19,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "flip_ensemble",
+        "tp": 16,
+        "fp": 22,
+        "cap": 22
+      },
+      {
+        "domain": "F",
+        "budget": 0.02,
+        "method": "equal_head",
+        "tp": 8,
+        "fp": 5,
+        "cap": 22
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "raw",
+        "tp": 6,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "head",
+        "tp": 11,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "larger",
+        "tp": 19,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "raw1280",
+        "tp": 9,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "shared_head",
+        "tp": 18,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "pretrained_ensemble",
+        "tp": 19,
+        "fp": 0,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "flip_ensemble",
+        "tp": 16,
+        "fp": 1,
+        "cap": 1
+      },
+      {
+        "domain": "M",
+        "budget": 0.02,
+        "method": "equal_head",
+        "tp": 4,
+        "fp": 0,
+        "cap": 1
+      }
+    ]
+  },
+  {
+    "training": {
+      "kind": "head",
+      "epochs": 4,
+      "trainable": 897664,
+      "losses": [
+        5.037433136077154,
+        3.7105347315470376,
+        3.265633219764346,
+        2.760839215346745
+      ],
+      "parameter_delta_l2": 0.9209398031234741,
+      "seconds": 40.226090527999986
+    },
+    "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+    "larger_sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a",
+    "shared_equivalence": true,
+    "train_frames": 82,
+    "eval_frames": 117,
+    "times": {
+      "shared_forward": 22.161980420000305,
+      "shared_nms": 0.4370663100000911,
+      "raw": 16.38950933600006,
+      "larger": 49.63120496899978,
+      "flip": 16.792978331999848,
+      "raw1280": 41.54606220099993
+    },
+    "grid": [
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.65,
+      0.8,
+      0.9,
+      1.01
+    ],
+    "seconds": 362.158809552,
+    "scope": "exploratory MRSI: known date/prefix groups; Metro test filenames disjoint from prior tone sample, no independent date claim"
+  }
+]
