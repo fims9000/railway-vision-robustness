@@ -12,7 +12,7 @@ from weighted import solve_weighted
 SEEDS=(11,23)
 BETAS=(.05,.2)
 WINDOW=120
-SCENE_SOURCE='LPC_MOT'
+SCENE_SOURCE='MPNTrack'
 
 def corrupt(a,condition,seed):
     rng=np.random.default_rng(seed);fs=[]
