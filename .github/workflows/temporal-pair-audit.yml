@@ -1,0 +1,159 @@
+name: Temporal paired recovery and small-object feasibility
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/audit_temporal_complementarity.py','research/real_video/test_temporal_complementarity.py','research/real_video/audit_temporal_size_inventory.py','.github/workflows/temporal-pair-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+  HF_HUB_DISABLE_XET: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python -m pytest -q research/real_video/test_temporal_complementarity.py research/real_video/test_temporal_fuzzy.py
+  mot:
+    needs: verify
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ['02','09','10']
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-challenge-mot17-${{ matrix.group }}
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-policy
+          path: locked
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/audit_temporal_complementarity.py --dataset mot17 --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --policy locked/policy.json --weights yolov8s.pt --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pair-mot17-${{ matrix.group }}-${{ github.run_attempt }}
+          path: result.json
+          if-no-files-found: warn
+  rail:
+    needs: [verify,mot]
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - {group: '7.12', kind: tune}
+          - {group: '7.19', kind: tune}
+          - {group: '7.24', kind: tune}
+          - {group: '8.3', kind: tune}
+          - {group: '7.11', kind: challenge-mrsi}
+          - {group: '8.6', kind: challenge-mrsi}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Avoid simultaneous Zenodo acquisition with fit-label audit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 40); do
+            s=$(gh api repos/$GH_REPO/actions/runs/48114647634 --jq .status)
+            if [ "$s" = completed ]; then exit 0; fi
+            sleep 30
+          done
+          echo "Label audit still active; defer rail diagnostic acquisition"
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-${{ matrix.kind }}-${{ matrix.group }}
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-policy
+          path: locked
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/audit_temporal_complementarity.py --dataset mrsi --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --policy locked/policy.json --weights yolov8s.pt --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pair-mrsi-${{ matrix.group }}-${{ github.run_attempt }}
+          path: result.json
+          if-no-files-found: warn
+  size_inventory:
+    needs: [verify,rail]
+    if: ${{ always() && needs.verify.result == 'success' && needs.rail.result != 'cancelled' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        domain: ['F','M']
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Avoid concurrent Zenodo downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: test "$(gh api repos/$GH_REPO/actions/runs/48114647634 --jq .status)" = completed
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python research/real_video/audit_temporal_size_inventory.py --domain ${{ matrix.domain }} --output inventory.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-size-inventory-${{ matrix.domain }}-${{ github.run_attempt }}
+          path: inventory.json
+          if-no-files-found: warn
