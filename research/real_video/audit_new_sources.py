@@ -30,6 +30,18 @@ def probe(url,limit,parse_json=False):
         out['body_bytes_read']=len(b);out['sha256']=hashlib.sha256(b).hexdigest()
         return out,json.loads(b)
 
+def archive_probe(url):
+    # Only the official published resource, after verifying license.
+    assert urlparse(url).scheme=='https' and urlparse(url).hostname=='download.data.fid-move.de'
+    with requests.get(url,headers=dict(HEADERS,Range='bytes=0-31'),stream=True,timeout=(15,35)) as r:
+        out=dict(status=r.status_code,final_host=urlparse(r.url).hostname,content_range=r.headers.get('Content-Range'),content_length=r.headers.get('Content-Length'),content_type=r.headers.get('Content-Type'),body_bytes_read=0)
+        if r.status_code==206:
+            assert (out['content_range'] or '').startswith('bytes 0-31/')
+            b=r.raw.read(32)
+            out['body_bytes_read']=len(b)
+            out['seven_zip_magic']=b.startswith(bytes.fromhex('377abcaf271c'))
+        return out
+
 def main():
     out=dict(scope='Public metadata access only; no images or labels read, no access bypass, no evaluation.',railgoerl24={},rod={})
     try:
@@ -40,6 +52,11 @@ def main():
             out['railgoerl24']['metadata']={k:d.get(k) for k in ('id','title','license_id','license_title','license_url')}
             out['railgoerl24']['resources']=[{k:v.get(k) for k in ('id','name','format','size','mimetype','url_type')}|{'host':urlparse(v.get('url') or '').hostname} for v in d.get('resources',[])]
             out['railgoerl24']['status']='METADATA_AVAILABLE'
+            rgb=[v for v in d.get('resources',[]) if v.get('id')=='ec69888c-ead3-4486-98d2-b1908e3dcbaa']
+            assert len(rgb)==1 and rgb[0]['name']=='Annotated RGB data'
+            assert d['license_id']=='CC0 1.0'
+            out['railgoerl24']['archive_probe']=archive_probe(rgb[0]['url'])
+
         else:out['railgoerl24']['status']='METADATA_BLOCKED'
     except Exception as e:out['railgoerl24']['error']=type(e).__name__+': '+str(e)[:250]
     for name,url in [('authors_archive_page',ROD),('public_dataset_page',ROD_PUBLIC)]:
