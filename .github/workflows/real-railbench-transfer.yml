@@ -1,0 +1,106 @@
+name: RAIL-BENCH frozen external transfer
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/railbench_transfer.py','research/real_video/test_railbench_transfer.py','research/real_video/summarize_railbench_transfer.py','.github/workflows/real-railbench-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -m pytest -q research/real_video/test_railbench_transfer.py
+      - run: python research/real_video/railbench_transfer.py plan --output plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railbench-plan
+          path: plan.json
+      - id: matrix
+        run: python -c "import json,os; p=json.load(open('plan.json')); print('matrix='+json.dumps([v['index'] for v in p['shards']]),file=open(os.environ['GITHUB_OUTPUT'],'a'))"
+  score:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        index: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: joint-fit-1
+          run-id: 48089544143
+          github-token: ${{ github.token }}
+          path: joint
+      - uses: actions/download-artifact@v4
+        with:
+          name: joint-calibration-1
+          run-id: 48089544143
+          github-token: ${{ github.token }}
+          path: calibration
+      - uses: actions/download-artifact@v4
+        with:
+          name: arch-fit-1
+          run-id: 48072064356
+          github-token: ${{ github.token }}
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: dense-fit-1
+          run-id: 48086435558
+          github-token: ${{ github.token }}
+          path: dense
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt'); YOLO('yolov8s.pt')"
+      - run: python research/real_video/railbench_transfer.py score --plan locked/plan.json --index ${{ matrix.index }} --weights yolov8n.pt --joint joint --calibration calibration --reference reference --dense dense --output result.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: railbench-shard-${{ matrix.index }}-${{ github.run_attempt }}
+          path: result.json
+          if-no-files-found: warn
+  summary:
+    needs: [plan,score]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: railbench-shard-*
+          path: shards
+      - run: python research/real_video/summarize_railbench_transfer.py --plan locked/plan.json --shards shards --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railbench-summary
+          path: summary.json
