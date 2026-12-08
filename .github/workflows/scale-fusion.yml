@@ -1,0 +1,88 @@
+name: Compute-matched global scale fusion development
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/scale_fusion.py','research/real_video/test_scale_fusion.py','research/real_video/summarize_scale_fusion.py','.github/workflows/scale-fusion.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy pytest
+      - run: python -m pytest -q research/real_video/test_scale_fusion.py research/real_video/test_scale_diagnostic.py research/real_video/test_railbench_diagnostics.py
+  score:
+    needs: verify
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        index: [0,1,2,3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-plan
+          run-id: 48111405587
+          github-token: ${{ github.token }}
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-scale-${{ matrix.index }}-1
+          run-id: 48115466183
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/scale_fusion.py --index ${{ matrix.index }} --plan locked/plan.json --previous previous/scale.json --weights yolov8s.pt --output fusion.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scale-fusion-${{ matrix.index }}-${{ github.run_attempt }}
+          path: fusion.json
+          if-no-files-found: warn
+  summary:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-plan
+          run-id: 48111405587
+          github-token: ${{ github.token }}
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-scale-summary
+          run-id: 48115466183
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scale-fusion-*
+          path: shards
+      - run: python research/real_video/summarize_scale_fusion.py --plan locked/plan.json --reference previous/scale_summary.json --shards shards --output fusion_summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scale-fusion-summary
+          path: fusion_summary.json
