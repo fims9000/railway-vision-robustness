@@ -42,6 +42,53 @@ def archive_probe(url):
             out['seven_zip_magic']=b.startswith(bytes.fromhex('377abcaf271c'))
         return out
 
+def rod_layout(url,size):
+    """Read central directory of the author's public ZIP, not images/labels."""
+    import io,zipfile
+    from collections import Counter
+    from pathlib import PurePosixPath
+    class Reader(io.RawIOBase):
+        def __init__(self):
+            self.pos=0;self.received=0;self.session=requests.Session()
+        def seekable(self):return True
+        def readable(self):return True
+        def tell(self):return self.pos
+        def seek(self,offset,whence=0):
+            p={0:0,1:self.pos,2:size}[whence]+offset
+            if p<0:raise OSError('negative seek')
+            self.pos=p;return p
+        def read(self,n=-1):
+            if n<0:n=size-self.pos
+            n=max(0,min(n,size-self.pos))
+            if not n:return b''
+            a=self.pos;b=a+n
+            assert self.received+n<=4*1024*1024,'metadata range budget'
+            with self.session.get(url,headers=dict(HEADERS,Range=f'bytes={a}-{b-1}'),stream=True,timeout=(15,35)) as r:
+                assert r.status_code==206 and r.headers.get('Content-Range')==f'bytes {a}-{b-1}/{size}'
+                buf=r.raw.read(n+1);assert len(buf)==n
+            self.received+=n;self.pos=b;return buf
+    f=Reader()
+    try:
+        with zipfile.ZipFile(f) as z:
+            infos=[i for i in z.infolist() if not i.is_dir()]
+            assert len({i.filename for i in infos})==len(infos)
+            assert all(not PurePosixPath(i.filename).is_absolute() and '..' not in PurePosixPath(i.filename).parts for i in infos)
+            layout=Counter();ext=Counter();images=set();labels=set();semantic=0;docs=[]
+            for i in infos:
+                p=PurePosixPath(i.filename);parts=p.parts;lower=[v.lower() for v in parts]
+                suffix=p.suffix.lower();ext[suffix]+=1
+                layout['/'.join(parts[:-1])]+=1
+                for folder,ids,extensions in [('images',images,{'.jpg','.jpeg','.png','.bmp'}),('labels',labels,{'.txt'})]:
+                    if folder in lower and suffix in extensions:
+                        k=lower.index(folder);ids.add(tuple(parts[k+1:-1])+(p.stem,))
+                if 'semantic_labels' in lower:semantic+=1
+                if p.name.lower().startswith(('license','licence','readme','copying','terms')) or p.name.lower() in ('data.yaml','dataset.yaml','classes.txt'):
+                    docs.append(dict(name=p.name,size=i.file_size))
+            return dict(entries=len(infos),extensions=dict(ext),directory_counts=dict(layout),image_keys=len(images),
+                label_keys=len(labels),paired_image_label_keys=len(images&labels),semantic_entries=semantic,
+                documentation=docs,received_bytes=f.received,scope='ZIP central directory only; label contents, provenance, completeness and reuse license not verified.')
+    finally:f.session.close()
+
 def main():
     out=dict(scope='Public metadata access only; no images or labels read, no access bypass, no evaluation.',railgoerl24={},rod={})
     try:
@@ -81,6 +128,7 @@ def main():
                 b=r.raw.read(32);v['body_bytes_read']=len(b)
                 v['archive_signature']=('ZIP' if b.startswith(b'PK') else '7z' if b.startswith(bytes.fromhex('377abcaf271c')) else 'RAR' if b.startswith(b'Rar!') else 'unverified')
             out['rod']['download_header']=v
+        if v.get('archive_signature')=='ZIP':out['rod']['layout']=rod_layout(url,int(v['content_range'].split('/')[-1]))
     except Exception as e:out['rod']['download_header']={'error':type(e).__name__+': '+str(e)[:250]}
     Path('independent_source_metadata.json').write_text(json.dumps(out,indent=2,ensure_ascii=True)+'\n')
     print('INDEPENDENT_SOURCE_METADATA',json.dumps(out),flush=True)
