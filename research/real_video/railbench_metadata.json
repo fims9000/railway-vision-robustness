@@ -1,0 +1,98 @@
+{
+  "source": "RAIL-BENCH KIT official data",
+  "license": "Academic/noncommercial use only; no redistribution; cite arXiv:2604.22507",
+  "metadata": {
+    "source_overview": {
+      "sha256": "f9cef21bf183fbffe640b1645e3579425730d324c33ece41d7f280191e912bb6",
+      "rows": 20,
+      "columns": [
+        "dataset_name",
+        "image_height",
+        "image_width",
+        "web_link",
+        "data_contributor",
+        "note"
+      ],
+      "category_counts": {},
+      "source_mentions": {
+        "osdar": 3,
+        "mrsi": 0,
+        "youtube": 15,
+        "railsem": 0,
+        "rawped": 0
+      }
+    },
+    "object_overview": {
+      "sha256": "e8e08f270c3f1320bb0d69f40db148d5a94b8dc0072d3fd2b963b19606b354f6",
+      "rows": 2500,
+      "columns": [
+        "ID",
+        "image_name",
+        "image_path",
+        "split",
+        "image_width",
+        "image_height",
+        "original_dataset",
+        "original_scene",
+        "original_camera",
+        "original_frame_id",
+        "original_frame_name"
+      ],
+      "category_counts": {
+        "split": {
+          "train": 1500,
+          "val": 500,
+          "test": 500
+        },
+        "original_dataset": {
+          "OSDaR26_GAF": 489,
+          "Hannover_BadBentheim": 253,
+          "GAF": 241,
+          "Leipzig_Hannover": 202,
+          "Itzehoe_Westerland": 155,
+          "Hamburg_Bremen": 141,
+          "Hamburg_Itzehoe": 135,
+          "OSDaR23": 127,
+          "GED_Berlin": 122,
+          "Magdeburg_Leipzig": 106,
+          "Biederitz_Leipzig": 100,
+          "Hamburg_Frankfurt": 88,
+          "S4R": 70,
+          "Goettingen_Hannover": 66,
+          "Regensburg_Fuerth": 58,
+          "Rheine_Berlin": 45,
+          "OSDaR26_S4R": 43,
+          "Schelklingen_Gammertingen": 33,
+          "Dreiseenbahn": 26
+        }
+      },
+      "source_mentions": {
+        "osdar": 659,
+        "mrsi": 0,
+        "youtube": 0,
+        "railsem": 0,
+        "rawped": 0
+      }
+    }
+  },
+  "range": {
+    "annotations.zip": {
+      "status": 206,
+      "content_range": "bytes 0-63/5992335",
+      "content_length": "64",
+      "content_type": "application/zip",
+      "zip_header": true,
+      "bytes_read": 64
+    },
+    "images.zip": {
+      "status": 206,
+      "content_range": "bytes 0-63/24152122813",
+      "content_length": "64",
+      "content_type": "application/zip",
+      "zip_header": true,
+      "bytes_read": 64
+    }
+  },
+  "scope": "No image/label contents read; no hidden test use; metadata-only access feasibility",
+  "status": "METADATA_AVAILABLE"
+}
