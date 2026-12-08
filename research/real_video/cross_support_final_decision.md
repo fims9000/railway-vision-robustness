@@ -1,0 +1,2 @@
+# Final cross-support decision
+Run 48043135745, summary artifact 16160822063. 126 frames, 121 GT. Baseline 69/43/52, shared 73/45/48, bonus 76/45/45, v8s .25 75/43/46, v8s tuned 71/24/50. Seven additional TP with two FP vs raw; improvement over old shared +3TP/0FP; two Metro gain groups. Strict per-group zero added FP not met and recall +5.79 pp, FN reduction 13.46%, below original article gate. New visual verifier permits suppression of original false boxes; exploratory until independent validation. No manuscript changes.

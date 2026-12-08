@@ -1,0 +1,296 @@
+name: Frozen ROI visual verifier by scene
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/roi_verifier.py','research/real_video/roi_aggregate.py','research/real_video/run_roi_verifier.py','research/real_video/test_roi_verifier.py','.github/workflows/real-roi-verifier.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -m pytest -q research/real_video/test_roi_verifier.py research/real_video/test_cross_support.py research/real_video/test_dual_head.py research/real_video/test_support_shards.py
+  fit:
+    needs: verify
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: 'F:7.8'
+            key: F-7.8
+          - group: 'F:7.12'
+            key: F-7.12
+          - group: 'F:7.13'
+            key: F-7.13
+          - group: 'F:8.3'
+            key: F-8.3
+          - group: 'M:20201120'
+            key: M-20201120
+          - group: 'M:20201224'
+            key: M-20201224
+          - group: 'M:20210305'
+            key: M-20210305
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-dual-head-evidence
+          run-id: 47937092687
+          github-token: ${{ github.token }}
+          path: frozen_head
+      - if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: roi-fit-${{ matrix.key }}-*
+          path: resume
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+      - run: python research/real_video/run_roi_verifier.py group --group "${{ matrix.group }}" --weights yolov8n.pt --artifact frozen_head --output shard --resume resume
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roi-fit-${{ matrix.key }}-${{ github.run_attempt }}
+          path: shard/checkpoint.json
+          if-no-files-found: warn
+  fit_model:
+    needs: fit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-fit-*
+          path: shards
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_roi_verifier.py fit --shards shards --output trained.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roi-trained-${{ github.run_attempt }}
+          path: trained.json
+  tune:
+    needs: fit_model
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: 'F:7.19'
+            key: F-7.19
+          - group: 'F:7.24'
+            key: F-7.24
+          - group: 'M:20201106'
+            key: M-20201106
+          - group: 'M:20210115'
+            key: M-20210115
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-dual-head-evidence
+          run-id: 47937092687
+          github-token: ${{ github.token }}
+          path: frozen_head
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-trained-*
+          path: trained_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('trained_artifacts').glob('**/trained.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'trained.json')"
+      - if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: roi-tune-${{ matrix.key }}-*
+          path: resume
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+      - run: python research/real_video/run_roi_verifier.py group --group "${{ matrix.group }}" --weights yolov8n.pt --artifact frozen_head --output shard --resume resume --trained trained.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roi-tune-${{ matrix.key }}-${{ github.run_attempt }}
+          path: shard/checkpoint.json
+          if-no-files-found: warn
+  calibration:
+    needs: tune
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-tune-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-trained-*
+          path: trained_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('trained_artifacts').glob('**/trained.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'trained.json')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_roi_verifier.py calibrate --shards shards --trained trained.json --output calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roi-calibration-${{ github.run_attempt }}
+          path: calibration.json
+  test:
+    needs: calibration
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: 'F:7.11'
+            key: F-7.11
+          - group: 'F:7.28'
+            key: F-7.28
+          - group: 'F:7.31'
+            key: F-7.31
+          - group: 'F:8.6'
+            key: F-8.6
+          - group: 'M:20201112'
+            key: M-20201112
+          - group: 'M:20201113'
+            key: M-20201113
+          - group: 'M:20210226'
+            key: M-20210226
+          - group: 'IR:20201029'
+            key: IR-20201029
+          - group: 'IR:20201106'
+            key: IR-20201106
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-dual-head-evidence
+          run-id: 47937092687
+          github-token: ${{ github.token }}
+          path: frozen_head
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-trained-*
+          path: trained_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('trained_artifacts').glob('**/trained.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'trained.json')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-calibration-*
+          path: calibration_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('calibration_artifacts').glob('**/calibration.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'calibration.json')"
+      - if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: roi-test-${{ matrix.key }}-*
+          path: resume
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+      - run: python research/real_video/run_roi_verifier.py group --group "${{ matrix.group }}" --weights yolov8n.pt --artifact frozen_head --output shard --resume resume --trained trained.json --calibration calibration.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roi-test-${{ matrix.key }}-${{ github.run_attempt }}
+          path: shard/checkpoint.json
+          if-no-files-found: warn
+  summary:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-test-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-trained-*
+          path: trained_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('trained_artifacts').glob('**/trained.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'trained.json')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-calibration-*
+          path: calibration_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('calibration_artifacts').glob('**/calibration.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'calibration.json')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_roi_verifier.py summarize --shards shards --trained trained.json --calibration calibration.json --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roi-summary-${{ github.run_attempt }}
+          path: summary.json
+  stress_summary:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-test-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-trained-*
+          path: trained_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('trained_artifacts').glob('**/trained.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'trained.json')"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: roi-calibration-*
+          path: calibration_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('calibration_artifacts').glob('**/calibration.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'calibration.json')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_roi_verifier.py summarize --stress --shards shards --trained trained.json --calibration calibration.json --output stress.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roi-stress-${{ github.run_attempt }}
+          path: stress.json
