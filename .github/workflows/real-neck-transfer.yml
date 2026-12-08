@@ -1,0 +1,213 @@
+name: Frozen neck transfer and shared backbone calibration
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/neck_transfer.py','research/real_video/run_neck_transfer.py','research/real_video/test_neck_transfer.py','.github/workflows/real-neck-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -m pytest -q research/real_video/test_neck_transfer.py research/real_video/test_architecture_screen.py research/real_video/test_dual_head.py
+  tune:
+    needs: verify
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: 'F:7.19'
+            key: F-7.19
+          - group: 'F:7.24'
+            key: F-7.24
+          - group: 'M:20201106'
+            key: M-20201106
+          - group: 'M:20210115'
+            key: M-20210115
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: arch-fit-1
+          run-id: 48072064356
+          github-token: ${{ github.token }}
+          path: models
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-dual-head-evidence
+          run-id: 47937092687
+          github-token: ${{ github.token }}
+          path: old_head
+      - if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-tune-${{ matrix.key }}-*
+          path: resume
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+      - run: python research/real_video/run_neck_transfer.py group --group "${{ matrix.group }}" --weights yolov8n.pt --models models --old old_head --output shard --resume resume
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-tune-${{ matrix.key }}-${{ github.run_attempt }}
+          path: shard/
+          if-no-files-found: warn
+  calibration:
+    needs: tune
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-tune-*
+          path: shards
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_neck_transfer.py calibrate --shards shards --output calibration.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-calibration-${{ github.run_attempt }}
+          path: calibration.json
+  test:
+    needs: calibration
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - group: 'F:7.11'
+            key: F-7.11
+          - group: 'F:7.28'
+            key: F-7.28
+          - group: 'F:7.31'
+            key: F-7.31
+          - group: 'F:8.6'
+            key: F-8.6
+          - group: 'M:20201112'
+            key: M-20201112
+          - group: 'M:20201113'
+            key: M-20201113
+          - group: 'M:20210226'
+            key: M-20210226
+          - group: 'IR:20201029'
+            key: IR-20201029
+          - group: 'IR:20201106'
+            key: IR-20201106
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: arch-fit-1
+          run-id: 48072064356
+          github-token: ${{ github.token }}
+          path: models
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-dual-head-evidence
+          run-id: 47937092687
+          github-token: ${{ github.token }}
+          path: old_head
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-calibration-*
+          path: calibration_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('calibration_artifacts').glob('**/calibration.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'calibration.json')"
+      - if: github.run_attempt > 1
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-test-${{ matrix.key }}-*
+          path: resume
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+      - run: python research/real_video/run_neck_transfer.py group --group "${{ matrix.group }}" --weights yolov8n.pt --models models --old old_head --output shard --resume resume --calibration calibration.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transfer-test-${{ matrix.key }}-${{ github.run_attempt }}
+          path: shard/
+          if-no-files-found: warn
+  summary:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-test-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-calibration-*
+          path: calibration_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('calibration_artifacts').glob('**/calibration.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'calibration.json')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_neck_transfer.py summarize --shards shards --calibration calibration.json --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-summary-${{ github.run_attempt }}
+          path: summary.json
+  stress_summary:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && needs.test.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-test-*
+          path: shards
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: transfer-calibration-*
+          path: calibration_artifacts
+      - run: python -c "from pathlib import Path; import shutil; p=list(Path('calibration_artifacts').glob('**/calibration.json')); assert p and len({x.read_bytes() for x in p})==1; shutil.copy(p[0],'calibration.json')"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python research/real_video/run_neck_transfer.py summarize --shards shards --calibration calibration.json --output stress.json --stress
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transfer-stress-${{ github.run_attempt }}
+          path: stress.json
