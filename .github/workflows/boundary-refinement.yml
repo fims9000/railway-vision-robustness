@@ -1,0 +1,99 @@
+name: Frozen DFL boundary refinement development
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/boundary_refinement.py','research/real_video/test_boundary_refinement.py','research/real_video/summarize_boundary_refinement.py','.github/workflows/boundary-refinement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-plan
+          run-id: 48121357220
+          github-token: ${{ github.token }}
+          path: locked
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -m pytest -q research/real_video/test_boundary_refinement.py research/real_video/test_quality_features.py
+      - id: matrix
+        run: python -c "import json,os; p=json.load(open('locked/plan.json')); print('matrix='+json.dumps([x['index'] for x in p['shards'] if x['role'] in ('tune','challenge')]),file=open(os.environ['GITHUB_OUTPUT'],'a'))"
+  score:
+    needs: verify
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        index: ${{ fromJSON(needs.verify.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-plan
+          run-id: 48121357220
+          github-token: ${{ github.token }}
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-features-${{ matrix.index }}-1
+          run-id: 48121357220
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/boundary_refinement.py --index ${{ matrix.index }} --plan locked/plan.json --weights yolov8s.pt --reference previous/features.json --output boundary.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boundary-${{ matrix.index }}-${{ github.run_attempt }}
+          path: boundary.json
+          if-no-files-found: warn
+  summary:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-plan
+          run-id: 48121357220
+          github-token: ${{ github.token }}
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-summary
+          run-id: 48121357220
+          github-token: ${{ github.token }}
+          path: previous
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: boundary-*
+          path: shards
+      - run: python research/real_video/summarize_boundary_refinement.py --plan locked/plan.json --reference previous/summary.json --shards shards --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boundary-summary
+          path: summary.json
