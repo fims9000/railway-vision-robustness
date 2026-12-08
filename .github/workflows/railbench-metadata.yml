@@ -1,0 +1,23 @@
+name: RAIL-BENCH public source metadata audit
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/audit_railbench_source.py','.github/workflows/railbench-metadata.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5
+      - run: python research/real_video/audit_railbench_source.py --output railbench_metadata.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railbench-metadata-${{ github.run_attempt }}
+          path: railbench_metadata.json
