@@ -1,0 +1,1907 @@
+{
+  "fit": {
+    "fit_candidates": 2147,
+    "positive": 343,
+    "negative": 1804,
+    "fit_groups": [
+      "F:7.8",
+      "F:7.12",
+      "F:7.13",
+      "F:8.3",
+      "M:20201120",
+      "M:20201224",
+      "M:20210305"
+    ],
+    "dimensions": {
+      "scores": 5,
+      "geometry": 8,
+      "visual": 104
+    },
+    "regularization_C": 0.1,
+    "model_sha": "35ce9dec3cf69d9f7573ab0a2e1ff3ebf3024d0f6be1d095825d7165b2c49f5f",
+    "policy_sha": "a42c34bcecc1b11e30eccba3017976e61b8af60a1166cc82b97e87083547bc93",
+    "fit_frames": 126,
+    "fit_gt": 193
+  },
+  "calibration": {
+    "selected": "raw",
+    "modes": {
+      "union_max": {
+        "threshold": 0.7,
+        "tp": 28,
+        "fp": 6,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 7,
+            "fp": 3,
+            "base_tp": 9,
+            "cap": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 11,
+            "fp": 2,
+            "base_tp": 15,
+            "cap": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 6,
+            "fp": 0,
+            "base_tp": 9,
+            "cap": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 4,
+            "fp": 1,
+            "base_tp": 6,
+            "cap": 1
+          }
+        ]
+      },
+      "scores": {
+        "threshold": 0.5,
+        "tp": 38,
+        "fp": 12,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 7,
+            "fp": 6,
+            "base_tp": 9,
+            "cap": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 12,
+            "fp": 6,
+            "base_tp": 15,
+            "cap": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 10,
+            "fp": 0,
+            "base_tp": 9,
+            "cap": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 9,
+            "fp": 0,
+            "base_tp": 6,
+            "cap": 1
+          }
+        ]
+      },
+      "geometry": {
+        "threshold": 0.6,
+        "tp": 36,
+        "fp": 10,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 7,
+            "fp": 5,
+            "base_tp": 9,
+            "cap": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 10,
+            "fp": 4,
+            "base_tp": 15,
+            "cap": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 9,
+            "fp": 0,
+            "base_tp": 9,
+            "cap": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 10,
+            "fp": 1,
+            "base_tp": 6,
+            "cap": 1
+          }
+        ]
+      },
+      "visual": {
+        "threshold": 0.95,
+        "tp": 19,
+        "fp": 2,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 0,
+            "fp": 1,
+            "base_tp": 9,
+            "cap": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 4,
+            "fp": 1,
+            "base_tp": 15,
+            "cap": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 8,
+            "fp": 0,
+            "base_tp": 9,
+            "cap": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 7,
+            "fp": 0,
+            "base_tp": 6,
+            "cap": 1
+          }
+        ]
+      }
+    },
+    "raw_tp": 39,
+    "raw_fp": 20,
+    "trained_sha": "e3d64cbb423830348a2a2ca70aee27791a4fedfe4354468ae57f3df2c96a9aff",
+    "grid": [
+      0.01,
+      0.025,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95,
+      1.01
+    ],
+    "groups": [
+      "F:7.19",
+      "F:7.24",
+      "M:20201106",
+      "M:20210115"
+    ]
+  },
+  "rgb": {
+    "calibration": {
+      "selected": "raw",
+      "modes": {
+        "union_max": {
+          "threshold": 0.7,
+          "tp": 28,
+          "fp": 6,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 7,
+              "fp": 3,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 11,
+              "fp": 2,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 6,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 4,
+              "fp": 1,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        },
+        "scores": {
+          "threshold": 0.5,
+          "tp": 38,
+          "fp": 12,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 7,
+              "fp": 6,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 12,
+              "fp": 6,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 10,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 9,
+              "fp": 0,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        },
+        "geometry": {
+          "threshold": 0.6,
+          "tp": 36,
+          "fp": 10,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 7,
+              "fp": 5,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 10,
+              "fp": 4,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 9,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 10,
+              "fp": 1,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        },
+        "visual": {
+          "threshold": 0.95,
+          "tp": 19,
+          "fp": 2,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 0,
+              "fp": 1,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 4,
+              "fp": 1,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 8,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 7,
+              "fp": 0,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        }
+      },
+      "raw_tp": 39,
+      "raw_fp": 20,
+      "trained_sha": "e3d64cbb423830348a2a2ca70aee27791a4fedfe4354468ae57f3df2c96a9aff",
+      "grid": [
+        0.01,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+        1.01
+      ],
+      "groups": [
+        "F:7.19",
+        "F:7.24",
+        "M:20201106",
+        "M:20210115"
+      ]
+    },
+    "totals": {
+      "geometry": {
+        "tp": 68,
+        "fp": 18,
+        "fn": 53,
+        "gt": 121,
+        "frames": 126
+      },
+      "head": {
+        "tp": 61,
+        "fp": 13,
+        "fn": 60,
+        "gt": 121,
+        "frames": 126
+      },
+      "larger": {
+        "tp": 71,
+        "fp": 24,
+        "fn": 50,
+        "gt": 121,
+        "frames": 126
+      },
+      "larger25": {
+        "tp": 75,
+        "fp": 43,
+        "fn": 46,
+        "gt": 121,
+        "frames": 126
+      },
+      "pretrained_ensemble": {
+        "tp": 70,
+        "fp": 39,
+        "fn": 51,
+        "gt": 121,
+        "frames": 126
+      },
+      "raw": {
+        "tp": 69,
+        "fp": 43,
+        "fn": 52,
+        "gt": 121,
+        "frames": 126
+      },
+      "raw1280_25": {
+        "tp": 67,
+        "fp": 47,
+        "fn": 54,
+        "gt": 121,
+        "frames": 126
+      },
+      "raw_tuned": {
+        "tp": 50,
+        "fp": 5,
+        "fn": 71,
+        "gt": 121,
+        "frames": 126
+      },
+      "scores": {
+        "tp": 73,
+        "fp": 23,
+        "fn": 48,
+        "gt": 121,
+        "frames": 126
+      },
+      "selected": {
+        "tp": 69,
+        "fp": 43,
+        "fn": 52,
+        "gt": 121,
+        "frames": 126
+      },
+      "shared_head": {
+        "tp": 73,
+        "fp": 45,
+        "fn": 48,
+        "gt": 121,
+        "frames": 126
+      },
+      "support_bonus": {
+        "tp": 76,
+        "fp": 45,
+        "fn": 45,
+        "gt": 121,
+        "frames": 126
+      },
+      "union_max": {
+        "tp": 64,
+        "fp": 14,
+        "fn": 57,
+        "gt": 121,
+        "frames": 126
+      },
+      "visual": {
+        "tp": 29,
+        "fp": 0,
+        "fn": 92,
+        "gt": 121,
+        "frames": 126
+      }
+    },
+    "per_group": [
+      {
+        "group": "F:7.11",
+        "method": "geometry",
+        "tp": 10,
+        "fp": 1,
+        "fn": 3,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "head",
+        "tp": 6,
+        "fp": 3,
+        "fn": 7,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "larger",
+        "tp": 12,
+        "fp": 4,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "larger25",
+        "tp": 12,
+        "fp": 8,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "pretrained_ensemble",
+        "tp": 11,
+        "fp": 8,
+        "fn": 2,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "raw",
+        "tp": 12,
+        "fp": 8,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "raw1280_25",
+        "tp": 12,
+        "fp": 8,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "raw_tuned",
+        "tp": 8,
+        "fp": 0,
+        "fn": 5,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "scores",
+        "tp": 11,
+        "fp": 3,
+        "fn": 2,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "selected",
+        "tp": 12,
+        "fp": 8,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "shared_head",
+        "tp": 12,
+        "fp": 8,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "support_bonus",
+        "tp": 12,
+        "fp": 8,
+        "fn": 1,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "union_max",
+        "tp": 8,
+        "fp": 1,
+        "fn": 5,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.11",
+        "method": "visual",
+        "tp": 3,
+        "fp": 0,
+        "fn": 10,
+        "gt": 13,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "geometry",
+        "tp": 0,
+        "fp": 8,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "head",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "larger",
+        "tp": 0,
+        "fp": 15,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "larger25",
+        "tp": 0,
+        "fp": 18,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "pretrained_ensemble",
+        "tp": 0,
+        "fp": 17,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "raw",
+        "tp": 0,
+        "fp": 15,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "raw1280_25",
+        "tp": 0,
+        "fp": 10,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "raw_tuned",
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "scores",
+        "tp": 0,
+        "fp": 10,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "selected",
+        "tp": 0,
+        "fp": 15,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "shared_head",
+        "tp": 0,
+        "fp": 16,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "support_bonus",
+        "tp": 0,
+        "fp": 16,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "union_max",
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.28",
+        "method": "visual",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "geometry",
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "head",
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "larger",
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "larger25",
+        "tp": 0,
+        "fp": 11,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "pretrained_ensemble",
+        "tp": 0,
+        "fp": 7,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "raw",
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "raw1280_25",
+        "tp": 0,
+        "fp": 15,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "raw_tuned",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "scores",
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "selected",
+        "tp": 0,
+        "fp": 6,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "shared_head",
+        "tp": 0,
+        "fp": 7,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "support_bonus",
+        "tp": 0,
+        "fp": 7,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "union_max",
+        "tp": 0,
+        "fp": 5,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:7.31",
+        "method": "visual",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "gt": 0,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "geometry",
+        "tp": 13,
+        "fp": 0,
+        "fn": 5,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "head",
+        "tp": 10,
+        "fp": 3,
+        "fn": 8,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "larger",
+        "tp": 14,
+        "fp": 2,
+        "fn": 4,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "larger25",
+        "tp": 15,
+        "fp": 5,
+        "fn": 3,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "pretrained_ensemble",
+        "tp": 14,
+        "fp": 6,
+        "fn": 4,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "raw",
+        "tp": 14,
+        "fp": 9,
+        "fn": 4,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "raw1280_25",
+        "tp": 15,
+        "fp": 7,
+        "fn": 3,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "raw_tuned",
+        "tp": 9,
+        "fp": 0,
+        "fn": 9,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "scores",
+        "tp": 13,
+        "fp": 5,
+        "fn": 5,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "selected",
+        "tp": 14,
+        "fp": 9,
+        "fn": 4,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "shared_head",
+        "tp": 14,
+        "fp": 9,
+        "fn": 4,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "support_bonus",
+        "tp": 14,
+        "fp": 9,
+        "fn": 4,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "union_max",
+        "tp": 12,
+        "fp": 3,
+        "fn": 6,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "F:8.6",
+        "method": "visual",
+        "tp": 3,
+        "fp": 0,
+        "fn": 15,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "geometry",
+        "tp": 32,
+        "fp": 0,
+        "fn": 6,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "head",
+        "tp": 29,
+        "fp": 0,
+        "fn": 9,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "larger",
+        "tp": 33,
+        "fp": 0,
+        "fn": 5,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "larger25",
+        "tp": 35,
+        "fp": 1,
+        "fn": 3,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "pretrained_ensemble",
+        "tp": 35,
+        "fp": 1,
+        "fn": 3,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "raw",
+        "tp": 34,
+        "fp": 5,
+        "fn": 4,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "raw1280_25",
+        "tp": 34,
+        "fp": 7,
+        "fn": 4,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "raw_tuned",
+        "tp": 29,
+        "fp": 0,
+        "fn": 9,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "scores",
+        "tp": 33,
+        "fp": 0,
+        "fn": 5,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "selected",
+        "tp": 34,
+        "fp": 5,
+        "fn": 4,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "shared_head",
+        "tp": 34,
+        "fp": 5,
+        "fn": 4,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "support_bonus",
+        "tp": 34,
+        "fp": 5,
+        "fn": 4,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "union_max",
+        "tp": 32,
+        "fp": 0,
+        "fn": 6,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201112",
+        "method": "visual",
+        "tp": 17,
+        "fp": 0,
+        "fn": 21,
+        "gt": 38,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "geometry",
+        "tp": 7,
+        "fp": 0,
+        "fn": 27,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "head",
+        "tp": 12,
+        "fp": 0,
+        "fn": 22,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "larger",
+        "tp": 8,
+        "fp": 0,
+        "fn": 26,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "larger25",
+        "tp": 9,
+        "fp": 0,
+        "fn": 25,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "pretrained_ensemble",
+        "tp": 7,
+        "fp": 0,
+        "fn": 27,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "raw",
+        "tp": 7,
+        "fp": 0,
+        "fn": 27,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "raw1280_25",
+        "tp": 6,
+        "fp": 0,
+        "fn": 28,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "raw_tuned",
+        "tp": 4,
+        "fp": 0,
+        "fn": 30,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "scores",
+        "tp": 11,
+        "fp": 0,
+        "fn": 23,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "selected",
+        "tp": 7,
+        "fp": 0,
+        "fn": 27,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "shared_head",
+        "tp": 11,
+        "fp": 0,
+        "fn": 23,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "support_bonus",
+        "tp": 11,
+        "fp": 0,
+        "fn": 23,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "union_max",
+        "tp": 11,
+        "fp": 0,
+        "fn": 23,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20201113",
+        "method": "visual",
+        "tp": 6,
+        "fp": 0,
+        "fn": 28,
+        "gt": 34,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "geometry",
+        "tp": 6,
+        "fp": 6,
+        "fn": 12,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "head",
+        "tp": 4,
+        "fp": 0,
+        "fn": 14,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "larger",
+        "tp": 4,
+        "fp": 0,
+        "fn": 14,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "larger25",
+        "tp": 4,
+        "fp": 0,
+        "fn": 14,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "pretrained_ensemble",
+        "tp": 3,
+        "fp": 0,
+        "fn": 15,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "raw",
+        "tp": 2,
+        "fp": 0,
+        "fn": 16,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "raw1280_25",
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "raw_tuned",
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "scores",
+        "tp": 5,
+        "fp": 0,
+        "fn": 13,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "selected",
+        "tp": 2,
+        "fp": 0,
+        "fn": 16,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "shared_head",
+        "tp": 2,
+        "fp": 0,
+        "fn": 16,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "support_bonus",
+        "tp": 5,
+        "fp": 0,
+        "fn": 13,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "union_max",
+        "tp": 1,
+        "fp": 0,
+        "fn": 17,
+        "gt": 18,
+        "frames": 18
+      },
+      {
+        "group": "M:20210226",
+        "method": "visual",
+        "tp": 0,
+        "fp": 0,
+        "fn": 18,
+        "gt": 18,
+        "frames": 18
+      }
+    ],
+    "gain_groups": [],
+    "delta_tp": 0,
+    "delta_fp": 0,
+    "scope": "Previously inspected RGB groups; exploratory. IR is separate sensor stress, not independent RGB confirmation."
+  },
+  "ir": {
+    "calibration": {
+      "selected": "raw",
+      "modes": {
+        "union_max": {
+          "threshold": 0.7,
+          "tp": 28,
+          "fp": 6,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 7,
+              "fp": 3,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 11,
+              "fp": 2,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 6,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 4,
+              "fp": 1,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        },
+        "scores": {
+          "threshold": 0.5,
+          "tp": 38,
+          "fp": 12,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 7,
+              "fp": 6,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 12,
+              "fp": 6,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 10,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 9,
+              "fp": 0,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        },
+        "geometry": {
+          "threshold": 0.6,
+          "tp": 36,
+          "fp": 10,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 7,
+              "fp": 5,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 10,
+              "fp": 4,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 9,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 10,
+              "fp": 1,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        },
+        "visual": {
+          "threshold": 0.95,
+          "tp": 19,
+          "fp": 2,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 0,
+              "fp": 1,
+              "base_tp": 9,
+              "cap": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 4,
+              "fp": 1,
+              "base_tp": 15,
+              "cap": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 8,
+              "fp": 0,
+              "base_tp": 9,
+              "cap": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 7,
+              "fp": 0,
+              "base_tp": 6,
+              "cap": 1
+            }
+          ]
+        }
+      },
+      "raw_tp": 39,
+      "raw_fp": 20,
+      "trained_sha": "e3d64cbb423830348a2a2ca70aee27791a4fedfe4354468ae57f3df2c96a9aff",
+      "grid": [
+        0.01,
+        0.025,
+        0.05,
+        0.075,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        0.95,
+        1.01
+      ],
+      "groups": [
+        "F:7.19",
+        "F:7.24",
+        "M:20201106",
+        "M:20210115"
+      ]
+    },
+    "totals": {
+      "geometry": {
+        "tp": 44,
+        "fp": 3,
+        "fn": 21,
+        "gt": 65,
+        "frames": 36
+      },
+      "head": {
+        "tp": 37,
+        "fp": 3,
+        "fn": 28,
+        "gt": 65,
+        "frames": 36
+      },
+      "larger": {
+        "tp": 46,
+        "fp": 5,
+        "fn": 19,
+        "gt": 65,
+        "frames": 36
+      },
+      "larger25": {
+        "tp": 48,
+        "fp": 5,
+        "fn": 17,
+        "gt": 65,
+        "frames": 36
+      },
+      "pretrained_ensemble": {
+        "tp": 46,
+        "fp": 3,
+        "fn": 19,
+        "gt": 65,
+        "frames": 36
+      },
+      "raw": {
+        "tp": 44,
+        "fp": 4,
+        "fn": 21,
+        "gt": 65,
+        "frames": 36
+      },
+      "raw1280_25": {
+        "tp": 42,
+        "fp": 3,
+        "fn": 23,
+        "gt": 65,
+        "frames": 36
+      },
+      "raw_tuned": {
+        "tp": 35,
+        "fp": 2,
+        "fn": 30,
+        "gt": 65,
+        "frames": 36
+      },
+      "scores": {
+        "tp": 50,
+        "fp": 5,
+        "fn": 15,
+        "gt": 65,
+        "frames": 36
+      },
+      "selected": {
+        "tp": 44,
+        "fp": 4,
+        "fn": 21,
+        "gt": 65,
+        "frames": 36
+      },
+      "shared_head": {
+        "tp": 51,
+        "fp": 4,
+        "fn": 14,
+        "gt": 65,
+        "frames": 36
+      },
+      "support_bonus": {
+        "tp": 51,
+        "fp": 4,
+        "fn": 14,
+        "gt": 65,
+        "frames": 36
+      },
+      "union_max": {
+        "tp": 48,
+        "fp": 4,
+        "fn": 17,
+        "gt": 65,
+        "frames": 36
+      },
+      "visual": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 55,
+        "gt": 65,
+        "frames": 36
+      }
+    },
+    "per_group": [
+      {
+        "group": "IR:20201029",
+        "method": "geometry",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "head",
+        "tp": 22,
+        "fp": 0,
+        "fn": 11,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "larger",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "larger25",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "pretrained_ensemble",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "raw",
+        "tp": 30,
+        "fp": 0,
+        "fn": 3,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "raw1280_25",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "raw_tuned",
+        "tp": 28,
+        "fp": 0,
+        "fn": 5,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "scores",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "selected",
+        "tp": 30,
+        "fp": 0,
+        "fn": 3,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "shared_head",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "support_bonus",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "union_max",
+        "tp": 31,
+        "fp": 0,
+        "fn": 2,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201029",
+        "method": "visual",
+        "tp": 4,
+        "fp": 0,
+        "fn": 29,
+        "gt": 33,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "geometry",
+        "tp": 13,
+        "fp": 3,
+        "fn": 19,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "head",
+        "tp": 15,
+        "fp": 3,
+        "fn": 17,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "larger",
+        "tp": 15,
+        "fp": 5,
+        "fn": 17,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "larger25",
+        "tp": 17,
+        "fp": 5,
+        "fn": 15,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "pretrained_ensemble",
+        "tp": 15,
+        "fp": 3,
+        "fn": 17,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "raw",
+        "tp": 14,
+        "fp": 4,
+        "fn": 18,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "raw1280_25",
+        "tp": 11,
+        "fp": 3,
+        "fn": 21,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "raw_tuned",
+        "tp": 7,
+        "fp": 2,
+        "fn": 25,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "scores",
+        "tp": 19,
+        "fp": 5,
+        "fn": 13,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "selected",
+        "tp": 14,
+        "fp": 4,
+        "fn": 18,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "shared_head",
+        "tp": 20,
+        "fp": 4,
+        "fn": 12,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "support_bonus",
+        "tp": 20,
+        "fp": 4,
+        "fn": 12,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "union_max",
+        "tp": 17,
+        "fp": 4,
+        "fn": 15,
+        "gt": 32,
+        "frames": 18
+      },
+      {
+        "group": "IR:20201106",
+        "method": "visual",
+        "tp": 6,
+        "fp": 0,
+        "fn": 26,
+        "gt": 32,
+        "frames": 18
+      }
+    ],
+    "gain_groups": [],
+    "delta_tp": 0,
+    "delta_fp": 0,
+    "scope": "Previously inspected RGB groups; exploratory. IR is separate sensor stress, not independent RGB confirmation."
+  }
+}
