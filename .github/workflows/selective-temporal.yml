@@ -1,0 +1,280 @@
+name: Selective temporal readout development gate
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/selective_temporal.py','research/real_video/run_selective_temporal.py','research/real_video/test_selective_temporal.py','research/real_video/test_selective_gate.py','research/real_video/summarize_selective_temporal.py','.github/workflows/selective-temporal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+  HF_HUB_DISABLE_XET: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python -m pytest -q research/real_video/test_temporal_fuzzy.py research/real_video/test_selective_temporal.py research/real_video/test_selective_gate.py
+  pilot:
+    needs: verify
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ['02','09','10']
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-challenge-mot17-${{ matrix.group }}
+          path: reference
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_selective_temporal.py --dataset mot17 --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-pilot-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+
+  pilot_summary:
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          pattern: temporal-challenge-mot17-*
+          path: refs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: selective-pilot-*
+          path: runs
+      - run: python research/real_video/summarize_selective_temporal.py --mode pilot --runs runs --refs refs --output pilot.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-pilot-summary
+          path: pilot.json
+          if-no-files-found: warn
+  acquisition_gate:
+    needs: pilot_summary
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Avoid concurrent Zenodo reads with ongoing diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 112); do
+            s=$(gh api repos/$GH_REPO/actions/runs/48158491307 --jq .status)
+            if [ "$s" = completed ]; then exit 0; fi
+            sleep 60
+          done
+          echo "Diagnostic still active: defer Zenodo acquisition"
+          exit 1
+  tune:
+    needs: acquisition_gate
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ['7.12','7.19','7.24','8.3']
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-tune-${{ matrix.group }}
+          path: reference
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_selective_temporal.py --dataset mrsi --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-tune-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+
+  calibration:
+    needs: tune
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      eligible: ${{ steps.gate.outputs.eligible }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          pattern: temporal-tune-*
+          path: refs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: selective-tune-*
+          path: runs
+      - run: python research/real_video/summarize_selective_temporal.py --mode calibrate --runs runs --refs refs --output policy.json
+      - id: gate
+        run: python -c "import json; print('eligible='+str(json.load(open('policy.json'))['eligible']).lower())" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-policy
+          path: policy.json
+          if-no-files-found: warn
+  challenge:
+    needs: calibration
+    if: needs.calibration.outputs.eligible == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {dataset: mrsi, group: '7.11'}
+          - {dataset: mrsi, group: '7.28'}
+          - {dataset: mrsi, group: '7.31'}
+          - {dataset: mrsi, group: '8.6'}
+          - {dataset: mot17, group: '02'}
+          - {dataset: mot17, group: '04'}
+          - {dataset: mot17, group: '05'}
+          - {dataset: mot17, group: '09'}
+          - {dataset: mot17, group: '10'}
+          - {dataset: mot17, group: '11'}
+          - {dataset: mot17, group: '13'}
+          - {dataset: mot20, group: '01'}
+          - {dataset: mot20, group: '02'}
+          - {dataset: mot20, group: '03'}
+          - {dataset: mot20, group: '05'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-challenge-${{ matrix.dataset }}-${{ matrix.group }}
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          name: selective-policy
+          path: locked
+      - run: python -c "import json; assert json.load(open('locked/policy.json'))['eligible']"
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_selective_temporal.py --dataset ${{ matrix.dataset }} --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-challenge-${{ matrix.dataset }}-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+
+  summary:
+    needs: [calibration,challenge]
+    if: needs.calibration.outputs.eligible == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          pattern: temporal-tune-*
+          path: refs
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          pattern: temporal-challenge-*
+          path: refs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: selective-tune-*
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: selective-challenge-*
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          name: selective-policy
+          path: locked
+      - run: python research/real_video/summarize_selective_temporal.py --mode summary --runs runs --refs refs --policy locked/policy.json --output summary.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selective-summary
+          path: summary.json
+          if-no-files-found: warn
