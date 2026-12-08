@@ -1,0 +1,43 @@
+name: Frozen OSDaR23 development transfer
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/run_osdar_transfer.py','research/real_video/test_osdar_transfer.py','.github/workflows/real-osdar-transfer.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  transfer:
+    strategy:
+      fail-fast: false
+      matrix:
+        sequence: ['2_station_berliner_tor_2.1','5_station_bergedorf_5.2','6_station_klein_flottbek_6.1','8_station_altona_8.3']
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      YOLO_CONFIG_DIR: /tmp/ultralytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-dual-head-evidence
+          run-id: 47937092687
+          github-token: ${{ github.token }}
+          path: frozen_head
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5
+      - run: python -m pytest -q research/real_video/test_osdar_transfer.py research/real_video/test_dual_head.py
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8n.pt')"
+      - run: python research/real_video/run_osdar_transfer.py --sequence "${{ matrix.sequence }}" --weights yolov8n.pt --artifact frozen_head --output osdar_results --scratch "$RUNNER_TEMP/osdar"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: osdar-transfer-${{ matrix.sequence }}
+          path: osdar_results/
+          if-no-files-found: warn
