@@ -1,0 +1,94 @@
+name: Frozen high-resolution localization quality development
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/quality_development_plan.py','research/real_video/quality_features.py','research/real_video/fit_quality.py','research/real_video/test_quality_features.py','.github/workflows/quality-development.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -m pytest -q research/real_video/test_quality_features.py
+      - run: python research/real_video/quality_development_plan.py --output plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-plan
+          path: plan.json
+      - id: matrix
+        run: python -c "import json,os; p=json.load(open('plan.json')); print('matrix='+json.dumps([x['index'] for x in p['shards']]),file=open(os.environ['GITHUB_OUTPUT'],'a'))"
+  features:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        index: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-plan
+          path: locked
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/quality_features.py --index ${{ matrix.index }} --plan locked/plan.json --weights yolov8s.pt --output features.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-features-${{ matrix.index }}-${{ github.run_attempt }}
+          path: features.json
+          if-no-files-found: warn
+  fit:
+    needs: [plan,features]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-learn
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          name: railbench-scale-summary
+          run-id: 48115466183
+          github-token: ${{ github.token }}
+          path: reference
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: quality-features-*
+          path: shards
+      - run: python research/real_video/fit_quality.py --plan locked/plan.json --shards shards --reference reference/scale_summary.json --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: quality-summary
+          path: |
+            summary.json
+            quality_policy.json
