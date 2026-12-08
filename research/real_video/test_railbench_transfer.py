@@ -26,4 +26,7 @@ def test_val_not_train_or_test():
     with zipfile.ZipFile(b,'w') as z:
         for n in ('object/annotations_train.json','object/annotations_val.json','object/annotations_test.json'):
             z.writestr(n,json.dumps(doc))
-    assert val_annotations(b.getvalue())[0]=='object/annotations_val.json'
+    assert split_annotations(b.getvalue(),'val')[0]=='object/annotations_val.json'
+    assert split_annotations(b.getvalue(),'train')[0]=='object/annotations_train.json'
+    import pytest
+    with pytest.raises(AssertionError):split_annotations(b.getvalue(),'test')

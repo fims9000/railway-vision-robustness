@@ -26,6 +26,8 @@ THRESHOLDS={
     'neck30':('neck',.30),'neck65':('neck',.65),'M3score':('M3score',.50),
     'M2b':('M2b',.65),'M2b_pooled':('M2b',.25),'M6':('M6',.80),'M6_pooled':('M6',.65),
     'M7':('M7',.65),'M7_pooled':('M7',.40)}
+EXTERNAL_SPLIT='train'
+EXPECTED_SOURCES={'Dreiseenbahn':26,'GED_Berlin':122,'Schelklingen_Gammertingen':33}
 MAX_SHARD=400*1024*1024
 MAX_FRAMES=40
 
@@ -86,21 +88,22 @@ def person_gt(annotations,w,hgt):
         rows.append([0,0,xx,yy,x2-xx,y2-yy,1,1,1.])
     return np.asarray(rows,float).reshape(-1,9)
 
-def val_annotations(raw):
+def split_annotations(raw,split=EXTERNAL_SPLIT):
+    assert split in ('train','val'), 'hidden test prohibited'
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
-        names=[n for n in z.namelist() if n.lower().endswith('.json') and re.search(r'(^|[/_.-])val(?![a-z])',n.lower())]
+        names=[n for n in z.namelist() if n.lower().endswith('.json') and re.search(r'(^|[/_.-])'+split+r'(?![a-z])',n.lower())]
         matches=[]
         for n in names:
             assert z.getinfo(n).file_size<30*1024*1024
             b=z.read(n);obj=json.loads(b)
             if isinstance(obj,dict) and {'images','categories','annotations'}<=set(obj) and any(int(c['id'])==5 and c['name'].lower()=='person' for c in obj['categories']):matches.append((n,b,obj))
-        assert len(matches)==1,('expected one person annotation val JSON',names,[v[0] for v in matches])
+        assert len(matches)==1,('expected one public person annotation JSON',names,[v[0] for v in matches])
         return matches[0]
 
 def resolve_image(row,infos,byname):
     name=PurePosixPath(row['image_name']).name
     path=row['image_path'].replace('\\','/').lstrip('./')
-    candidates=[v for v in byname.get(name,[]) if not re.search(r'(^|/)(train|test)(/|$)',v.filename.lower())]
+    candidates=[v for v in byname.get(name,[]) if not re.search(r'(^|/)(val|test)(/|$)',v.filename.lower())]
     exact=[v for v in candidates if v.filename==path or v.filename.endswith('/'+path) or v.filename==path.rstrip('/')+'/'+name or v.filename.endswith('/'+path.rstrip('/')+'/'+name)]
     if exact:candidates=exact
     assert len(candidates)==1,('image mapping not unique',name,[v.filename for v in candidates])
@@ -113,16 +116,18 @@ def build_plan(z):
     src=csv_rows(raw_sources);meta=csv_rows(raw_rows)
     mapping,links=source_groups(src)
     ann=get_bounded(OBJ+'annotations.zip',12*1024*1024)
-    aname,ab,doc=val_annotations(ann)
-    val=[r for r in meta if r['split']=='val']
-    assert len(meta)==2500 and len(val)==500
+    aname,ab,doc=split_annotations(ann)
+    val=[r for r in meta if r['split']==EXTERNAL_SPLIT]
+    assert len(meta)==2500 and len(val)==1500
+    eligible=[r for r in val if r['original_dataset'] in mapping]
+    assert dict(Counter(r['original_dataset'] for r in eligible))==EXPECTED_SOURCES,'source inventory changed'
+    eligible_ids={int(r['ID']) for r in eligible}
     ims={int(v['id']):v for v in doc['images']}
     assert len(ims)==len(doc['images'])==len(val)
     byid=defaultdict(list)
     for a in doc['annotations']:
-        assert int(a['image_id']) in ims
-        byid[int(a['image_id'])].append(a)
-    assert set(ims)=={int(r['ID']) for r in val},'metadata/val annotation ID mismatch'
+        if int(a['image_id']) in eligible_ids:byid[int(a['image_id'])].append(a)
+    assert set(ims)=={int(r['ID']) for r in val},'metadata/public annotation ID mismatch'
     infos={v.filename:v for v in z.infolist() if not v.is_dir()}
     byname=defaultdict(list)
     for v in infos.values():byname[PurePosixPath(v.filename).name].append(v)
@@ -140,8 +145,8 @@ def build_plan(z):
         info=resolve_image(row,infos,byname)
         uid=digest([source,row['original_scene'],row['original_camera'],row['original_frame_id'],iid])
         selected.append(dict(id=uid,group=mapping[source],source=source,scene=digest([source,row['original_scene']]),info=info,gt=gt,width=w,height=hh))
-    assert selected and len({v['id'] for v in selected})==len(selected)
-    assert len(selected)+sum(exclusions.values())==500
+    assert selected and len({v['id'] for v in selected})==len(selected),(dict(mapping),dict(source_counts),dict(exclusions))
+    assert len(selected)+sum(exclusions.values())==1500
     # All qualified val frames; no label-count sampling. Deterministic
     # packing by compressed bytes and count only, not by predictions.
     selected.sort(key=lambda v:v['id']);shards=[];size=0
@@ -150,7 +155,7 @@ def build_plan(z):
         assert n<=MAX_SHARD
         if not shards or len(shards[-1])>=MAX_FRAMES or size+n>MAX_SHARD:shards.append([]);size=0
         shards[-1].append(v);size+=n
-    out=dict(schema=1,scope='External RAIL-BENCH official val; verified named source videos; crowd/ignore person frames excluded; no hidden test; no training.',
+    out=dict(schema=1,scope='External RAIL-BENCH public train used exclusively as held-out transfer; verified named source videos; crowd/ignore person frames excluded; no hidden test; no training.',split=EXTERNAL_SPLIT,
         source_sha=SOURCE_SHA,metadata_sha=ROWS_SHA,annotation_sha=h(ab),annotation_archive_sha=h(ann),annotation_member=aname,
         source_groups=mapping,source_video_counts={k:len(v) for k,v in links.items()},source_val_counts=dict(source_counts),
         exclusions=dict(exclusions),frames=len(selected),gt=sum(len(v['gt']) for v in selected),
