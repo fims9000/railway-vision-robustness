@@ -1,0 +1,54 @@
+[
+  {
+    "job_id": 147366217961,
+    "sequence": "8_station_altona_8.3",
+    "url": "https://download.data.fid-move.de/dzsf/osdar23/8_station_altona_8.3.zip",
+    "doi": "10.57806/9mv146r0",
+    "license": "CC BY-SA 3.0 DE sensor data; CC0 annotations",
+    "status": "BLOCKED",
+    "errors": [],
+    "completed": 0,
+    "http_status": 200,
+    "error": "RuntimeError: HTML/access page rather than archive",
+    "seconds": 1.1045855379999807
+  },
+  {
+    "job_id": 147366218415,
+    "sequence": "6_station_klein_flottbek_6.1",
+    "url": "https://download.data.fid-move.de/dzsf/osdar23/6_station_klein_flottbek_6.1.zip",
+    "doi": "10.57806/9mv146r0",
+    "license": "CC BY-SA 3.0 DE sensor data; CC0 annotations",
+    "status": "BLOCKED",
+    "errors": [],
+    "completed": 0,
+    "http_status": 200,
+    "error": "RuntimeError: HTML/access page rather than archive",
+    "seconds": 1.184471467000094
+  },
+  {
+    "job_id": 147366218459,
+    "sequence": "5_station_bergedorf_5.2",
+    "url": "https://download.data.fid-move.de/dzsf/osdar23/5_station_bergedorf_5.2.zip",
+    "doi": "10.57806/9mv146r0",
+    "license": "CC BY-SA 3.0 DE sensor data; CC0 annotations",
+    "status": "BLOCKED",
+    "errors": [],
+    "completed": 0,
+    "http_status": 200,
+    "error": "RuntimeError: HTML/access page rather than archive",
+    "seconds": 1.0746717739999951
+  },
+  {
+    "job_id": 147366218494,
+    "sequence": "2_station_berliner_tor_2.1",
+    "url": "https://download.data.fid-move.de/dzsf/osdar23/2_station_berliner_tor_2.1.zip",
+    "doi": "10.57806/9mv146r0",
+    "license": "CC BY-SA 3.0 DE sensor data; CC0 annotations",
+    "status": "BLOCKED",
+    "errors": [],
+    "completed": 0,
+    "http_status": 200,
+    "error": "RuntimeError: HTML/access page rather than archive",
+    "seconds": 1.1055605300000053
+  }
+]
