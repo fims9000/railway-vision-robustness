@@ -30,3 +30,17 @@ def test_val_not_train_or_test():
     assert split_annotations(b.getvalue(),'train')[0]=='object/annotations_train.json'
     import pytest
     with pytest.raises(AssertionError):split_annotations(b.getvalue(),'test')
+
+
+def test_resume_identity_and_prefix(tmp_path):
+    import pytest
+    ident=dict(plan_sha='p',shard=0,ids=['a','b'],thresholds=THRESHOLDS,joint_sha='j',calibration_sha='c')
+    rows=[dict(id='a',group='G',gt=np.zeros((1,9))),dict(id='b',group='G',gt=np.zeros((2,9)))]
+    fresh=resume_result(None,ident,rows)
+    assert fresh['done']==[]
+    result=dict(fresh,done=['a'],groups={'G':{m:dict(tp=1,fn=0,fp=0,duplicate=0,localization=0,background=0,frames=1,gt=1) for m in THRESHOLDS}})
+    p=tmp_path/'resume.json';p.write_text(json.dumps(result))
+    assert resume_result(p,ident,rows)['done']==['a']
+    with pytest.raises(AssertionError):resume_result(p,dict(ident,plan_sha='wrong'),rows)
+    result['done']=['b'];p.write_text(json.dumps(result))
+    with pytest.raises(AssertionError):resume_result(p,ident,rows)

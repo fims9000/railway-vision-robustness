@@ -28,6 +28,7 @@ THRESHOLDS={
     'M7':('M7',.65),'M7_pooled':('M7',.40)}
 EXTERNAL_SPLIT='train'
 EXPECTED_SOURCES={'Dreiseenbahn':26,'GED_Berlin':122,'Schelklingen_Gammertingen':33}
+LOCKED_PLAN_SHA='fee108d0c08e0c0fdf11b9e08e2a5d362e0ff9b8c9872eb67735d59d1879ea2e'
 MAX_SHARD=400*1024*1024
 MAX_FRAMES=40
 
@@ -206,6 +207,42 @@ def load_joint_models(a):
             assert t in (q['threshold'],q['pooled_threshold'])
     return models
 
+def resume_result(path,identity,shard):
+    """Reuse only an exact identity and a verified contiguous prefix."""
+    fresh=dict(status='INCOMPLETE',**identity,done=[],groups={},timing={})
+    if path is None or not path.is_file():return fresh
+    old=json.loads(path.read_text())
+    assert all(digest(old[k])==digest(v) for k,v in identity.items()),'resume identity mismatch'
+    assert old['status'] in ('INCOMPLETE','COMPLETE')
+    done=old['done'];assert done==identity['ids'][:len(done)]
+    if old['status']=='COMPLETE':assert done==identity['ids']
+    expected=defaultdict(lambda:[0,0])
+    for r in shard[:len(done)]:
+        expected[r['group']][0]+=1;expected[r['group']][1]+=len(r['gt'])
+    assert set(old['groups'])==set(expected)
+    for g,ms in old['groups'].items():
+        assert set(ms)==set(THRESHOLDS)
+        for c in ms.values():
+            assert (c['frames'],c['gt'])==tuple(expected[g])
+            assert c['tp']+c['fn']==c['gt'] and c['fp']==c['duplicate']+c['localization']+c['background']
+    return old
+
+def open_archive(seconds=2400):
+    import requests
+    from run_support_shard import DeadlineZip
+    class RetryZip(DeadlineZip):
+        def fetch(self,start,end):
+            for attempt in range(3):
+                try:return super().fetch(start,end)
+                except (requests.exceptions.ConnectionError,requests.exceptions.Timeout,requests.exceptions.ChunkedEncodingError):
+                    if attempt==2 or self.remaining()<10:raise
+                    time.sleep(2**(attempt+1))
+    for attempt in range(3):
+        try:return RetryZip(OBJ+'images.zip',time.monotonic()+seconds)
+        except (requests.exceptions.ConnectionError,requests.exceptions.Timeout,requests.exceptions.ChunkedEncodingError):
+            if attempt==2:raise
+            time.sleep(2**(attempt+1))
+
 def score_shard(a,f,z,plan,shard):
     import cv2,torch
     from dual_infer import prepare,unpack
@@ -213,18 +250,21 @@ def score_shard(a,f,z,plan,shard):
     from dense_rank import capture,fp_types
     from architecture_aggregate import sum_counters
     torch.set_num_threads(2);cv2.setNumThreads(2)
+    identity=dict(plan_sha=digest(plan),shard=a.index,ids=[r['id'] for r in shard],thresholds=THRESHOLDS,joint_sha=JOINT_SHA,calibration_sha=CAL_SHA)
+    result=resume_result(a.resume,identity,shard);atomic(a.output,result)
+    if result['status']=='COMPLETE':
+        print('RAILBENCH_REUSED_COMPLETE',a.index,len(result['done']),flush=True);return
     models=load_joint_models(a)
-    bygroup={};done=[];timing=Counter()
-    result=dict(status='INCOMPLETE',plan_sha=digest(plan),shard=a.index,ids=[r['id'] for r in shard],done=done,groups=bygroup,timing=timing,thresholds=THRESHOLDS,
-        joint_sha=JOINT_SHA,calibration_sha=CAL_SHA)
-    atomic(a.output,result)
-    for i in range(0,len(shard),4):
+    bygroup=result['groups'];done=result['done'];timing=Counter(result['timing']);result['timing']=timing
+    for i in range(len(done),len(shard),4):
         rows=shard[i:i+4];ims=[]
+        f.prefetch(z,[r['info'] for r in rows])
         for r in rows:
             # ZipFile verifies entry CRC. No unselected image decompression.
             b=z.read(r['info']);im=cv2.imdecode(np.frombuffer(b,dtype=np.uint8),cv2.IMREAD_COLOR)
             assert im is not None and im.shape[:2]==(r['height'],r['width']),('decode/dimension error',r['id'])
-            ims.append(im);f.blocks.clear()
+            ims.append(im)
+        f.blocks.clear()
         X,meta=prepare(ims,896)
         with torch.no_grad():
             for m,(net,c) in models.items():
@@ -248,16 +288,17 @@ def score_shard(a,f,z,plan,shard):
     print('RAILBENCH_SHARD_COMPLETE',a.index,len(done),sum(len(v['gt']) for v in shard),flush=True)
 
 def main():
-    from run_support_shard import DeadlineZip
     p=argparse.ArgumentParser();sub=p.add_subparsers(dest='command',required=True)
     q=sub.add_parser('plan');q.add_argument('--output',type=Path,required=True)
     q=sub.add_parser('score');q.add_argument('--output',type=Path,required=True);q.add_argument('--plan',type=Path,required=True);q.add_argument('--index',type=int,required=True)
     for name in ('weights','joint','reference','dense','calibration'):q.add_argument('--'+name,type=Path,required=True)
-    a=p.parse_args();f=DeadlineZip(OBJ+'images.zip',time.monotonic()+2400)
+    q.add_argument('--resume',type=Path)
+    a=p.parse_args();f=open_archive()
     try:
         assert f.size==24152122813
         with zipfile.ZipFile(f) as z:
             plan,shards=build_plan(z)
+            assert digest(plan)==LOCKED_PLAN_SHA,'locked plan mismatch'
             if a.command=='plan':
                 atomic(a.output,plan);print('RAILBENCH_PLAN',json.dumps(plan),flush=True)
             else:
