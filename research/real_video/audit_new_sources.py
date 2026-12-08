@@ -63,6 +63,25 @@ def main():
         try:out['rod'][name]=probe(url,0)[0]
         except Exception as e:out['rod'][name]={'error':type(e).__name__+': '+str(e)[:250]}
     out['rod']['status']='CANDIDATE_ONLY_NO_ARCHIVE_OR_PROVENANCE_VERIFICATION'
+    out['railsafety']={'repo':'https://github.com/wwwyilei/RailSafety','commit':'a475df7c955a9158711183a817834c9091227ff9',
+        'annotation_path':'annotations/instances_default_updated.json','repository_license':None,
+        'scope':'Public dataset link published in author README; no license or source-video independence confirmed.'}
+    # Use only the authors' normal published links, without login or access bypass.
+    links={'dataset_page':'https://tuenl-my.sharepoint.com/:f:/g/personal/w_y_l_wang_student_tue_nl/EuPBA71o3UhOn8bQTCEtVO0BqZY1kuIGNqSvKsGcrvV1qg?e=RUmxyQ'}
+    for key,url in links.items():
+        try:out['railsafety'][key]=probe(url,0)[0]
+        except Exception as e:out['railsafety'][key]={'error':type(e).__name__+': '+str(e)[:250]}
+    out['rawped']={'doi':'10.1109/TVT.2020.2983825','record':'https://zenodo.org/records/3741742','status':'RESTRICTED_REQUEST_AUTHOR_ACCESS'}
+    # Standard public Drive download endpoint; bounded header probe only.
+    try:
+        url='https://drive.usercontent.google.com/download?id=1MlW7wOsQHt1Mv-eHZ2_8fM318OZQjZNE&export=download&confirm=t'
+        with requests.get(url,headers=dict(HEADERS,Range='bytes=0-31'),stream=True,timeout=(15,35)) as r:
+            v=dict(status=r.status_code,final_host=urlparse(r.url).hostname,content_range=r.headers.get('Content-Range'),content_type=r.headers.get('Content-Type'),content_length=r.headers.get('Content-Length'),body_bytes_read=0)
+            if r.status_code==206 and (v['content_range'] or '').startswith('bytes 0-31/'):
+                b=r.raw.read(32);v['body_bytes_read']=len(b)
+                v['archive_signature']=('ZIP' if b.startswith(b'PK') else '7z' if b.startswith(bytes.fromhex('377abcaf271c')) else 'RAR' if b.startswith(b'Rar!') else 'unverified')
+            out['rod']['download_header']=v
+    except Exception as e:out['rod']['download_header']={'error':type(e).__name__+': '+str(e)[:250]}
     Path('independent_source_metadata.json').write_text(json.dumps(out,indent=2,ensure_ascii=True)+'\n')
     print('INDEPENDENT_SOURCE_METADATA',json.dumps(out),flush=True)
 if __name__=='__main__':main()
