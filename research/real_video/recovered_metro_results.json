@@ -1,0 +1,368 @@
+[
+  {
+    "tag": "RECOVERY_AUDIT",
+    "data": {
+      "source": "https://zenodo.org/api/records/5732905",
+      "group": "20201112",
+      "checksum": "md5:de7d0cb72f906de5bfe42137c335445d",
+      "errors": [],
+      "status_counts": {
+        "verified_embedded": 36
+      },
+      "selected": 36,
+      "eligible": 300,
+      "range_bytes": 64841193
+    }
+  },
+  {
+    "tag": "RECOVERY_SUMMARY",
+    "data": {
+      "totals": [
+        {
+          "method": "equal_head",
+          "tp": 53,
+          "fp": 0,
+          "fn": 26,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "flip_ensemble",
+          "tp": 73,
+          "fp": 6,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "head",
+          "tp": 55,
+          "fp": 0,
+          "fn": 24,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "head25",
+          "tp": 67,
+          "fp": 3,
+          "fn": 12,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "larger",
+          "tp": 71,
+          "fp": 1,
+          "fn": 8,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "larger25",
+          "tp": 73,
+          "fp": 3,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "pretrained_ensemble",
+          "tp": 74,
+          "fp": 2,
+          "fn": 5,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "raw",
+          "tp": 73,
+          "fp": 6,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "raw1280",
+          "tp": 68,
+          "fp": 1,
+          "fn": 11,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "raw1280_25",
+          "tp": 72,
+          "fp": 9,
+          "fn": 7,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "raw_tuned",
+          "tp": 64,
+          "fp": 0,
+          "fn": 15,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "method": "shared_head",
+          "tp": 73,
+          "fp": 6,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        }
+      ],
+      "per_group": [
+        {
+          "group": "M:20201112",
+          "method": "equal_head",
+          "tp": 53,
+          "fp": 0,
+          "fn": 26,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "flip_ensemble",
+          "tp": 73,
+          "fp": 6,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "head",
+          "tp": 55,
+          "fp": 0,
+          "fn": 24,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "head25",
+          "tp": 67,
+          "fp": 3,
+          "fn": 12,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger",
+          "tp": 71,
+          "fp": 1,
+          "fn": 8,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger25",
+          "tp": 73,
+          "fp": 3,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "pretrained_ensemble",
+          "tp": 74,
+          "fp": 2,
+          "fn": 5,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw",
+          "tp": 73,
+          "fp": 6,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw1280",
+          "tp": 68,
+          "fp": 1,
+          "fn": 11,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw1280_25",
+          "tp": 72,
+          "fp": 9,
+          "fn": 7,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw_tuned",
+          "tp": 64,
+          "fp": 0,
+          "fn": 15,
+          "gt": 79,
+          "frames": 36
+        },
+        {
+          "group": "M:20201112",
+          "method": "shared_head",
+          "tp": 73,
+          "fp": 6,
+          "fn": 6,
+          "gt": 79,
+          "frames": 36
+        }
+      ],
+      "matched_fp_single_source": [
+        {
+          "group": "all",
+          "method": "raw",
+          "cap": 6,
+          "tp": 73,
+          "fp": 2,
+          "threshold": 0.2766128480434418
+        },
+        {
+          "group": "all",
+          "method": "head",
+          "cap": 6,
+          "tp": 69,
+          "fp": 3,
+          "threshold": 0.243048757314682
+        },
+        {
+          "group": "all",
+          "method": "larger",
+          "cap": 6,
+          "tp": 73,
+          "fp": 2,
+          "threshold": 0.2695976197719574
+        },
+        {
+          "group": "all",
+          "method": "raw1280",
+          "cap": 6,
+          "tp": 72,
+          "fp": 1,
+          "threshold": 0.40876781940460205
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw",
+          "cap": 6,
+          "tp": 73,
+          "fp": 2,
+          "threshold": 0.2766128480434418
+        },
+        {
+          "group": "M:20201112",
+          "method": "head",
+          "cap": 6,
+          "tp": 69,
+          "fp": 3,
+          "threshold": 0.243048757314682
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger",
+          "cap": 6,
+          "tp": 73,
+          "fp": 2,
+          "threshold": 0.2695976197719574
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw1280",
+          "cap": 6,
+          "tp": 72,
+          "fp": 1,
+          "threshold": 0.40876781940460205
+        }
+      ],
+      "gain_groups": [],
+      "frames": 36,
+      "groups": 1,
+      "policy": {
+        "method": "larger",
+        "thresholds": {
+          "raw": [
+            0.6695524454116821
+          ],
+          "head": [
+            0.6568748950958252
+          ],
+          "larger": [
+            0.3605068624019623
+          ],
+          "raw1280": [
+            0.6885526180267334
+          ],
+          "shared_head": [
+            0.25,
+            0.8
+          ],
+          "pretrained_ensemble": [
+            0.3,
+            0.4
+          ],
+          "flip_ensemble": [
+            0.25,
+            1.01
+          ],
+          "equal_head": [
+            0.8,
+            0.8
+          ]
+        },
+        "tune_counts": {
+          "raw": [
+            22,
+            9
+          ],
+          "head": [
+            20,
+            4
+          ],
+          "larger": [
+            39,
+            18
+          ],
+          "raw1280": [
+            25,
+            8
+          ],
+          "shared_head": [
+            34,
+            23
+          ],
+          "pretrained_ensemble": [
+            38,
+            22
+          ],
+          "flip_ensemble": [
+            32,
+            23
+          ],
+          "equal_head": [
+            12,
+            5
+          ]
+        }
+      },
+      "seconds": 122.274882854,
+      "scope": "strictly verified embedded LabelMe images, no GT resizing, same selected sample and frozen model"
+    }
+  }
+]
