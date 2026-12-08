@@ -1,0 +1,178 @@
+[
+  {
+    "tag": "UAV_RESIZE_AUDIT",
+    "data": {
+      "original_images": 315,
+      "annotated_pairs": 2002,
+      "verified_originals": 310,
+      "checks": {
+        "eligible_pairs": 450,
+        "ambiguous": 1478,
+        "provenance_failed": 74
+      },
+      "class_counts": {
+        "barrel": 58,
+        "branch": 124,
+        "ironrod": 86,
+        "boulder": 46,
+        "jerrycan": 89,
+        "person": 47
+      },
+      "errors": [],
+      "error_count": 0,
+      "ssim_min": 0.9999749064445496,
+      "mae_max": 0.00004450203414307907,
+      "edge_corr_min": 0.9999935030937195,
+      "scored_persons": 30,
+      "criteria": {
+        "ssim": 0.985,
+        "mae": 0.025,
+        "margin": 0.01,
+        "edge_corr": 0.98
+      },
+      "scope": "verified same-orientation full-frame resized/re-encoded originals; no independent recording grouping, no raw export"
+    }
+  },
+  {
+    "tag": "FROZEN_SUMMARY",
+    "data": {
+      "source": "uav_resize_verified",
+      "frames": 310,
+      "groups": 1,
+      "totals": [
+        {
+          "method": "raw",
+          "tp": 13,
+          "fp": 0,
+          "fn": 17,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "method": "head",
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "method": "shared_head",
+          "tp": 13,
+          "fp": 0,
+          "fn": 17,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "method": "larger",
+          "tp": 18,
+          "fp": 1,
+          "fn": 12,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "method": "raw1280",
+          "tp": 10,
+          "fp": 0,
+          "fn": 20,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "method": "flip",
+          "tp": 13,
+          "fp": 0,
+          "fn": 17,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "method": "pretrained_ensemble",
+          "tp": 19,
+          "fp": 0,
+          "fn": 11,
+          "gt": 30,
+          "frames": 310
+        }
+      ],
+      "per_group": [
+        {
+          "group": "UAV-RSOD",
+          "method": "raw",
+          "tp": 13,
+          "fp": 0,
+          "fn": 17,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "group": "UAV-RSOD",
+          "method": "head",
+          "tp": 0,
+          "fp": 0,
+          "fn": 30,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "group": "UAV-RSOD",
+          "method": "shared_head",
+          "tp": 13,
+          "fp": 0,
+          "fn": 17,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "group": "UAV-RSOD",
+          "method": "larger",
+          "tp": 18,
+          "fp": 1,
+          "fn": 12,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "group": "UAV-RSOD",
+          "method": "raw1280",
+          "tp": 10,
+          "fp": 0,
+          "fn": 20,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "group": "UAV-RSOD",
+          "method": "flip",
+          "tp": 13,
+          "fp": 0,
+          "fn": 17,
+          "gt": 30,
+          "frames": 310
+        },
+        {
+          "group": "UAV-RSOD",
+          "method": "pretrained_ensemble",
+          "tp": 19,
+          "fp": 0,
+          "fn": 11,
+          "gt": 30,
+          "frames": 310
+        }
+      ],
+      "times": {
+        "preprocessing": 1.874927020000996,
+        "shared_head": 46.54747528399912,
+        "raw": 33.89066204000005,
+        "larger": 102.64889459700123,
+        "raw1280": 90.32041437700025,
+        "flip_extra": 34.8156492690008
+      },
+      "gain_groups": 0,
+      "pass_preregistered": false,
+      "scope": "frozen policy; no test threshold search; group source identifiers are not proof of independent capture events"
+    }
+  }
+]
