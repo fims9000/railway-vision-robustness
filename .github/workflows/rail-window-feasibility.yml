@@ -1,0 +1,98 @@
+name: Railway window source feasibility
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/audit_rail_window_feasibility.py','research/real_video/test_rail_window_feasibility.py','.github/workflows/rail-window-feasibility.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pytest
+      - run: python -m pytest -q research/real_video/test_rail_window_feasibility.py
+  kit:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pytest
+      - run: python research/real_video/audit_rail_window_feasibility.py --mode kit --output kit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kit-index-feasibility
+          path: kit.json
+  plan:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pytest
+      - run: python research/real_video/audit_rail_window_feasibility.py --mode plan --output plan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metro-window-plan
+          path: plan.json
+  group:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: ['20201112','20201113','20201120','20201224','20210115','20210226','20210305','20210313']
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pytest
+      - uses: actions/download-artifact@v4
+        with:
+          name: metro-window-plan
+          path: locked
+      - run: python research/real_video/audit_rail_window_feasibility.py --mode group --group ${{ matrix.group }} --plan locked/plan.json --output result.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metro-window-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+  summary:
+    needs: group
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pytest
+      - uses: actions/download-artifact@v4
+        with:
+          name: metro-window-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: metro-window-20*
+          path: runs
+      - run: python research/real_video/audit_rail_window_feasibility.py --mode summary --plan locked/plan.json --root runs --output summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metro-window-summary
+          path: summary.json
