@@ -1,0 +1,306 @@
+{
+  "status": "COMPLETE",
+  "source_training_sha": "76e1898650915210e4e1f33e9928903a6f4acf4b205b2084959a13357c34eb3b",
+  "base_sha": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "models": {
+    "M2b": {
+      "kind": "M2b",
+      "steps": 84,
+      "losses": [
+        [
+          2.6209922177451,
+          2.6209922177451,
+          0,
+          0,
+          0
+        ],
+        [
+          2.434488614400228,
+          2.434488614400228,
+          0,
+          0,
+          0
+        ],
+        [
+          2.2387510197503224,
+          2.2387510197503224,
+          0,
+          0,
+          0
+        ],
+        [
+          2.1373920270374844,
+          2.1373920270374844,
+          0,
+          0,
+          0
+        ]
+      ],
+      "loss_columns": [
+        "total",
+        "native",
+        "sampled_bce",
+        "rank",
+        "preserve"
+      ],
+      "trainable_detector": 1884528,
+      "trainable_corrector": 0,
+      "detector_delta_l2": 0.8467867374420166,
+      "corrector_delta_l2": 0,
+      "frozen_state_verified": true,
+      "rank_neck_grad_verified": false,
+      "rank_corrector_grad_verified": false,
+      "mining_audit": {},
+      "seconds": 60.27337103899998,
+      "sha256": "1ba7a5b36649dcafb9fcedd60bca7267587b224464884cb02062b40e97476f4b",
+      "reopen_verified": true
+    },
+    "M4": {
+      "kind": "M4",
+      "steps": 84,
+      "losses": [
+        [
+          2.759322030203683,
+          2.503872593243917,
+          1.0109271662575858,
+          0.9315759915681112,
+          0.054353098730817215
+        ],
+        [
+          2.6796165647960843,
+          2.436286307516552,
+          0.8904927876733598,
+          0.9370108241976032,
+          0.4141408765599841
+        ],
+        [
+          2.6323965163457963,
+          2.398481181689671,
+          0.85553026057425,
+          0.9298520528966383,
+          0.40065550946054007
+        ],
+        [
+          2.725546535991487,
+          2.500422926176162,
+          0.8544668420439675,
+          0.9204295483816948,
+          0.23013804072425478
+        ]
+      ],
+      "loss_columns": [
+        "total",
+        "native",
+        "sampled_bce",
+        "rank",
+        "preserve"
+      ],
+      "trainable_detector": 0,
+      "trainable_corrector": 7363,
+      "detector_delta_l2": 0,
+      "corrector_delta_l2": 1.6521947383880615,
+      "frozen_state_verified": true,
+      "rank_neck_grad_verified": false,
+      "rank_corrector_grad_verified": false,
+      "mining_audit": {
+        "positive": 3988,
+        "negative": 86016,
+        "weak_positive": 1972,
+        "strong_negative": 4,
+        "preserved": 86800,
+        "pairs": 58752,
+        "gt": 512,
+        "gt_with_positive": 508
+      },
+      "seconds": 28.270877671999983,
+      "sha256": "a8e01b1def31abc9a5b265ec0e56714cc26d26523e8208c8e6b7ab5574f70909",
+      "reopen_verified": true
+    },
+    "M5": {
+      "kind": "M5",
+      "steps": 84,
+      "losses": [
+        [
+          2.9933341911860873,
+          2.505609671274821,
+          1.014572411775589,
+          0.9284576813557318,
+          0.03934045169236405
+        ],
+        [
+          2.9066490218752907,
+          2.4394130877086093,
+          0.8975382489817483,
+          0.9069751930299044,
+          0.32215047379334766
+        ],
+        [
+          2.8525711808885847,
+          2.40354779788426,
+          0.8489331297931217,
+          0.8700124665684554,
+          0.3857404064564478
+        ],
+        [
+          2.937704006830851,
+          2.506077085222517,
+          0.8457694025266738,
+          0.8340862870238543,
+          0.2332601093110584
+        ]
+      ],
+      "loss_columns": [
+        "total",
+        "native",
+        "sampled_bce",
+        "rank",
+        "preserve"
+      ],
+      "trainable_detector": 0,
+      "trainable_corrector": 7363,
+      "detector_delta_l2": 0,
+      "corrector_delta_l2": 1.7213191986083984,
+      "frozen_state_verified": true,
+      "rank_neck_grad_verified": false,
+      "rank_corrector_grad_verified": true,
+      "mining_audit": {
+        "positive": 3988,
+        "negative": 86016,
+        "weak_positive": 1972,
+        "strong_negative": 4,
+        "preserved": 86800,
+        "pairs": 58752,
+        "gt": 512,
+        "gt_with_positive": 508
+      },
+      "seconds": 28.746642030000032,
+      "sha256": "aac451830d81fae4c8cddf3a596ddd9df0aad96ba3cb751e8b04f5a18ad0b7c1",
+      "reopen_verified": true
+    },
+    "M6": {
+      "kind": "M6",
+      "steps": 84,
+      "losses": [
+        [
+          3.1772607621692477,
+          2.6435743967692056,
+          0.8442901011024203,
+          0.9838673296783652,
+          6.452277507100787
+        ],
+        [
+          2.659271138054984,
+          2.4169985282988775,
+          0.5269980854576543,
+          0.31719449640894753,
+          2.210461695988973
+        ],
+        [
+          2.3889609518505277,
+          2.188838215101333,
+          0.44571557144323987,
+          0.12635403033501852,
+          1.773877277260735
+        ],
+        [
+          2.2625109808785573,
+          2.0978623798915317,
+          0.37709863590342657,
+          0.13376190722153428,
+          1.4074790279070537
+        ]
+      ],
+      "loss_columns": [
+        "total",
+        "native",
+        "sampled_bce",
+        "rank",
+        "preserve"
+      ],
+      "trainable_detector": 1884528,
+      "trainable_corrector": 7363,
+      "detector_delta_l2": 0.9892694354057312,
+      "corrector_delta_l2": 0.5736281275749207,
+      "frozen_state_verified": true,
+      "rank_neck_grad_verified": false,
+      "rank_corrector_grad_verified": false,
+      "mining_audit": {
+        "positive": 4011,
+        "negative": 86016,
+        "weak_positive": 1066,
+        "strong_negative": 27,
+        "preserved": 85489,
+        "pairs": 33888,
+        "gt": 512,
+        "gt_with_positive": 509
+      },
+      "seconds": 63.60839900799999,
+      "sha256": "8ea93416ab595e31258c7d241c83e4811760ac37b1eae2dd74e52d2b5650b94b",
+      "reopen_verified": true
+    },
+    "M7": {
+      "kind": "M7",
+      "steps": 84,
+      "losses": [
+        [
+          3.5524356365203857,
+          2.6839400018964494,
+          0.8927112335250491,
+          1.230528982954898,
+          6.753712041037423
+        ],
+        [
+          2.786195953687032,
+          2.483405902272179,
+          0.530093478482394,
+          0.0997727390439693,
+          2.9064703157969882
+        ],
+        [
+          2.431187782968794,
+          2.2307101488113403,
+          0.38961602924835115,
+          0.06752922822782975,
+          1.723826289176941
+        ],
+        [
+          2.3215612059547786,
+          2.1323858896891275,
+          0.36561190372421626,
+          0.04645175050366864,
+          1.7231882072630382
+        ]
+      ],
+      "loss_columns": [
+        "total",
+        "native",
+        "sampled_bce",
+        "rank",
+        "preserve"
+      ],
+      "trainable_detector": 1884528,
+      "trainable_corrector": 7363,
+      "detector_delta_l2": 1.1564595699310303,
+      "corrector_delta_l2": 0.7244518399238586,
+      "frozen_state_verified": true,
+      "rank_neck_grad_verified": true,
+      "rank_corrector_grad_verified": true,
+      "mining_audit": {
+        "positive": 4006,
+        "negative": 86016,
+        "weak_positive": 1062,
+        "strong_negative": 22,
+        "preserved": 85162,
+        "pairs": 33440,
+        "gt": 512,
+        "gt_with_positive": 510
+      },
+      "seconds": 64.05824408400002,
+      "sha256": "a32813b46f958b105ef2a09f442c8829d65e0aa2e8319f3546ce222ba86d32c8",
+      "reopen_verified": true
+    }
+  },
+  "frames": 84,
+  "gt": 128,
+  "commit": "bc799d37a89134cdfcfbdc018b2f77174245fbfc"
+}
