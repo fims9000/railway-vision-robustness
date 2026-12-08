@@ -1,0 +1,824 @@
+{
+  "totals": [
+    {
+      "method": "equal_head",
+      "tp": 37,
+      "fp": 10,
+      "fn": 39,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "flip_ensemble",
+      "tp": 61,
+      "fp": 74,
+      "fn": 15,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "head",
+      "tp": 40,
+      "fp": 28,
+      "fn": 36,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "head25",
+      "tp": 54,
+      "fp": 140,
+      "fn": 22,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "larger",
+      "tp": 61,
+      "fp": 53,
+      "fn": 15,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "larger25",
+      "tp": 65,
+      "fp": 79,
+      "fn": 11,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "pretrained_ensemble",
+      "tp": 61,
+      "fp": 73,
+      "fn": 15,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "raw",
+      "tp": 61,
+      "fp": 74,
+      "fn": 15,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "raw1280",
+      "tp": 48,
+      "fp": 15,
+      "fn": 28,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "raw1280_25",
+      "tp": 66,
+      "fp": 81,
+      "fn": 10,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "raw_tuned",
+      "tp": 45,
+      "fp": 11,
+      "fn": 31,
+      "gt": 76,
+      "frames": 144
+    },
+    {
+      "method": "shared_head",
+      "tp": 61,
+      "fp": 78,
+      "fn": 15,
+      "gt": 76,
+      "frames": 144
+    }
+  ],
+  "per_group": [
+    {
+      "group": "F:7.11",
+      "method": "equal_head",
+      "tp": 13,
+      "fp": 1,
+      "fn": 16,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "flip_ensemble",
+      "tp": 27,
+      "fp": 16,
+      "fn": 2,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "head",
+      "tp": 18,
+      "fp": 6,
+      "fn": 11,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "head25",
+      "tp": 24,
+      "fp": 48,
+      "fn": 5,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "larger",
+      "tp": 28,
+      "fp": 11,
+      "fn": 1,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "larger25",
+      "tp": 28,
+      "fp": 17,
+      "fn": 1,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "pretrained_ensemble",
+      "tp": 27,
+      "fp": 15,
+      "fn": 2,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "raw",
+      "tp": 27,
+      "fp": 16,
+      "fn": 2,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "raw1280",
+      "tp": 22,
+      "fp": 2,
+      "fn": 7,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "raw1280_25",
+      "tp": 28,
+      "fp": 20,
+      "fn": 1,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "raw_tuned",
+      "tp": 21,
+      "fp": 2,
+      "fn": 8,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.11",
+      "method": "shared_head",
+      "tp": 27,
+      "fp": 16,
+      "fn": 2,
+      "gt": 29,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "equal_head",
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "flip_ensemble",
+      "tp": 0,
+      "fp": 29,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "head",
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "head25",
+      "tp": 0,
+      "fp": 27,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "larger",
+      "tp": 0,
+      "fp": 27,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "larger25",
+      "tp": 0,
+      "fp": 31,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "pretrained_ensemble",
+      "tp": 0,
+      "fp": 30,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "raw",
+      "tp": 0,
+      "fp": 29,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "raw1280",
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "raw1280_25",
+      "tp": 0,
+      "fp": 19,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "raw_tuned",
+      "tp": 0,
+      "fp": 6,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.28",
+      "method": "shared_head",
+      "tp": 0,
+      "fp": 31,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "equal_head",
+      "tp": 0,
+      "fp": 7,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "flip_ensemble",
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "head",
+      "tp": 0,
+      "fp": 12,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "head25",
+      "tp": 0,
+      "fp": 38,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "larger",
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "larger25",
+      "tp": 0,
+      "fp": 22,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "pretrained_ensemble",
+      "tp": 0,
+      "fp": 19,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "raw",
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "raw1280",
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "raw1280_25",
+      "tp": 0,
+      "fp": 30,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "raw_tuned",
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:7.31",
+      "method": "shared_head",
+      "tp": 0,
+      "fp": 19,
+      "fn": 0,
+      "gt": 0,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "equal_head",
+      "tp": 24,
+      "fp": 0,
+      "fn": 23,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "flip_ensemble",
+      "tp": 34,
+      "fp": 12,
+      "fn": 13,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "head",
+      "tp": 22,
+      "fp": 6,
+      "fn": 25,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "head25",
+      "tp": 30,
+      "fp": 27,
+      "fn": 17,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "larger",
+      "tp": 33,
+      "fp": 5,
+      "fn": 14,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "larger25",
+      "tp": 37,
+      "fp": 9,
+      "fn": 10,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "pretrained_ensemble",
+      "tp": 34,
+      "fp": 9,
+      "fn": 13,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "raw",
+      "tp": 34,
+      "fp": 12,
+      "fn": 13,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "raw1280",
+      "tp": 26,
+      "fp": 0,
+      "fn": 21,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "raw1280_25",
+      "tp": 38,
+      "fp": 12,
+      "fn": 9,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "raw_tuned",
+      "tp": 24,
+      "fp": 0,
+      "fn": 23,
+      "gt": 47,
+      "frames": 36
+    },
+    {
+      "group": "F:8.6",
+      "method": "shared_head",
+      "tp": 34,
+      "fp": 12,
+      "fn": 13,
+      "gt": 47,
+      "frames": 36
+    }
+  ],
+  "matched_fp_single_source": [
+    {
+      "group": "all",
+      "method": "raw",
+      "cap": 74,
+      "tp": 62,
+      "fp": 74,
+      "threshold": 0.24946054816246033
+    },
+    {
+      "group": "all",
+      "method": "head",
+      "cap": 74,
+      "tp": 52,
+      "fp": 70,
+      "threshold": 0.4144468903541565
+    },
+    {
+      "group": "all",
+      "method": "larger",
+      "cap": 74,
+      "tp": 65,
+      "fp": 70,
+      "threshold": 0.285809189081192
+    },
+    {
+      "group": "all",
+      "method": "raw1280",
+      "cap": 74,
+      "tp": 63,
+      "fp": 58,
+      "threshold": 0.32544684410095215
+    },
+    {
+      "group": "F:7.11",
+      "method": "raw",
+      "cap": 16,
+      "tp": 27,
+      "fp": 16,
+      "threshold": 0.2525252401828766
+    },
+    {
+      "group": "F:7.11",
+      "method": "head",
+      "cap": 16,
+      "tp": 22,
+      "fp": 14,
+      "threshold": 0.5075353384017944
+    },
+    {
+      "group": "F:7.11",
+      "method": "larger",
+      "cap": 16,
+      "tp": 28,
+      "fp": 11,
+      "threshold": 0.36067450046539307
+    },
+    {
+      "group": "F:7.11",
+      "method": "raw1280",
+      "cap": 16,
+      "tp": 27,
+      "fp": 13,
+      "threshold": 0.38049882650375366
+    },
+    {
+      "group": "F:7.28",
+      "method": "raw",
+      "cap": 29,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.28",
+      "method": "head",
+      "cap": 29,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.28",
+      "method": "larger",
+      "cap": 29,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.28",
+      "method": "raw1280",
+      "cap": 29,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.31",
+      "method": "raw",
+      "cap": 17,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.31",
+      "method": "head",
+      "cap": 17,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.31",
+      "method": "larger",
+      "cap": 17,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:7.31",
+      "method": "raw1280",
+      "cap": 17,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    },
+    {
+      "group": "F:8.6",
+      "method": "raw",
+      "cap": 12,
+      "tp": 35,
+      "fp": 12,
+      "threshold": 0.24946054816246033
+    },
+    {
+      "group": "F:8.6",
+      "method": "head",
+      "cap": 12,
+      "tp": 29,
+      "fp": 12,
+      "threshold": 0.4712046682834625
+    },
+    {
+      "group": "F:8.6",
+      "method": "larger",
+      "cap": 12,
+      "tp": 38,
+      "fp": 12,
+      "threshold": 0.22276873886585236
+    },
+    {
+      "group": "F:8.6",
+      "method": "raw1280",
+      "cap": 12,
+      "tp": 38,
+      "fp": 12,
+      "threshold": 0.258638471364975
+    }
+  ],
+  "gain_groups": [],
+  "frames": 144,
+  "groups": 4,
+  "domain": "F",
+  "policy": {
+    "method": "larger",
+    "thresholds": {
+      "raw": [
+        0.6695524454116821
+      ],
+      "head": [
+        0.6568748950958252
+      ],
+      "larger": [
+        0.3605068624019623
+      ],
+      "raw1280": [
+        0.6885526180267334
+      ],
+      "shared_head": [
+        0.25,
+        0.8
+      ],
+      "pretrained_ensemble": [
+        0.3,
+        0.4
+      ],
+      "flip_ensemble": [
+        0.25,
+        1.01
+      ],
+      "equal_head": [
+        0.8,
+        0.8
+      ]
+    },
+    "tune_counts": {
+      "raw": [
+        22,
+        9
+      ],
+      "head": [
+        20,
+        4
+      ],
+      "larger": [
+        39,
+        18
+      ],
+      "raw1280": [
+        25,
+        8
+      ],
+      "shared_head": [
+        34,
+        23
+      ],
+      "pretrained_ensemble": [
+        38,
+        22
+      ],
+      "flip_ensemble": [
+        32,
+        23
+      ],
+      "equal_head": [
+        12,
+        5
+      ]
+    }
+  },
+  "audit": {
+    "domain": "F",
+    "source": "https://zenodo.org/api/records/5732905",
+    "checksum": "md5:33e4bb6f6ee5b4ea3012ec3a178cad5c",
+    "groups": {
+      "F:7.11": {
+        "eligible": 222,
+        "selected": 36,
+        "completed": 36,
+        "ambiguous": 0,
+        "gt": 29
+      },
+      "F:7.28": {
+        "eligible": 60,
+        "selected": 36,
+        "completed": 36,
+        "ambiguous": 0,
+        "gt": 0
+      },
+      "F:7.31": {
+        "eligible": 106,
+        "selected": 36,
+        "completed": 36,
+        "ambiguous": 0,
+        "gt": 0
+      },
+      "F:8.6": {
+        "eligible": 37,
+        "selected": 36,
+        "completed": 36,
+        "ambiguous": 0,
+        "gt": 47
+      }
+    },
+    "errors": [],
+    "inventory": {
+      "7.11": 222,
+      "7.12": 93,
+      "7.13": 130,
+      "7.19": 104,
+      "7.24": 43,
+      "7.28": 60,
+      "7.31": 106,
+      "7.8": 126,
+      "8.1": 3,
+      "8.3": 26,
+      "8.5": 2,
+      "8.6": 37
+    },
+    "name_errors": {},
+    "range_bytes": 113464026
+  },
+  "times": {
+    "all_inference": 107.33412716699999
+  },
+  "seconds": 218.36754887799998,
+  "scope": "training and tuning group disjoint; previously examined source groups, potentially overlapping previous evaluation frames; fixed policy; no independent dataset claim"
+}
