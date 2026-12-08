@@ -29,3 +29,7 @@ See RAILBENCH_DIAGNOSTIC_DECISION.md, verified run48113761017 and summary artifa
 
 ## Parent article objective
 See ARTICLE_COMPLETION_OBJECTIVE.md. User requests one reproducible positive method on multiple datasets, then concise manuscript; existing experimental variants are internal ablations, not article structure. New final source(s) and acceptance policy must be frozen before evaluation. No new training in this clarification; scale shard1 complete and verified, remaining jobs active.
+
+
+## Single-method development and fresh dataset gate
+See SCALE_FUSION_DECISION.md. Complete scale audit: high-resolution frozen v8s strong; tiles mostly localization FP. One new training-free candidate in run48118799850 (11/11 tests; first80 frames verified, inferior to full1792). Finish four shards/CV and reject if no gain; no further speculative variants. RailGoerl24 CC0 official metadata retrieved, archive HTML blocked; ROD unverified. Next exact actions: read remaining fusion artifacts and summary, compare fixed and per-group development CV vs full1792 and same-input controls; inspect M8 original/recovery and label audit, independently verify completed runs. Only after a development-supported method exists, lock fresh-source validation. No new final independent evidence or article revision.

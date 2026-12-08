@@ -1,0 +1,66 @@
+{
+  "scope": "Public metadata access only; no images or labels read, no access bypass, no evaluation.",
+  "railgoerl24": {
+    "access": {
+      "status": 200,
+      "final_host": "data.fid-move.de",
+      "content_type": "application/json;charset=utf-8",
+      "content_length": "11648",
+      "body_bytes_read": 11648,
+      "sha256": "a53dbe027289c38be47ea8ee1b9ab2efb03ed9e950dfca88715961837b2add98"
+    },
+    "metadata": {
+      "id": "0243de33-df91-47f0-a092-f3006e400c90",
+      "title": "Görlitz Rail Test Center CV Dataset 2024 (RailGoerl24)",
+      "license_id": "CC0 1.0",
+      "license_title": "CC0 1.0 Universal Public Domain Dedication",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    },
+    "resources": [
+      {
+        "id": "ec69888c-ead3-4486-98d2-b1908e3dcbaa",
+        "name": "Annotated RGB data",
+        "format": "JPG XML TXT",
+        "size": null,
+        "mimetype": "application/x-7z-compressed",
+        "url_type": null,
+        "host": "download.data.fid-move.de"
+      },
+      {
+        "id": "316ff275-538e-40b5-b8b5-5e06a1032d1c",
+        "name": "LiDAR data",
+        "format": "LAZ",
+        "size": null,
+        "mimetype": null,
+        "url_type": null,
+        "host": "download.data.fid-move.de"
+      }
+    ],
+    "status": "METADATA_AVAILABLE",
+    "archive_probe": {
+      "status": 200,
+      "final_host": "download.data.fid-move.de",
+      "content_range": null,
+      "content_length": null,
+      "content_type": "text/html; charset=utf-8",
+      "body_bytes_read": 0
+    }
+  },
+  "rod": {
+    "authors_archive_page": {
+      "status": 200,
+      "final_host": "drive.google.com",
+      "content_type": "text/html; charset=utf-8",
+      "content_length": null,
+      "body_bytes_read": 0
+    },
+    "public_dataset_page": {
+      "status": 403,
+      "final_host": "universe.roboflow.com",
+      "content_type": "text/html; charset=UTF-8",
+      "content_length": "5403",
+      "body_bytes_read": 0
+    },
+    "status": "CANDIDATE_ONLY_NO_ARCHIVE_OR_PROVENANCE_VERIFICATION"
+  }
+}
