@@ -1,0 +1,214 @@
+{
+  "status": "COMPLETE",
+  "source_training_sha": "76e1898650915210e4e1f33e9928903a6f4acf4b205b2084959a13357c34eb3b",
+  "base_sha": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "models": {
+    "visual_bce": {
+      "mode": "visual_bce",
+      "parameters": 7363,
+      "steps": 84,
+      "losses": [
+        2.1893898447354636,
+        1.9307600557804108,
+        1.7298535761379061,
+        1.6128953837213063
+      ],
+      "parameter_delta_l2": 2.5414745807647705,
+      "seconds": 0.2547598799999946,
+      "group_loss_ema": null,
+      "sha256": "df0e352da946622fcbd6ed779b28f6d9f15d855704927e2126c74a8b99bf8525",
+      "reopen_verified": true
+    },
+    "visual_focal": {
+      "mode": "visual_focal",
+      "parameters": 7363,
+      "steps": 84,
+      "losses": [
+        2.1400711820239113,
+        1.874680416924613,
+        1.6638672351837158,
+        1.5444677280528205
+      ],
+      "parameter_delta_l2": 2.539393424987793,
+      "seconds": 0.27063848900002085,
+      "group_loss_ema": null,
+      "sha256": "5df433b3c6796c6bccff389dfccad781f7f9032fff9522507755447ade35077a",
+      "reopen_verified": true
+    },
+    "visual_hard": {
+      "mode": "visual_hard",
+      "parameters": 7363,
+      "steps": 84,
+      "losses": [
+        2.1985363279070174,
+        1.9526948985599337,
+        1.7751806037766593,
+        1.6923361789612543
+      ],
+      "parameter_delta_l2": 2.3061861991882324,
+      "seconds": 0.253722200000027,
+      "group_loss_ema": null,
+      "sha256": "f8c39863c7ff3639fa0b8d5e5ec5fd2fc1d74c8610163098049b8969d0e75dbf",
+      "reopen_verified": true
+    },
+    "visual_rank": {
+      "mode": "visual_rank",
+      "parameters": 7363,
+      "steps": 84,
+      "losses": [
+        2.6980126656237102,
+        2.422741745199476,
+        2.2067539124261764,
+        2.1035484288419997
+      ],
+      "parameter_delta_l2": 2.5871598720550537,
+      "seconds": 0.28988074599999436,
+      "group_loss_ema": null,
+      "sha256": "8c5a83efb8f268297edbe89b1593884041d53d00cd4faee989ef685c3990e9d0",
+      "reopen_verified": true
+    },
+    "score_rank": {
+      "mode": "score_rank",
+      "parameters": 195,
+      "steps": 84,
+      "losses": [
+        2.716096130155382,
+        2.5969572265942893,
+        2.5093021790186563,
+        2.4470926579974948
+      ],
+      "parameter_delta_l2": 0.8196455836296082,
+      "seconds": 0.2823972690000005,
+      "group_loss_ema": null,
+      "sha256": "70a54cc55f6bfedeb977a70196825f62d6352e1801bae2e4c8d3091f7c2541ed",
+      "reopen_verified": true
+    },
+    "visual_group_rank": {
+      "mode": "visual_group_rank",
+      "parameters": 7363,
+      "steps": 84,
+      "losses": [
+        3.01629646619161,
+        2.8009151191938493,
+        2.5356812306812833,
+        2.3899985935006822
+      ],
+      "parameter_delta_l2": 2.622718095779419,
+      "seconds": 0.30301862099997834,
+      "group_loss_ema": {
+        "F:7.12": 3.623005202810017,
+        "F:7.13": 0.9929396429215436,
+        "F:7.8": 1.3498092228313627,
+        "F:8.3": 0.7532130446921023,
+        "M:20201120": 2.632902481721423,
+        "M:20201224": 3.3715262771995698,
+        "M:20210305": 2.5875847238159455
+      },
+      "sha256": "1af8049b5ecaa23e2d021dfcee68a740ae38a4dd9d34220ffe9d8c1485665b63",
+      "reopen_verified": true
+    }
+  },
+  "mining_audit": {
+    "F:7.8": {
+      "gt": 11,
+      "gt_with_positive": 11,
+      "positives": 75,
+      "negatives": 62423,
+      "selected": 6059,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 11,
+      "assigned_assigned_gt": 11,
+      "assigned_positive_weight_gt": 11,
+      "assigned_assigned_anchors": 107
+    },
+    "F:7.12": {
+      "gt": 14,
+      "gt_with_positive": 14,
+      "positives": 106,
+      "negatives": 59891,
+      "selected": 6110,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 14,
+      "assigned_assigned_gt": 14,
+      "assigned_positive_weight_gt": 14,
+      "assigned_assigned_anchors": 140
+    },
+    "F:7.13": {
+      "gt": 13,
+      "gt_with_positive": 13,
+      "positives": 99,
+      "negatives": 62362,
+      "selected": 6100,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 13,
+      "assigned_assigned_gt": 13,
+      "assigned_positive_weight_gt": 13,
+      "assigned_assigned_anchors": 121
+    },
+    "F:8.3": {
+      "gt": 3,
+      "gt_with_positive": 3,
+      "positives": 24,
+      "negatives": 62654,
+      "selected": 6007,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 3,
+      "assigned_assigned_gt": 3,
+      "assigned_positive_weight_gt": 3,
+      "assigned_assigned_anchors": 30
+    },
+    "M:20201120": {
+      "gt": 36,
+      "gt_with_positive": 36,
+      "positives": 250,
+      "negatives": 61360,
+      "selected": 6240,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 36,
+      "assigned_assigned_gt": 36,
+      "assigned_positive_weight_gt": 36,
+      "assigned_assigned_anchors": 353
+    },
+    "M:20201224": {
+      "gt": 34,
+      "gt_with_positive": 33,
+      "positives": 195,
+      "negatives": 60640,
+      "selected": 6177,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 34,
+      "assigned_assigned_gt": 34,
+      "assigned_positive_weight_gt": 34,
+      "assigned_assigned_anchors": 333
+    },
+    "M:20210305": {
+      "gt": 17,
+      "gt_with_positive": 16,
+      "positives": 112,
+      "negatives": 61885,
+      "selected": 6105,
+      "hard_negatives": 1536,
+      "random_count": 3072,
+      "hard_count": 3072,
+      "assigned_gt": 17,
+      "assigned_assigned_gt": 17,
+      "assigned_positive_weight_gt": 17,
+      "assigned_assigned_anchors": 163
+    }
+  },
+  "frames": 84,
+  "gt": 128,
+  "commit": "8addfcf9039f0a35f44274ba0527023198ba6e60"
+}

@@ -1,0 +1,3959 @@
+{
+  "run_id": 48083695466,
+  "calibration": {
+    "training_sha": "76e1898650915210e4e1f33e9928903a6f4acf4b205b2084959a13357c34eb3b",
+    "selected": "paired_context",
+    "methods": {
+      "single_pooled": {
+        "rule": {
+          "kind": "single",
+          "threshold": 0.3
+        },
+        "tp": 43,
+        "fp": 18,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 6,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 6,
+            "fp": 1,
+            "base_tp": 15,
+            "base_fp": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 13,
+            "fp": 14,
+            "base_tp": 9,
+            "base_fp": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 18,
+            "fp": 2,
+            "base_tp": 6,
+            "base_fp": 1
+          }
+        ]
+      },
+      "single_strict": {
+        "rule": {
+          "kind": "single",
+          "threshold": 0.65
+        },
+        "tp": 18,
+        "fp": 2,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 4,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 1,
+            "fp": 0,
+            "base_tp": 15,
+            "base_fp": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 9,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 4,
+            "fp": 0,
+            "base_tp": 6,
+            "base_fp": 1
+          }
+        ]
+      },
+      "single_domain": {
+        "rule": {
+          "kind": "domain",
+          "domains": {
+            "F": {
+              "kind": "single",
+              "threshold": 0.025
+            },
+            "M": {
+              "kind": "single",
+              "threshold": 0.65
+            }
+          }
+        },
+        "tp": 28,
+        "fp": 12,
+        "eligible": false,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 8,
+            "fp": 4,
+            "base_tp": 9,
+            "base_fp": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 7,
+            "fp": 7,
+            "base_tp": 15,
+            "base_fp": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 9,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 4,
+            "fp": 0,
+            "base_tp": 6,
+            "base_fp": 1
+          }
+        ]
+      },
+      "paired_global": {
+        "rule": {
+          "kind": "paired",
+          "mode": "plain",
+          "raw": 0.3,
+          "neck": 0.65
+        },
+        "tp": 43,
+        "fp": 18,
+        "eligible": true,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 9,
+            "fp": 8,
+            "base_tp": 9,
+            "base_fp": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 15,
+            "fp": 8,
+            "base_tp": 15,
+            "base_fp": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 11,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 8,
+            "fp": 1,
+            "base_tp": 6,
+            "base_fp": 1
+          }
+        ]
+      },
+      "paired_domain": {
+        "rule": {
+          "kind": "domain",
+          "domains": {
+            "F": {
+              "kind": "paired",
+              "mode": "plain",
+              "raw": 0.3,
+              "neck": 0.8
+            },
+            "M": {
+              "kind": "paired",
+              "mode": "plain",
+              "raw": 0.3,
+              "neck": 0.65
+            }
+          }
+        },
+        "tp": 43,
+        "fp": 17,
+        "eligible": true,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 9,
+            "fp": 7,
+            "base_tp": 9,
+            "base_fp": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 15,
+            "fp": 8,
+            "base_tp": 15,
+            "base_fp": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 11,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 8,
+            "fp": 1,
+            "base_tp": 6,
+            "base_fp": 1
+          }
+        ]
+      },
+      "paired_context": {
+        "rule": {
+          "kind": "paired",
+          "mode": "contrast+",
+          "raw": 0.3,
+          "neck": 0.5
+        },
+        "tp": 44,
+        "fp": 18,
+        "eligible": true,
+        "per_group": [
+          {
+            "group": "F:7.19",
+            "tp": 9,
+            "fp": 8,
+            "base_tp": 9,
+            "base_fp": 8
+          },
+          {
+            "group": "F:7.24",
+            "tp": 15,
+            "fp": 8,
+            "base_tp": 15,
+            "base_fp": 10
+          },
+          {
+            "group": "M:20201106",
+            "tp": 11,
+            "fp": 1,
+            "base_tp": 9,
+            "base_fp": 1
+          },
+          {
+            "group": "M:20210115",
+            "tp": 9,
+            "fp": 1,
+            "base_tp": 6,
+            "base_fp": 1
+          }
+        ]
+      }
+    },
+    "loo_single_pooled": [
+      {
+        "group": "F:7.19",
+        "threshold": 0.4,
+        "tp": 6,
+        "fp": 1,
+        "raw": {
+          "tp": 9,
+          "fp": 8,
+          "fn": 2,
+          "gt": 11,
+          "frames": 18
+        }
+      },
+      {
+        "group": "F:7.24",
+        "threshold": 0.5,
+        "tp": 5,
+        "fp": 0,
+        "raw": {
+          "tp": 15,
+          "fp": 10,
+          "fn": 3,
+          "gt": 18,
+          "frames": 17
+        }
+      },
+      {
+        "group": "M:20201106",
+        "threshold": 0.075,
+        "tp": 17,
+        "fp": 30,
+        "raw": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 25,
+          "gt": 34,
+          "frames": 18
+        }
+      },
+      {
+        "group": "M:20210115",
+        "threshold": 0.3,
+        "tp": 18,
+        "fp": 2,
+        "raw": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 100,
+          "gt": 106,
+          "frames": 18
+        }
+      }
+    ],
+    "tune_groups": [
+      "F:7.19",
+      "F:7.24",
+      "M:20201106",
+      "M:20210115"
+    ],
+    "tune_shards": [
+      "4414a04274cc21db8f3012fad41d3774e68d608f783f88762fb1d8f6c508eedf",
+      "3f9cf61462f755f9b7f4372af2ea962db409c78c1d0ea6c7f69ceab179c2ee8b",
+      "f752f383514a3bc93c37ede90d1ac2ba5907a02ab7b462a2bd36dd5985bd2fbd",
+      "4c9735bcbb72ed6f2e3e6f45a50cb197812b17fd19ab7b46ed8b991a7d33dc6e"
+    ],
+    "scope": "Guarded selection: no TP loss and no added FP in each tuning group; pooled TP gain or FP reduction. Pooled-only control separate."
+  },
+  "rgb": {
+    "policy": {
+      "training_sha": "76e1898650915210e4e1f33e9928903a6f4acf4b205b2084959a13357c34eb3b",
+      "selected": "paired_context",
+      "methods": {
+        "single_pooled": {
+          "rule": {
+            "kind": "single",
+            "threshold": 0.3
+          },
+          "tp": 43,
+          "fp": 18,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 6,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 6,
+              "fp": 1,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 13,
+              "fp": 14,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 18,
+              "fp": 2,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "single_strict": {
+          "rule": {
+            "kind": "single",
+            "threshold": 0.65
+          },
+          "tp": 18,
+          "fp": 2,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 4,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 1,
+              "fp": 0,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 9,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 4,
+              "fp": 0,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "single_domain": {
+          "rule": {
+            "kind": "domain",
+            "domains": {
+              "F": {
+                "kind": "single",
+                "threshold": 0.025
+              },
+              "M": {
+                "kind": "single",
+                "threshold": 0.65
+              }
+            }
+          },
+          "tp": 28,
+          "fp": 12,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 8,
+              "fp": 4,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 7,
+              "fp": 7,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 9,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 4,
+              "fp": 0,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "paired_global": {
+          "rule": {
+            "kind": "paired",
+            "mode": "plain",
+            "raw": 0.3,
+            "neck": 0.65
+          },
+          "tp": 43,
+          "fp": 18,
+          "eligible": true,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 9,
+              "fp": 8,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 15,
+              "fp": 8,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 11,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 8,
+              "fp": 1,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "paired_domain": {
+          "rule": {
+            "kind": "domain",
+            "domains": {
+              "F": {
+                "kind": "paired",
+                "mode": "plain",
+                "raw": 0.3,
+                "neck": 0.8
+              },
+              "M": {
+                "kind": "paired",
+                "mode": "plain",
+                "raw": 0.3,
+                "neck": 0.65
+              }
+            }
+          },
+          "tp": 43,
+          "fp": 17,
+          "eligible": true,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 9,
+              "fp": 7,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 15,
+              "fp": 8,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 11,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 8,
+              "fp": 1,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "paired_context": {
+          "rule": {
+            "kind": "paired",
+            "mode": "contrast+",
+            "raw": 0.3,
+            "neck": 0.5
+          },
+          "tp": 44,
+          "fp": 18,
+          "eligible": true,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 9,
+              "fp": 8,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 15,
+              "fp": 8,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 11,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 9,
+              "fp": 1,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        }
+      },
+      "loo_single_pooled": [
+        {
+          "group": "F:7.19",
+          "threshold": 0.4,
+          "tp": 6,
+          "fp": 1,
+          "raw": {
+            "tp": 9,
+            "fp": 8,
+            "fn": 2,
+            "gt": 11,
+            "frames": 18
+          }
+        },
+        {
+          "group": "F:7.24",
+          "threshold": 0.5,
+          "tp": 5,
+          "fp": 0,
+          "raw": {
+            "tp": 15,
+            "fp": 10,
+            "fn": 3,
+            "gt": 18,
+            "frames": 17
+          }
+        },
+        {
+          "group": "M:20201106",
+          "threshold": 0.075,
+          "tp": 17,
+          "fp": 30,
+          "raw": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 25,
+            "gt": 34,
+            "frames": 18
+          }
+        },
+        {
+          "group": "M:20210115",
+          "threshold": 0.3,
+          "tp": 18,
+          "fp": 2,
+          "raw": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 100,
+            "gt": 106,
+            "frames": 18
+          }
+        }
+      ],
+      "tune_groups": [
+        "F:7.19",
+        "F:7.24",
+        "M:20201106",
+        "M:20210115"
+      ],
+      "tune_shards": [
+        "4414a04274cc21db8f3012fad41d3774e68d608f783f88762fb1d8f6c508eedf",
+        "3f9cf61462f755f9b7f4372af2ea962db409c78c1d0ea6c7f69ceab179c2ee8b",
+        "f752f383514a3bc93c37ede90d1ac2ba5907a02ab7b462a2bd36dd5985bd2fbd",
+        "4c9735bcbb72ed6f2e3e6f45a50cb197812b17fd19ab7b46ed8b991a7d33dc6e"
+      ],
+      "scope": "Guarded selection: no TP loss and no added FP in each tuning group; pooled TP gain or FP reduction. Pooled-only control separate."
+    },
+    "replay": {
+      "totals": {
+        "raw25": {
+          "tp": 69,
+          "fp": 43,
+          "fn": 52,
+          "gt": 121,
+          "frames": 126
+        },
+        "raw30": {
+          "tp": 65,
+          "fp": 32,
+          "fn": 56,
+          "gt": 121,
+          "frames": 126
+        },
+        "larger25": {
+          "tp": 75,
+          "fp": 43,
+          "fn": 46,
+          "gt": 121,
+          "frames": 126
+        },
+        "larger40": {
+          "tp": 65,
+          "fp": 22,
+          "fn": 56,
+          "gt": 121,
+          "frames": 126
+        },
+        "old_shared": {
+          "tp": 73,
+          "fp": 45,
+          "fn": 48,
+          "gt": 121,
+          "frames": 126
+        },
+        "new_shared_head": {
+          "tp": 71,
+          "fp": 44,
+          "fn": 50,
+          "gt": 121,
+          "frames": 126
+        },
+        "neck65": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 82,
+          "gt": 121,
+          "frames": 126
+        },
+        "single_pooled": {
+          "tp": 69,
+          "fp": 1,
+          "fn": 52,
+          "gt": 121,
+          "frames": 126
+        },
+        "single_strict": {
+          "tp": 39,
+          "fp": 0,
+          "fn": 82,
+          "gt": 121,
+          "frames": 126
+        },
+        "single_domain": {
+          "tp": 54,
+          "fp": 30,
+          "fn": 67,
+          "gt": 121,
+          "frames": 126
+        },
+        "paired_global": {
+          "tp": 69,
+          "fp": 32,
+          "fn": 52,
+          "gt": 121,
+          "frames": 126
+        },
+        "paired_domain": {
+          "tp": 69,
+          "fp": 32,
+          "fn": 52,
+          "gt": 121,
+          "frames": 126
+        },
+        "paired_context": {
+          "tp": 69,
+          "fp": 32,
+          "fn": 52,
+          "gt": 121,
+          "frames": 126
+        },
+        "selected": {
+          "tp": 69,
+          "fp": 32,
+          "fn": 52,
+          "gt": 121,
+          "frames": 126
+        }
+      },
+      "per_group": [
+        {
+          "group": "F:7.11",
+          "method": "raw25",
+          "tp": 12,
+          "fp": 8,
+          "fn": 1,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "raw30",
+          "tp": 11,
+          "fp": 6,
+          "fn": 2,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "larger25",
+          "tp": 12,
+          "fp": 8,
+          "fn": 1,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "larger40",
+          "tp": 10,
+          "fp": 3,
+          "fn": 3,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "old_shared",
+          "tp": 12,
+          "fp": 8,
+          "fn": 1,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "new_shared_head",
+          "tp": 12,
+          "fp": 8,
+          "fn": 1,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "neck65",
+          "tp": 3,
+          "fp": 0,
+          "fn": 10,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "single_pooled",
+          "tp": 9,
+          "fp": 0,
+          "fn": 4,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "single_strict",
+          "tp": 3,
+          "fp": 0,
+          "fn": 10,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "single_domain",
+          "tp": 9,
+          "fp": 1,
+          "fn": 4,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "paired_global",
+          "tp": 11,
+          "fp": 6,
+          "fn": 2,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "paired_domain",
+          "tp": 11,
+          "fp": 6,
+          "fn": 2,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "paired_context",
+          "tp": 11,
+          "fp": 6,
+          "fn": 2,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "selected",
+          "tp": 11,
+          "fp": 6,
+          "fn": 2,
+          "gt": 13,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "raw25",
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "raw30",
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "larger25",
+          "tp": 0,
+          "fp": 18,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "larger40",
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "old_shared",
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "new_shared_head",
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "neck65",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "single_pooled",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "single_strict",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "single_domain",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "paired_global",
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "paired_domain",
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "paired_context",
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "selected",
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "raw25",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "raw30",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "larger25",
+          "tp": 0,
+          "fp": 11,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "larger40",
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "old_shared",
+          "tp": 0,
+          "fp": 7,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "new_shared_head",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "neck65",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "single_pooled",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "single_strict",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "single_domain",
+          "tp": 0,
+          "fp": 13,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "paired_global",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "paired_domain",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "paired_context",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "selected",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "raw25",
+          "tp": 14,
+          "fp": 9,
+          "fn": 4,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "raw30",
+          "tp": 13,
+          "fp": 6,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "larger25",
+          "tp": 15,
+          "fp": 5,
+          "fn": 3,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "larger40",
+          "tp": 13,
+          "fp": 2,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "old_shared",
+          "tp": 14,
+          "fp": 9,
+          "fn": 4,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "new_shared_head",
+          "tp": 14,
+          "fp": 9,
+          "fn": 4,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "neck65",
+          "tp": 5,
+          "fp": 0,
+          "fn": 13,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "single_pooled",
+          "tp": 13,
+          "fp": 0,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "single_strict",
+          "tp": 5,
+          "fp": 0,
+          "fn": 13,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "single_domain",
+          "tp": 14,
+          "fp": 11,
+          "fn": 4,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "paired_global",
+          "tp": 13,
+          "fp": 6,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "paired_domain",
+          "tp": 13,
+          "fp": 6,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "paired_context",
+          "tp": 13,
+          "fp": 6,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "selected",
+          "tp": 13,
+          "fp": 6,
+          "fn": 5,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw25",
+          "tp": 34,
+          "fp": 5,
+          "fn": 4,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw30",
+          "tp": 33,
+          "fp": 1,
+          "fn": 5,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger25",
+          "tp": 35,
+          "fp": 1,
+          "fn": 3,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger40",
+          "tp": 32,
+          "fp": 0,
+          "fn": 6,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "old_shared",
+          "tp": 34,
+          "fp": 5,
+          "fn": 4,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "new_shared_head",
+          "tp": 34,
+          "fp": 5,
+          "fn": 4,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "neck65",
+          "tp": 21,
+          "fp": 0,
+          "fn": 17,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "single_pooled",
+          "tp": 27,
+          "fp": 0,
+          "fn": 11,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "single_strict",
+          "tp": 21,
+          "fp": 0,
+          "fn": 17,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "single_domain",
+          "tp": 21,
+          "fp": 0,
+          "fn": 17,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "paired_global",
+          "tp": 33,
+          "fp": 1,
+          "fn": 5,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "paired_domain",
+          "tp": 33,
+          "fp": 1,
+          "fn": 5,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "paired_context",
+          "tp": 33,
+          "fp": 1,
+          "fn": 5,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "selected",
+          "tp": 33,
+          "fp": 1,
+          "fn": 5,
+          "gt": 38,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "raw25",
+          "tp": 7,
+          "fp": 0,
+          "fn": 27,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "raw30",
+          "tp": 7,
+          "fp": 0,
+          "fn": 27,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "larger25",
+          "tp": 9,
+          "fp": 0,
+          "fn": 25,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "larger40",
+          "tp": 7,
+          "fp": 0,
+          "fn": 27,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "old_shared",
+          "tp": 11,
+          "fp": 0,
+          "fn": 23,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "new_shared_head",
+          "tp": 9,
+          "fp": 0,
+          "fn": 25,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "neck65",
+          "tp": 10,
+          "fp": 0,
+          "fn": 24,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "single_pooled",
+          "tp": 16,
+          "fp": 0,
+          "fn": 18,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "single_strict",
+          "tp": 10,
+          "fp": 0,
+          "fn": 24,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "single_domain",
+          "tp": 10,
+          "fp": 0,
+          "fn": 24,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "paired_global",
+          "tp": 11,
+          "fp": 0,
+          "fn": 23,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "paired_domain",
+          "tp": 11,
+          "fp": 0,
+          "fn": 23,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "paired_context",
+          "tp": 11,
+          "fp": 0,
+          "fn": 23,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "selected",
+          "tp": 11,
+          "fp": 0,
+          "fn": 23,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "raw25",
+          "tp": 2,
+          "fp": 0,
+          "fn": 16,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "raw30",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "larger25",
+          "tp": 4,
+          "fp": 0,
+          "fn": 14,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "larger40",
+          "tp": 3,
+          "fp": 0,
+          "fn": 15,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "old_shared",
+          "tp": 2,
+          "fp": 0,
+          "fn": 16,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "new_shared_head",
+          "tp": 2,
+          "fp": 1,
+          "fn": 16,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "neck65",
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "single_pooled",
+          "tp": 4,
+          "fp": 0,
+          "fn": 14,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "single_strict",
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "single_domain",
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "paired_global",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "paired_domain",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "paired_context",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "selected",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        }
+      ],
+      "audit": [
+        {
+          "group": "F:7.11",
+          "selected": 18,
+          "scored": 18,
+          "gt": 13,
+          "exclusions": {}
+        },
+        {
+          "group": "F:7.28",
+          "selected": 18,
+          "scored": 18,
+          "gt": 0,
+          "exclusions": {}
+        },
+        {
+          "group": "F:7.31",
+          "selected": 18,
+          "scored": 18,
+          "gt": 0,
+          "exclusions": {}
+        },
+        {
+          "group": "F:8.6",
+          "selected": 18,
+          "scored": 18,
+          "gt": 18,
+          "exclusions": {}
+        },
+        {
+          "group": "M:20201112",
+          "selected": 18,
+          "scored": 18,
+          "gt": 38,
+          "exclusions": {}
+        },
+        {
+          "group": "M:20201113",
+          "selected": 18,
+          "scored": 18,
+          "gt": 34,
+          "exclusions": {}
+        },
+        {
+          "group": "M:20210226",
+          "selected": 18,
+          "scored": 18,
+          "gt": 18,
+          "exclusions": {}
+        }
+      ],
+      "timing": {
+        "preprocessing": 0.7427163129999457,
+        "shared_backbone_forward_nms": 15.811777529000054,
+        "raw": 9.445321459000013,
+        "neck_head": 9.435785784000032,
+        "larger": 28.470138724999927,
+        "head_shared": 12.887904573000057,
+        "old_shared": 12.881080514999937
+      },
+      "scope": "Previously inspected source groups. Tail excludes first 36 of this ordering; possible earlier-sample overlap; not independent railway validation."
+    },
+    "tail": {
+      "totals": {
+        "raw25": {
+          "tp": 60,
+          "fp": 44,
+          "fn": 53,
+          "gt": 113,
+          "frames": 109
+        },
+        "raw30": {
+          "tp": 58,
+          "fp": 31,
+          "fn": 55,
+          "gt": 113,
+          "frames": 109
+        },
+        "larger25": {
+          "tp": 61,
+          "fp": 31,
+          "fn": 52,
+          "gt": 113,
+          "frames": 109
+        },
+        "larger40": {
+          "tp": 60,
+          "fp": 14,
+          "fn": 53,
+          "gt": 113,
+          "frames": 109
+        },
+        "old_shared": {
+          "tp": 61,
+          "fp": 46,
+          "fn": 52,
+          "gt": 113,
+          "frames": 109
+        },
+        "new_shared_head": {
+          "tp": 62,
+          "fp": 46,
+          "fn": 51,
+          "gt": 113,
+          "frames": 109
+        },
+        "neck65": {
+          "tp": 40,
+          "fp": 1,
+          "fn": 73,
+          "gt": 113,
+          "frames": 109
+        },
+        "neck_prior_exploratory10": {
+          "tp": 67,
+          "fp": 23,
+          "fn": 46,
+          "gt": 113,
+          "frames": 109
+        },
+        "single_pooled": {
+          "tp": 59,
+          "fp": 4,
+          "fn": 54,
+          "gt": 113,
+          "frames": 109
+        },
+        "single_strict": {
+          "tp": 40,
+          "fp": 1,
+          "fn": 73,
+          "gt": 113,
+          "frames": 109
+        },
+        "single_domain": {
+          "tp": 49,
+          "fp": 24,
+          "fn": 64,
+          "gt": 113,
+          "frames": 109
+        },
+        "paired_global": {
+          "tp": 60,
+          "fp": 32,
+          "fn": 53,
+          "gt": 113,
+          "frames": 109
+        },
+        "paired_domain": {
+          "tp": 60,
+          "fp": 32,
+          "fn": 53,
+          "gt": 113,
+          "frames": 109
+        },
+        "paired_context": {
+          "tp": 60,
+          "fp": 32,
+          "fn": 53,
+          "gt": 113,
+          "frames": 109
+        },
+        "selected": {
+          "tp": 60,
+          "fp": 32,
+          "fn": 53,
+          "gt": 113,
+          "frames": 109
+        }
+      },
+      "per_group": [
+        {
+          "group": "F:7.11",
+          "method": "raw25",
+          "tp": 14,
+          "fp": 13,
+          "fn": 1,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "raw30",
+          "tp": 13,
+          "fp": 9,
+          "fn": 2,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "larger25",
+          "tp": 14,
+          "fp": 7,
+          "fn": 1,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "larger40",
+          "tp": 14,
+          "fp": 3,
+          "fn": 1,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "old_shared",
+          "tp": 14,
+          "fp": 13,
+          "fn": 1,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "new_shared_head",
+          "tp": 14,
+          "fp": 13,
+          "fn": 1,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "neck65",
+          "tp": 3,
+          "fp": 0,
+          "fn": 12,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "neck_prior_exploratory10",
+          "tp": 10,
+          "fp": 1,
+          "fn": 5,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "single_pooled",
+          "tp": 9,
+          "fp": 0,
+          "fn": 6,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "single_strict",
+          "tp": 3,
+          "fp": 0,
+          "fn": 12,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "single_domain",
+          "tp": 12,
+          "fp": 3,
+          "fn": 3,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "paired_global",
+          "tp": 13,
+          "fp": 9,
+          "fn": 2,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "paired_domain",
+          "tp": 13,
+          "fp": 9,
+          "fn": 2,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "paired_context",
+          "tp": 13,
+          "fp": 9,
+          "fn": 2,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.11",
+          "method": "selected",
+          "tp": 13,
+          "fp": 9,
+          "fn": 2,
+          "gt": 15,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "raw25",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "raw30",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "larger25",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "larger40",
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "old_shared",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "new_shared_head",
+          "tp": 0,
+          "fp": 7,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "neck65",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "neck_prior_exploratory10",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "single_pooled",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "single_strict",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "single_domain",
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "paired_global",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "paired_domain",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "paired_context",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.28",
+          "method": "selected",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "raw25",
+          "tp": 0,
+          "fp": 21,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "raw30",
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "larger25",
+          "tp": 0,
+          "fp": 15,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "larger40",
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "old_shared",
+          "tp": 0,
+          "fp": 23,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "new_shared_head",
+          "tp": 0,
+          "fp": 22,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "neck65",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "neck_prior_exploratory10",
+          "tp": 0,
+          "fp": 11,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "single_pooled",
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "single_strict",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "single_domain",
+          "tp": 0,
+          "fp": 19,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "paired_global",
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "paired_domain",
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "paired_context",
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:7.31",
+          "method": "selected",
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "gt": 0,
+          "frames": 18
+        },
+        {
+          "group": "F:8.6",
+          "method": "raw25",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "raw30",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "larger25",
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "larger40",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "old_shared",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "new_shared_head",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "neck65",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "neck_prior_exploratory10",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "single_pooled",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "single_strict",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "single_domain",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "paired_global",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "paired_domain",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "paired_context",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "F:8.6",
+          "method": "selected",
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "gt": 2,
+          "frames": 1
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw25",
+          "tp": 40,
+          "fp": 4,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "raw30",
+          "tp": 40,
+          "fp": 1,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger25",
+          "tp": 40,
+          "fp": 1,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "larger40",
+          "tp": 40,
+          "fp": 0,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "old_shared",
+          "tp": 40,
+          "fp": 4,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "new_shared_head",
+          "tp": 40,
+          "fp": 4,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "neck65",
+          "tp": 31,
+          "fp": 0,
+          "fn": 13,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "neck_prior_exploratory10",
+          "tp": 35,
+          "fp": 4,
+          "fn": 9,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "single_pooled",
+          "tp": 34,
+          "fp": 1,
+          "fn": 10,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "single_strict",
+          "tp": 31,
+          "fp": 0,
+          "fn": 13,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "single_domain",
+          "tp": 31,
+          "fp": 0,
+          "fn": 13,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "paired_global",
+          "tp": 40,
+          "fp": 1,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "paired_domain",
+          "tp": 40,
+          "fp": 1,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "paired_context",
+          "tp": 40,
+          "fp": 1,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201112",
+          "method": "selected",
+          "tp": 40,
+          "fp": 1,
+          "fn": 4,
+          "gt": 44,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "raw25",
+          "tp": 3,
+          "fp": 0,
+          "fn": 31,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "raw30",
+          "tp": 2,
+          "fp": 0,
+          "fn": 32,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "larger25",
+          "tp": 4,
+          "fp": 0,
+          "fn": 30,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "larger40",
+          "tp": 3,
+          "fp": 0,
+          "fn": 31,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "old_shared",
+          "tp": 4,
+          "fp": 0,
+          "fn": 30,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "new_shared_head",
+          "tp": 5,
+          "fp": 0,
+          "fn": 29,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "neck65",
+          "tp": 3,
+          "fp": 0,
+          "fn": 31,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "neck_prior_exploratory10",
+          "tp": 15,
+          "fp": 6,
+          "fn": 19,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "single_pooled",
+          "tp": 12,
+          "fp": 0,
+          "fn": 22,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "single_strict",
+          "tp": 3,
+          "fp": 0,
+          "fn": 31,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "single_domain",
+          "tp": 3,
+          "fp": 0,
+          "fn": 31,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "paired_global",
+          "tp": 4,
+          "fp": 0,
+          "fn": 30,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "paired_domain",
+          "tp": 4,
+          "fp": 0,
+          "fn": 30,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "paired_context",
+          "tp": 4,
+          "fp": 0,
+          "fn": 30,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20201113",
+          "method": "selected",
+          "tp": 4,
+          "fp": 0,
+          "fn": 30,
+          "gt": 34,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "raw25",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "raw30",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "larger25",
+          "tp": 1,
+          "fp": 1,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "larger40",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "old_shared",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "new_shared_head",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "neck65",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "neck_prior_exploratory10",
+          "tp": 5,
+          "fp": 0,
+          "fn": 13,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "single_pooled",
+          "tp": 2,
+          "fp": 0,
+          "fn": 16,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "single_strict",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "single_domain",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "paired_global",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "paired_domain",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "paired_context",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        },
+        {
+          "group": "M:20210226",
+          "method": "selected",
+          "tp": 1,
+          "fp": 0,
+          "fn": 17,
+          "gt": 18,
+          "frames": 18
+        }
+      ],
+      "audit": [
+        {
+          "group": "F:7.11",
+          "selected": 18,
+          "scored": 18,
+          "gt": 15,
+          "exclusions": {}
+        },
+        {
+          "group": "F:7.28",
+          "selected": 18,
+          "scored": 18,
+          "gt": 0,
+          "exclusions": {}
+        },
+        {
+          "group": "F:7.31",
+          "selected": 18,
+          "scored": 18,
+          "gt": 0,
+          "exclusions": {}
+        },
+        {
+          "group": "F:8.6",
+          "selected": 1,
+          "scored": 1,
+          "gt": 2,
+          "exclusions": {}
+        },
+        {
+          "group": "M:20201112",
+          "selected": 18,
+          "scored": 18,
+          "gt": 44,
+          "exclusions": {}
+        },
+        {
+          "group": "M:20201113",
+          "selected": 18,
+          "scored": 18,
+          "gt": 34,
+          "exclusions": {}
+        },
+        {
+          "group": "M:20210226",
+          "selected": 18,
+          "scored": 18,
+          "gt": 18,
+          "exclusions": {}
+        }
+      ],
+      "timing": {
+        "preprocessing": 0.49863393100000053,
+        "shared_backbone_forward_nms": 12.82946884100005,
+        "raw": 7.982236663000066,
+        "neck_head": 7.900777146000024,
+        "larger": 24.371986962999927,
+        "head_shared": 10.874315729999978,
+        "old_shared": 10.919250316999978
+      },
+      "scope": "Previously inspected source groups. Tail excludes first 36 of this ordering; possible earlier-sample overlap; not independent railway validation."
+    }
+  },
+  "ir": {
+    "policy": {
+      "training_sha": "76e1898650915210e4e1f33e9928903a6f4acf4b205b2084959a13357c34eb3b",
+      "selected": "paired_context",
+      "methods": {
+        "single_pooled": {
+          "rule": {
+            "kind": "single",
+            "threshold": 0.3
+          },
+          "tp": 43,
+          "fp": 18,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 6,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 6,
+              "fp": 1,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 13,
+              "fp": 14,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 18,
+              "fp": 2,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "single_strict": {
+          "rule": {
+            "kind": "single",
+            "threshold": 0.65
+          },
+          "tp": 18,
+          "fp": 2,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 4,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 1,
+              "fp": 0,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 9,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 4,
+              "fp": 0,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "single_domain": {
+          "rule": {
+            "kind": "domain",
+            "domains": {
+              "F": {
+                "kind": "single",
+                "threshold": 0.025
+              },
+              "M": {
+                "kind": "single",
+                "threshold": 0.65
+              }
+            }
+          },
+          "tp": 28,
+          "fp": 12,
+          "eligible": false,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 8,
+              "fp": 4,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 7,
+              "fp": 7,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 9,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 4,
+              "fp": 0,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "paired_global": {
+          "rule": {
+            "kind": "paired",
+            "mode": "plain",
+            "raw": 0.3,
+            "neck": 0.65
+          },
+          "tp": 43,
+          "fp": 18,
+          "eligible": true,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 9,
+              "fp": 8,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 15,
+              "fp": 8,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 11,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 8,
+              "fp": 1,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "paired_domain": {
+          "rule": {
+            "kind": "domain",
+            "domains": {
+              "F": {
+                "kind": "paired",
+                "mode": "plain",
+                "raw": 0.3,
+                "neck": 0.8
+              },
+              "M": {
+                "kind": "paired",
+                "mode": "plain",
+                "raw": 0.3,
+                "neck": 0.65
+              }
+            }
+          },
+          "tp": 43,
+          "fp": 17,
+          "eligible": true,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 9,
+              "fp": 7,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 15,
+              "fp": 8,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 11,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 8,
+              "fp": 1,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        },
+        "paired_context": {
+          "rule": {
+            "kind": "paired",
+            "mode": "contrast+",
+            "raw": 0.3,
+            "neck": 0.5
+          },
+          "tp": 44,
+          "fp": 18,
+          "eligible": true,
+          "per_group": [
+            {
+              "group": "F:7.19",
+              "tp": 9,
+              "fp": 8,
+              "base_tp": 9,
+              "base_fp": 8
+            },
+            {
+              "group": "F:7.24",
+              "tp": 15,
+              "fp": 8,
+              "base_tp": 15,
+              "base_fp": 10
+            },
+            {
+              "group": "M:20201106",
+              "tp": 11,
+              "fp": 1,
+              "base_tp": 9,
+              "base_fp": 1
+            },
+            {
+              "group": "M:20210115",
+              "tp": 9,
+              "fp": 1,
+              "base_tp": 6,
+              "base_fp": 1
+            }
+          ]
+        }
+      },
+      "loo_single_pooled": [
+        {
+          "group": "F:7.19",
+          "threshold": 0.4,
+          "tp": 6,
+          "fp": 1,
+          "raw": {
+            "tp": 9,
+            "fp": 8,
+            "fn": 2,
+            "gt": 11,
+            "frames": 18
+          }
+        },
+        {
+          "group": "F:7.24",
+          "threshold": 0.5,
+          "tp": 5,
+          "fp": 0,
+          "raw": {
+            "tp": 15,
+            "fp": 10,
+            "fn": 3,
+            "gt": 18,
+            "frames": 17
+          }
+        },
+        {
+          "group": "M:20201106",
+          "threshold": 0.075,
+          "tp": 17,
+          "fp": 30,
+          "raw": {
+            "tp": 9,
+            "fp": 1,
+            "fn": 25,
+            "gt": 34,
+            "frames": 18
+          }
+        },
+        {
+          "group": "M:20210115",
+          "threshold": 0.3,
+          "tp": 18,
+          "fp": 2,
+          "raw": {
+            "tp": 6,
+            "fp": 1,
+            "fn": 100,
+            "gt": 106,
+            "frames": 18
+          }
+        }
+      ],
+      "tune_groups": [
+        "F:7.19",
+        "F:7.24",
+        "M:20201106",
+        "M:20210115"
+      ],
+      "tune_shards": [
+        "4414a04274cc21db8f3012fad41d3774e68d608f783f88762fb1d8f6c508eedf",
+        "3f9cf61462f755f9b7f4372af2ea962db409c78c1d0ea6c7f69ceab179c2ee8b",
+        "f752f383514a3bc93c37ede90d1ac2ba5907a02ab7b462a2bd36dd5985bd2fbd",
+        "4c9735bcbb72ed6f2e3e6f45a50cb197812b17fd19ab7b46ed8b991a7d33dc6e"
+      ],
+      "scope": "Guarded selection: no TP loss and no added FP in each tuning group; pooled TP gain or FP reduction. Pooled-only control separate."
+    },
+    "replay": {
+      "totals": {
+        "raw25": {
+          "tp": 44,
+          "fp": 4,
+          "fn": 21,
+          "gt": 65,
+          "frames": 36
+        },
+        "raw30": {
+          "tp": 44,
+          "fp": 3,
+          "fn": 21,
+          "gt": 65,
+          "frames": 36
+        },
+        "larger25": {
+          "tp": 48,
+          "fp": 5,
+          "fn": 17,
+          "gt": 65,
+          "frames": 36
+        },
+        "larger40": {
+          "tp": 44,
+          "fp": 3,
+          "fn": 21,
+          "gt": 65,
+          "frames": 36
+        },
+        "old_shared": {
+          "tp": 51,
+          "fp": 4,
+          "fn": 14,
+          "gt": 65,
+          "frames": 36
+        },
+        "new_shared_head": {
+          "tp": 45,
+          "fp": 4,
+          "fn": 20,
+          "gt": 65,
+          "frames": 36
+        },
+        "neck65": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 58,
+          "gt": 65,
+          "frames": 36
+        },
+        "single_pooled": {
+          "tp": 16,
+          "fp": 3,
+          "fn": 49,
+          "gt": 65,
+          "frames": 36
+        },
+        "single_strict": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 58,
+          "gt": 65,
+          "frames": 36
+        },
+        "single_domain": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 58,
+          "gt": 65,
+          "frames": 36
+        },
+        "paired_global": {
+          "tp": 45,
+          "fp": 3,
+          "fn": 20,
+          "gt": 65,
+          "frames": 36
+        },
+        "paired_domain": {
+          "tp": 45,
+          "fp": 3,
+          "fn": 20,
+          "gt": 65,
+          "frames": 36
+        },
+        "paired_context": {
+          "tp": 45,
+          "fp": 3,
+          "fn": 20,
+          "gt": 65,
+          "frames": 36
+        },
+        "selected": {
+          "tp": 45,
+          "fp": 3,
+          "fn": 20,
+          "gt": 65,
+          "frames": 36
+        }
+      },
+      "per_group": [
+        {
+          "group": "IR:20201029",
+          "method": "raw25",
+          "tp": 30,
+          "fp": 0,
+          "fn": 3,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "raw30",
+          "tp": 30,
+          "fp": 0,
+          "fn": 3,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "larger25",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "larger40",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "old_shared",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "new_shared_head",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "neck65",
+          "tp": 3,
+          "fp": 0,
+          "fn": 30,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "single_pooled",
+          "tp": 6,
+          "fp": 0,
+          "fn": 27,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "single_strict",
+          "tp": 3,
+          "fp": 0,
+          "fn": 30,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "single_domain",
+          "tp": 3,
+          "fp": 0,
+          "fn": 30,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "paired_global",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "paired_domain",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "paired_context",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "selected",
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "raw25",
+          "tp": 14,
+          "fp": 4,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "raw30",
+          "tp": 14,
+          "fp": 3,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "larger25",
+          "tp": 17,
+          "fp": 5,
+          "fn": 15,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "larger40",
+          "tp": 13,
+          "fp": 3,
+          "fn": 19,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "old_shared",
+          "tp": 20,
+          "fp": 4,
+          "fn": 12,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "new_shared_head",
+          "tp": 14,
+          "fp": 4,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "neck65",
+          "tp": 4,
+          "fp": 0,
+          "fn": 28,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "single_pooled",
+          "tp": 10,
+          "fp": 3,
+          "fn": 22,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "single_strict",
+          "tp": 4,
+          "fp": 0,
+          "fn": 28,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "single_domain",
+          "tp": 4,
+          "fp": 0,
+          "fn": 28,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "paired_global",
+          "tp": 14,
+          "fp": 3,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "paired_domain",
+          "tp": 14,
+          "fp": 3,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "paired_context",
+          "tp": 14,
+          "fp": 3,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "selected",
+          "tp": 14,
+          "fp": 3,
+          "fn": 18,
+          "gt": 32,
+          "frames": 18
+        }
+      ],
+      "audit": [
+        {
+          "group": "IR:20201029",
+          "selected": 18,
+          "scored": 18,
+          "gt": 33,
+          "exclusions": {}
+        },
+        {
+          "group": "IR:20201106",
+          "selected": 18,
+          "scored": 18,
+          "gt": 32,
+          "exclusions": {}
+        }
+      ],
+      "timing": {
+        "preprocessing": 0.2796469380000133,
+        "shared_backbone_forward_nms": 6.375253014000037,
+        "raw": 3.8650002520000726,
+        "neck_head": 3.860018355999955,
+        "larger": 11.357053900000068,
+        "head_shared": 5.275763973999943,
+        "old_shared": 5.380044545000004
+      },
+      "scope": "Previously inspected source groups. Tail excludes first 36 of this ordering; possible earlier-sample overlap; not independent railway validation."
+    },
+    "tail": {
+      "totals": {
+        "raw25": {
+          "tp": 51,
+          "fp": 5,
+          "fn": 24,
+          "gt": 75,
+          "frames": 36
+        },
+        "raw30": {
+          "tp": 50,
+          "fp": 5,
+          "fn": 25,
+          "gt": 75,
+          "frames": 36
+        },
+        "larger25": {
+          "tp": 59,
+          "fp": 6,
+          "fn": 16,
+          "gt": 75,
+          "frames": 36
+        },
+        "larger40": {
+          "tp": 57,
+          "fp": 3,
+          "fn": 18,
+          "gt": 75,
+          "frames": 36
+        },
+        "old_shared": {
+          "tp": 56,
+          "fp": 6,
+          "fn": 19,
+          "gt": 75,
+          "frames": 36
+        },
+        "new_shared_head": {
+          "tp": 53,
+          "fp": 5,
+          "fn": 22,
+          "gt": 75,
+          "frames": 36
+        },
+        "neck65": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 65,
+          "gt": 75,
+          "frames": 36
+        },
+        "neck_prior_exploratory10": {
+          "tp": 31,
+          "fp": 10,
+          "fn": 44,
+          "gt": 75,
+          "frames": 36
+        },
+        "single_pooled": {
+          "tp": 22,
+          "fp": 4,
+          "fn": 53,
+          "gt": 75,
+          "frames": 36
+        },
+        "single_strict": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 65,
+          "gt": 75,
+          "frames": 36
+        },
+        "single_domain": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 65,
+          "gt": 75,
+          "frames": 36
+        },
+        "paired_global": {
+          "tp": 52,
+          "fp": 6,
+          "fn": 23,
+          "gt": 75,
+          "frames": 36
+        },
+        "paired_domain": {
+          "tp": 52,
+          "fp": 6,
+          "fn": 23,
+          "gt": 75,
+          "frames": 36
+        },
+        "paired_context": {
+          "tp": 53,
+          "fp": 6,
+          "fn": 22,
+          "gt": 75,
+          "frames": 36
+        },
+        "selected": {
+          "tp": 53,
+          "fp": 6,
+          "fn": 22,
+          "gt": 75,
+          "frames": 36
+        }
+      },
+      "per_group": [
+        {
+          "group": "IR:20201029",
+          "method": "raw25",
+          "tp": 36,
+          "fp": 1,
+          "fn": 6,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "raw30",
+          "tp": 35,
+          "fp": 1,
+          "fn": 7,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "larger25",
+          "tp": 37,
+          "fp": 3,
+          "fn": 5,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "larger40",
+          "tp": 37,
+          "fp": 1,
+          "fn": 5,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "old_shared",
+          "tp": 37,
+          "fp": 2,
+          "fn": 5,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "new_shared_head",
+          "tp": 38,
+          "fp": 1,
+          "fn": 4,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "neck65",
+          "tp": 3,
+          "fp": 1,
+          "fn": 39,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "neck_prior_exploratory10",
+          "tp": 11,
+          "fp": 1,
+          "fn": 31,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "single_pooled",
+          "tp": 7,
+          "fp": 1,
+          "fn": 35,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "single_strict",
+          "tp": 3,
+          "fp": 1,
+          "fn": 39,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "single_domain",
+          "tp": 3,
+          "fp": 1,
+          "fn": 39,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "paired_global",
+          "tp": 37,
+          "fp": 2,
+          "fn": 5,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "paired_domain",
+          "tp": 37,
+          "fp": 2,
+          "fn": 5,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "paired_context",
+          "tp": 38,
+          "fp": 2,
+          "fn": 4,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201029",
+          "method": "selected",
+          "tp": 38,
+          "fp": 2,
+          "fn": 4,
+          "gt": 42,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "raw25",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "raw30",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "larger25",
+          "tp": 22,
+          "fp": 3,
+          "fn": 11,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "larger40",
+          "tp": 20,
+          "fp": 2,
+          "fn": 13,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "old_shared",
+          "tp": 19,
+          "fp": 4,
+          "fn": 14,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "new_shared_head",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "neck65",
+          "tp": 7,
+          "fp": 0,
+          "fn": 26,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "neck_prior_exploratory10",
+          "tp": 20,
+          "fp": 9,
+          "fn": 13,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "single_pooled",
+          "tp": 15,
+          "fp": 3,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "single_strict",
+          "tp": 7,
+          "fp": 0,
+          "fn": 26,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "single_domain",
+          "tp": 7,
+          "fp": 0,
+          "fn": 26,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "paired_global",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "paired_domain",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "paired_context",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        },
+        {
+          "group": "IR:20201106",
+          "method": "selected",
+          "tp": 15,
+          "fp": 4,
+          "fn": 18,
+          "gt": 33,
+          "frames": 18
+        }
+      ],
+      "audit": [
+        {
+          "group": "IR:20201029",
+          "selected": 18,
+          "scored": 18,
+          "gt": 42,
+          "exclusions": {}
+        },
+        {
+          "group": "IR:20201106",
+          "selected": 18,
+          "scored": 18,
+          "gt": 33,
+          "exclusions": {}
+        }
+      ],
+      "timing": {
+        "preprocessing": 0.2316620399999465,
+        "shared_backbone_forward_nms": 5.9579333860000645,
+        "raw": 3.7973372390000293,
+        "neck_head": 3.8316155720000893,
+        "larger": 10.980546739000033,
+        "head_shared": 5.194624262000019,
+        "old_shared": 5.184555270000061
+      },
+      "scope": "Previously inspected source groups. Tail excludes first 36 of this ordering; possible earlier-sample overlap; not independent railway validation."
+    }
+  }
+}
