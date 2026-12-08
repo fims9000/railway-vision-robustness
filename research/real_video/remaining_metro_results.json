@@ -1,0 +1,717 @@
+{
+  "totals": [
+    {
+      "method": "equal_head",
+      "tp": 13,
+      "fp": 0,
+      "fn": 88,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "flip_ensemble",
+      "tp": 19,
+      "fp": 0,
+      "fn": 82,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "head",
+      "tp": 21,
+      "fp": 0,
+      "fn": 80,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "head25",
+      "tp": 53,
+      "fp": 44,
+      "fn": 48,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "larger",
+      "tp": 19,
+      "fp": 0,
+      "fn": 82,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "larger25",
+      "tp": 22,
+      "fp": 0,
+      "fn": 79,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "pretrained_ensemble",
+      "tp": 19,
+      "fp": 0,
+      "fn": 82,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "raw",
+      "tp": 19,
+      "fp": 0,
+      "fn": 82,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "raw1280",
+      "tp": 11,
+      "fp": 0,
+      "fn": 90,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "raw1280_25",
+      "tp": 13,
+      "fp": 0,
+      "fn": 88,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "raw_tuned",
+      "tp": 9,
+      "fp": 0,
+      "fn": 92,
+      "gt": 101,
+      "frames": 72
+    },
+    {
+      "method": "shared_head",
+      "tp": 23,
+      "fp": 0,
+      "fn": 78,
+      "gt": 101,
+      "frames": 72
+    }
+  ],
+  "per_group": [
+    {
+      "group": "M:20201113",
+      "method": "equal_head",
+      "tp": 13,
+      "fp": 0,
+      "fn": 52,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "flip_ensemble",
+      "tp": 13,
+      "fp": 0,
+      "fn": 52,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "head",
+      "tp": 17,
+      "fp": 0,
+      "fn": 48,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "head25",
+      "tp": 32,
+      "fp": 3,
+      "fn": 33,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "larger",
+      "tp": 14,
+      "fp": 0,
+      "fn": 51,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "larger25",
+      "tp": 15,
+      "fp": 0,
+      "fn": 50,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "pretrained_ensemble",
+      "tp": 13,
+      "fp": 0,
+      "fn": 52,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "raw",
+      "tp": 13,
+      "fp": 0,
+      "fn": 52,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "raw1280",
+      "tp": 11,
+      "fp": 0,
+      "fn": 54,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "raw1280_25",
+      "tp": 13,
+      "fp": 0,
+      "fn": 52,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "raw_tuned",
+      "tp": 9,
+      "fp": 0,
+      "fn": 56,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20201113",
+      "method": "shared_head",
+      "tp": 17,
+      "fp": 0,
+      "fn": 48,
+      "gt": 65,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "equal_head",
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "flip_ensemble",
+      "tp": 6,
+      "fp": 0,
+      "fn": 30,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "head",
+      "tp": 4,
+      "fp": 0,
+      "fn": 32,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "head25",
+      "tp": 21,
+      "fp": 41,
+      "fn": 15,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "larger",
+      "tp": 5,
+      "fp": 0,
+      "fn": 31,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "larger25",
+      "tp": 7,
+      "fp": 0,
+      "fn": 29,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "pretrained_ensemble",
+      "tp": 6,
+      "fp": 0,
+      "fn": 30,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "raw",
+      "tp": 6,
+      "fp": 0,
+      "fn": 30,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "raw1280",
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "raw1280_25",
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "raw_tuned",
+      "tp": 0,
+      "fp": 0,
+      "fn": 36,
+      "gt": 36,
+      "frames": 36
+    },
+    {
+      "group": "M:20210226",
+      "method": "shared_head",
+      "tp": 6,
+      "fp": 0,
+      "fn": 30,
+      "gt": 36,
+      "frames": 36
+    }
+  ],
+  "matched_fp_single_source": [
+    {
+      "group": "all",
+      "method": "raw",
+      "cap": 0,
+      "tp": 24,
+      "fp": 0,
+      "threshold": 0.15301622450351715
+    },
+    {
+      "group": "all",
+      "method": "head",
+      "cap": 0,
+      "tp": 21,
+      "fp": 0,
+      "threshold": 0.6593756079673767
+    },
+    {
+      "group": "all",
+      "method": "larger",
+      "cap": 0,
+      "tp": 26,
+      "fp": 0,
+      "threshold": 0.1659805327653885
+    },
+    {
+      "group": "all",
+      "method": "raw1280",
+      "cap": 0,
+      "tp": 13,
+      "fp": 0,
+      "threshold": 0.3384145200252533
+    },
+    {
+      "group": "M:20201113",
+      "method": "raw",
+      "cap": 0,
+      "tp": 15,
+      "fp": 0,
+      "threshold": 0.2014387995004654
+    },
+    {
+      "group": "M:20201113",
+      "method": "head",
+      "cap": 0,
+      "tp": 25,
+      "fp": 0,
+      "threshold": 0.4084499180316925
+    },
+    {
+      "group": "M:20201113",
+      "method": "larger",
+      "cap": 0,
+      "tp": 18,
+      "fp": 0,
+      "threshold": 0.1004161611199379
+    },
+    {
+      "group": "M:20201113",
+      "method": "raw1280",
+      "cap": 0,
+      "tp": 14,
+      "fp": 0,
+      "threshold": 0.24284447729587555
+    },
+    {
+      "group": "M:20210226",
+      "method": "raw",
+      "cap": 0,
+      "tp": 10,
+      "fp": 0,
+      "threshold": 0.1342134177684784
+    },
+    {
+      "group": "M:20210226",
+      "method": "head",
+      "cap": 0,
+      "tp": 4,
+      "fp": 0,
+      "threshold": 0.6629764437675476
+    },
+    {
+      "group": "M:20210226",
+      "method": "larger",
+      "cap": 0,
+      "tp": 10,
+      "fp": 0,
+      "threshold": 0.1659805327653885
+    },
+    {
+      "group": "M:20210226",
+      "method": "raw1280",
+      "cap": 0,
+      "tp": 0,
+      "fp": 0,
+      "threshold": 1.01
+    }
+  ],
+  "gain_groups": [
+    "M:20201113"
+  ],
+  "frames": 72,
+  "groups": 2,
+  "domain": "M",
+  "policy": {
+    "method": "larger",
+    "thresholds": {
+      "raw": [
+        0.6695524454116821
+      ],
+      "head": [
+        0.6568748950958252
+      ],
+      "larger": [
+        0.3605068624019623
+      ],
+      "raw1280": [
+        0.6885526180267334
+      ],
+      "shared_head": [
+        0.25,
+        0.8
+      ],
+      "pretrained_ensemble": [
+        0.3,
+        0.4
+      ],
+      "flip_ensemble": [
+        0.25,
+        1.01
+      ],
+      "equal_head": [
+        0.8,
+        0.8
+      ]
+    },
+    "tune_counts": {
+      "raw": [
+        22,
+        9
+      ],
+      "head": [
+        20,
+        4
+      ],
+      "larger": [
+        39,
+        18
+      ],
+      "raw1280": [
+        25,
+        8
+      ],
+      "shared_head": [
+        34,
+        23
+      ],
+      "pretrained_ensemble": [
+        38,
+        22
+      ],
+      "flip_ensemble": [
+        32,
+        23
+      ],
+      "equal_head": [
+        12,
+        5
+      ]
+    }
+  },
+  "audit": {
+    "domain": "M",
+    "source": "https://zenodo.org/api/records/5732905",
+    "checksum": "md5:de7d0cb72f906de5bfe42137c335445d",
+    "groups": {
+      "M:20201112": {
+        "eligible": 300,
+        "selected": 36,
+        "completed": 0,
+        "ambiguous": 0,
+        "gt": 0
+      },
+      "M:20201113": {
+        "eligible": 307,
+        "selected": 36,
+        "completed": 36,
+        "ambiguous": 0,
+        "gt": 65
+      },
+      "M:20210226": {
+        "eligible": 107,
+        "selected": 36,
+        "completed": 36,
+        "ambiguous": 0,
+        "gt": 36
+      }
+    },
+    "errors": [
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      },
+      {
+        "group": "M:20201112",
+        "stage": "image",
+        "error": "image label dimensions"
+      }
+    ],
+    "inventory": {
+      "20201106": 129,
+      "20201112": 300,
+      "20201113": 307,
+      "20201120": 45,
+      "20201224": 672,
+      "20210115": 172,
+      "20210226": 107,
+      "20210305": 59,
+      "20210313": 239
+    },
+    "name_errors": {},
+    "range_bytes": 149553181
+  },
+  "times": {
+    "all_inference": 69.60883580700002
+  },
+  "seconds": 231.25594235299997,
+  "scope": "training and tuning group disjoint; previously examined source groups, potentially overlapping previous evaluation frames; fixed policy; no independent dataset claim"
+}
