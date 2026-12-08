@@ -1,0 +1,308 @@
+{
+  "schema": "shared-head-cross-source-effect-audit-v1",
+  "source_commit": "8a7aa3aa7861d0a326b5fe63e57cb8172b230622",
+  "scope": "Descriptive comparisons on already observed data. The four original paper criteria are applied to aggregate counts solely as a secondary comparison, not the original OSDaR23 experimental gate. Previously evaluated subsets may overlap full Metro sequence and seven-group sample: never sum across blocks. Do not select thresholds after observing these outcomes.",
+  "original_criteria": {
+    "delta_recall_min": 0.1,
+    "relative_fn_reduction_min": 0.15,
+    "relative_fp_increase_max": 0.2,
+    "delta_f1_min": -0.03
+  },
+  "blocks": [
+    {
+      "name": "initial_73_frames",
+      "baseline": {
+        "tp": 46,
+        "fp": 10,
+        "fn": 63,
+        "gt": 109,
+        "frames": 73,
+        "precision": 0.8214285714285714,
+        "recall": 0.42201834862385323,
+        "f1": 0.5575757575757576
+      },
+      "candidate": {
+        "domain": "all",
+        "budget": 0.01,
+        "method": "shared_head",
+        "threshold": [
+          0.25,
+          0.8
+        ],
+        "tp": 50,
+        "fp": 10,
+        "fn": 59,
+        "gt": 109,
+        "base_tp": 46,
+        "base_fp": 10,
+        "cap": 10,
+        "matched_tp": 63,
+        "matched_fp": 9,
+        "frames": 73,
+        "precision": 0.8333333333333334,
+        "recall": 0.45871559633027525,
+        "f1": 0.591715976331361
+      },
+      "effect": {
+        "delta_tp": 4,
+        "delta_fp": 0,
+        "delta_recall": 0.03669724770642202,
+        "fn_reduction": 0.06349206349206349,
+        "fp_relative_increase": 0,
+        "delta_f1": 0.03414021875560336
+      },
+      "checks": {
+        "recall": false,
+        "fn": false,
+        "fp": true,
+        "f1": true
+      },
+      "all_four": false
+    },
+    {
+      "name": "frozen_external_results",
+      "baseline": {
+        "method": "raw",
+        "tp": 9,
+        "fp": 7,
+        "fn": 61,
+        "gt": 70,
+        "frames": 29,
+        "precision": 0.5625,
+        "recall": 0.12857142857142856,
+        "f1": 0.20930232558139536
+      },
+      "candidate": {
+        "method": "shared_head",
+        "tp": 15,
+        "fp": 7,
+        "fn": 55,
+        "gt": 70,
+        "frames": 29,
+        "precision": 0.6818181818181818,
+        "recall": 0.21428571428571427,
+        "f1": 0.32608695652173914
+      },
+      "effect": {
+        "delta_tp": 6,
+        "delta_fp": 0,
+        "delta_recall": 0.08571428571428572,
+        "fn_reduction": 0.09836065573770492,
+        "fp_relative_increase": 0,
+        "delta_f1": 0.11678463094034378
+      },
+      "checks": {
+        "recall": false,
+        "fn": false,
+        "fp": true,
+        "f1": true
+      },
+      "all_four": false
+    },
+    {
+      "name": "frozen_full_date_results",
+      "baseline": {
+        "method": "raw",
+        "tp": 41,
+        "fp": 5,
+        "fn": 626,
+        "gt": 667,
+        "frames": 239,
+        "precision": 0.8913043478260869,
+        "recall": 0.06146926536731634,
+        "f1": 0.1150070126227209
+      },
+      "candidate": {
+        "method": "shared_head",
+        "tp": 129,
+        "fp": 10,
+        "fn": 538,
+        "gt": 667,
+        "frames": 239,
+        "precision": 0.9280575539568345,
+        "recall": 0.1934032983508246,
+        "f1": 0.3200992555831266
+      },
+      "effect": {
+        "delta_tp": 88,
+        "delta_fp": 5,
+        "delta_recall": 0.13193403298350825,
+        "fn_reduction": 0.14057507987220447,
+        "fp_relative_increase": 1,
+        "delta_f1": 0.20509224296040568
+      },
+      "checks": {
+        "recall": true,
+        "fn": false,
+        "fp": false,
+        "f1": true
+      },
+      "all_four": false
+    },
+    {
+      "name": "frozen_uav_results",
+      "baseline": {
+        "method": "raw",
+        "tp": 13,
+        "fp": 0,
+        "fn": 17,
+        "gt": 30,
+        "frames": 310,
+        "precision": 1,
+        "recall": 0.43333333333333335,
+        "f1": 0.6046511627906976
+      },
+      "candidate": {
+        "method": "shared_head",
+        "tp": 13,
+        "fp": 0,
+        "fn": 17,
+        "gt": 30,
+        "frames": 310,
+        "precision": 1,
+        "recall": 0.43333333333333335,
+        "f1": 0.6046511627906976
+      },
+      "effect": {
+        "delta_tp": 0,
+        "delta_fp": 0,
+        "delta_recall": 0,
+        "fn_reduction": 0,
+        "fp_relative_increase": null,
+        "delta_f1": 0
+      },
+      "checks": {
+        "recall": false,
+        "fn": false,
+        "fp": true,
+        "f1": true
+      },
+      "all_four": false
+    },
+    {
+      "name": "remaining_seven_groups",
+      "baseline": {
+        "tp": 153,
+        "fp": 80,
+        "fn": 103,
+        "gt": 256,
+        "frames": 252,
+        "precision": 0.6566523605150214,
+        "recall": 0.59765625,
+        "f1": 0.6257668711656442
+      },
+      "candidate": {
+        "tp": 157,
+        "fp": 84,
+        "fn": 99,
+        "gt": 256,
+        "frames": 252,
+        "precision": 0.6514522821576764,
+        "recall": 0.61328125,
+        "f1": 0.6317907444668008
+      },
+      "effect": {
+        "delta_tp": 4,
+        "delta_fp": 4,
+        "delta_recall": 0.015625,
+        "fn_reduction": 0.038834951456310676,
+        "fp_relative_increase": 0.05,
+        "delta_f1": 0.006023873301156613
+      },
+      "checks": {
+        "recall": false,
+        "fn": false,
+        "fp": true,
+        "f1": true
+      },
+      "all_four": false
+    }
+  ],
+  "remaining_groups": [
+    {
+      "group": "F:7.11",
+      "frames": 36,
+      "gt": 29,
+      "baseline_tp": 27,
+      "baseline_fp": 16,
+      "candidate_tp": 27,
+      "candidate_fp": 16,
+      "delta_tp": 0,
+      "delta_fp": 0,
+      "recall_defined": true
+    },
+    {
+      "group": "F:7.28",
+      "frames": 36,
+      "gt": 0,
+      "baseline_tp": 0,
+      "baseline_fp": 29,
+      "candidate_tp": 0,
+      "candidate_fp": 31,
+      "delta_tp": 0,
+      "delta_fp": 2,
+      "recall_defined": false
+    },
+    {
+      "group": "F:7.31",
+      "frames": 36,
+      "gt": 0,
+      "baseline_tp": 0,
+      "baseline_fp": 17,
+      "candidate_tp": 0,
+      "candidate_fp": 19,
+      "delta_tp": 0,
+      "delta_fp": 2,
+      "recall_defined": false
+    },
+    {
+      "group": "F:8.6",
+      "frames": 36,
+      "gt": 47,
+      "baseline_tp": 34,
+      "baseline_fp": 12,
+      "candidate_tp": 34,
+      "candidate_fp": 12,
+      "delta_tp": 0,
+      "delta_fp": 0,
+      "recall_defined": true
+    },
+    {
+      "group": "M:20201112",
+      "frames": 36,
+      "gt": 79,
+      "baseline_tp": 73,
+      "baseline_fp": 6,
+      "candidate_tp": 73,
+      "candidate_fp": 6,
+      "delta_tp": 0,
+      "delta_fp": 0,
+      "recall_defined": true
+    },
+    {
+      "group": "M:20201113",
+      "frames": 36,
+      "gt": 65,
+      "baseline_tp": 13,
+      "baseline_fp": 0,
+      "candidate_tp": 17,
+      "candidate_fp": 0,
+      "delta_tp": 4,
+      "delta_fp": 0,
+      "recall_defined": true
+    },
+    {
+      "group": "M:20210226",
+      "frames": 36,
+      "gt": 36,
+      "baseline_tp": 6,
+      "baseline_fp": 0,
+      "candidate_tp": 6,
+      "candidate_fp": 0,
+      "delta_tp": 0,
+      "delta_fp": 0,
+      "recall_defined": true
+    }
+  ],
+  "conclusion": "No block passes all four criteria; seven groups have one gain group without FP increase, two negative-label groups add false boxes; full Metro improves precision and recall but FP doubles and FN reduction <15%. General acceptance not established."
+}
