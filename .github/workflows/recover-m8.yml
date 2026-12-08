@@ -1,0 +1,27 @@
+name: One bounded M8 transport recovery
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/recover_m8.py','research/real_video/test_recover_m8.py','.github/workflows/recover-m8.yml']
+concurrency:
+  group: m8-transport-recovery-48098665956
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install pytest
+      - run: python -m pytest -q research/real_video/test_recover_m8.py
+      - run: python research/real_video/recover_m8.py
+        env:
+          GH_TOKEN: ${{ github.token }}
