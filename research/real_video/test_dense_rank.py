@@ -14,7 +14,7 @@ def test_identity_and_bound():
         for l,v in enumerate(f):assert q.residual(l,v).abs().max()<=GAMMA
 
 def test_mining_and_actual_assignment():
-    p=torch.zeros(84,4);p[:4,0]=torch.tensor([10,10,20,20]);p[:4,1]=torch.tensor([60,60,20,20]);p[:4,2]=torch.tensor([5,5,20,20]);p[:4,3]=torch.tensor([80,80,10,10]);p[4]=torch.tensor([.1,.9,.4,.8])
+    p=torch.zeros(84,4);p[:4,0]=torch.tensor([10,10,20,20]);p[:4,1]=torch.tensor([60,60,20,20]);p[:4,2]=torch.tensor([15,15,20,20]);p[:4,3]=torch.tensor([80,80,10,10]);p[4]=torch.tensor([.1,.9,.4,.8])
     gt=np.array([[0,0,0,0,20,20,1,1,1.]])
     a=mining(p,gt,(0,0,1.,1.,128,128),'x')
     assert a['indices'][a['y']].tolist()==[0] and 2 not in a['indices']
