@@ -57,8 +57,8 @@ def evaluate_clip(det,records,ref,has_ids):
             seeds=np.asarray([v['seed'] for v in q]).reshape(-1,4)
             boxes=np.asarray([v['box'] for v in local]).reshape(-1,5)
             sg=iou(valid[:,2:6],seeds)>=.5;cg=iou(valid[:,2:6],boxes[:,:4])>=.5
-            diag['bracketed_misses_queried']+=sum(int(k) in gaps and v for k,v in zip(valid[:,1],sg.any(1)))
-            diag['bracketed_misses_crop_covered']+=sum(int(k) in gaps and v for k,v in zip(valid[:,1],cg.any(1)))
+            diag['bracketed_misses_queried']+=sum(int(int(k) in gaps and v) for k,v in zip(valid[:,1],sg.any(1)))
+            diag['bracketed_misses_crop_covered']+=sum(int(int(k) in gaps and v) for k,v in zip(valid[:,1],cg.any(1)))
         # Low-floor union matching is an oracle upper bound (not output).
         boxes=np.asarray([v['box'] for v in local]).reshape(-1,5)
         low,_=metric(gt,raw,meta,False)

@@ -40,3 +40,11 @@ def test_conjunction_not_confidence_boost():
     q=dict(left=.9,right=.85,geometry=.7)
     a=evidence(q,np.array([0,0,10,10,.6]),1.)
     assert np.isclose(a['product'],.3213) and a['product']<=a['minimum']<=a['mean']
+
+def test_mot_diagnostic_json_scalars():
+    import json
+    from collections import Counter
+    ids=np.array([1,2],dtype=np.int64)
+    flags=np.array([True,False])
+    c=Counter();c['count']+=sum(int(int(k) in {1} and v) for k,v in zip(ids,flags))
+    assert json.loads(json.dumps(c))=={'count':1}
