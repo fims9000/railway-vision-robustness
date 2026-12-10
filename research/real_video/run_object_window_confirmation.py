@@ -5,7 +5,7 @@ from collections import Counter
 import cv2,numpy as np,torch
 from ultralytics import YOLO
 from run_object_window_recheck import Detector,matched,coverage
-from object_window_recheck import projections,pool,RADIUS,GRID as OLD_GRID
+from object_window_recheck import projections,pool,RADIUS,GRID as OLD_GRID,output as legacy_output
 from run_temporal_fuzzy import metric,mot_record_generator
 from temporal_features_fuzzy import GRID as RAW_GRID,SIZE
 from run_remaining_groups import LARGE_SHA
@@ -16,6 +16,9 @@ from object_window_confirmation import BASES,OLD,METHODS,MEAN_SCHEDULE,recheck,o
 def score_clip(det,records,ref,old=None):
     rows=[];timing=Counter();diag=Counter();ident=[]
     tabs={'raw':blank(),**{f'{m}:{b}':blank() for m in METHODS for b in BASES}}
+    # Audit the exact-prefix evaluator against the original merge on the very
+    # same detections, separately from cross-run detector/flow reproducibility.
+    legacy={m:{str(b):[Counter() for _ in OLD_GRID] for b in BASES} for m in OLD} if old is not None else None
     for k,im,gt,i in records:
         z=time.monotonic();p,meta=det.infer(im,SIZE);timing['full']+=time.monotonic()-z
         rows.append((k,im,gt,p,meta));ident.append(i)
@@ -46,6 +49,17 @@ def score_clip(det,records,ref,old=None):
                 p=output(raw,v,b,m,0)
                 assert np.array_equal(p[:len(original)],original)
                 add_prefix(tabs[f'{m}:{b}'],original,p[len(original):],measure)
+        if legacy is not None:
+            for m in OLD:
+                v=local['mean' if m in MEAN_SCHEDULE else 'product']
+                for b in BASES:
+                    p=output(raw,v,b,m,0)
+                    n=int((raw[:,4]>=b).sum())
+                    for j,t0 in enumerate(OLD_GRID):
+                        direct=legacy_output(raw,v,b,m,t0)
+                        prefix=np.vstack((p[:n],p[n:][p[n:,4]>=t0]))
+                        assert np.array_equal(direct,prefix),('same-input merge/prefix mismatch',ref['clip'],key,m,b,t0)
+                        legacy[m][str(b)][j].update(measure(direct))
         timing['exact_metrics']+=time.monotonic()-z
         if (t+1)%12==0:print('CONFIRM_FRAME',ref['clip'],t+1,len(rows),flush=True)
     for t,q in zip(RAW_GRID,ref['curves']['raw']):
@@ -53,12 +67,19 @@ def score_clip(det,records,ref,old=None):
     if old is not None:
         assert old['identity']==ident and old['raw_replay_exact']
         assert old['identity_sha']==digest(ident)
+        discrepancies=[]
         for m in OLD:
             for b in BASES:
-                for t,q in zip(OLD_GRID,old['curves'][m][str(b)]):
-                    assert at(tabs[f'{m}:{b}'],t)==q,('window replay',m,b,t)
-        for k in ('product_queries','mean_queries','product_returned','mean_returned','same_query_ids','physical_crop_calls'):
-            assert diag[k]==old['diagnostics'][k],('query replay',k)
+                for j,(t,q) in enumerate(zip(OLD_GRID,old['curves'][m][str(b)])):
+                    exact=at(tabs[f'{m}:{b}'],t)
+                    direct=dict(legacy[m][str(b)][j])
+                    assert exact==direct,('same-input metric/event mismatch',ref['clip'],m,b,t,exact,direct)
+                    if direct!=q:
+                        discrepancies.append(dict(method=m,base=b,threshold=t,previous=q,current=direct))
+        query_keys=('product_queries','mean_queries','product_returned','mean_returned','same_query_ids','physical_crop_calls','seed_count','supported','valid_pool')
+        query_changes={k:dict(previous=old['diagnostics'][k],current=diag[k]) for k in query_keys if diag[k]!=old['diagnostics'][k]}
+        print('CONFIRM_REPLAY_AUDIT',json.dumps(dict(clip=ref['clip'],same_input_prefix_exact=True,previous_curve_differences=len(discrepancies),examples=discrepancies[:8],query_changes=query_changes,opencv=cv2.__version__,numpy=np.__version__,torch=str(torch.__version__))),flush=True)
+        assert not discrepancies and not query_changes,('cross-run window replay mismatch',ref['clip'],len(discrepancies),query_changes)
     return dict(clip=ref['clip'],frames=len(ident),identity=ident,identity_sha=digest(ident),
         tables=tabs,diagnostics=diag,timing=timing,raw_replay_exact=True,window_replay_exact=old is not None)
 
