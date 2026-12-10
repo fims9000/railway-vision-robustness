@@ -3,6 +3,8 @@ on:
   push:
     branches: ['research/selective-recovery-mot17-pilot']
     paths:
+      - 'research/real_video/tracklet_appearance_tnorm.py'
+      - 'research/real_video/test_tracklet_appearance_tnorm.py'
       - 'research/real_video/tracklet_appearance_v2.py'
       - 'research/real_video/test_tracklet_appearance_v2.py'
       - 'research/real_video/run_tracklet_appearance_v2.py'
