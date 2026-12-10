@@ -14,7 +14,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: temporal-refinement-${{ github.ref }}
+  group: temporal-refinement-ablation-${{ github.ref }}
   cancel-in-progress: false
 env:
   OMP_NUM_THREADS: '2'
