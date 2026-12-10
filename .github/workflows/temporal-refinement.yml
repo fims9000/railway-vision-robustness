@@ -1,0 +1,237 @@
+name: FP-first learned temporal detection head
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths:
+      - 'research/real_video/temporal_refinement*.py'
+      - 'research/real_video/run_temporal_refinement.py'
+      - 'research/real_video/test_temporal_refinement*.py'
+      - 'research/real_video/summarize_temporal_refinement.py'
+      - '.github/workflows/temporal-refinement.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: temporal-refinement-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python -m pytest -q research/real_video/test_temporal_refinement.py research/real_video/test_temporal_refinement_native.py research/real_video/test_temporal_fuzzy.py research/real_video/test_scene_graph_tnorm.py
+  train:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_temporal_refinement.py fit --weights yolov8s.pt --root "$RUNNER_TEMP/data" --output trained
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-trained
+          path: trained
+          if-no-files-found: warn
+
+  tune:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {dataset: freight, group: '7.12', run: 48149325017, plan: temporal-plan, reference: 'temporal-tune-7.12'}
+          - {dataset: freight, group: '7.19', run: 48149325017, plan: temporal-plan, reference: 'temporal-tune-7.19'}
+          - {dataset: freight, group: '7.24', run: 48149325017, plan: temporal-plan, reference: 'temporal-tune-7.24'}
+          - {dataset: freight, group: '8.3', run: 48149325017, plan: temporal-plan, reference: 'temporal-tune-8.3'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-trained
+          path: trained
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.plan }}
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.reference }}
+          path: reference
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_temporal_refinement.py evaluate --dataset ${{ matrix.dataset }} --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --bundle trained/heads.pt --receipt trained/receipt.json --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-tune-${{ matrix.dataset }}-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+  calibration:
+    needs: tune
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-trained
+          path: trained
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: temporal-refinement-tune-*
+          path: runs
+      - run: python research/real_video/summarize_temporal_refinement.py --mode calibrate --runs runs --receipt trained/receipt.json --output policy.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-policy
+          path: policy.json
+          if-no-files-found: warn
+
+  challenge:
+    needs: calibration
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {dataset: freight, group: '7.11', run: 48149325017, plan: temporal-plan, reference: 'temporal-challenge-mrsi-7.11'}
+          - {dataset: freight, group: '7.28', run: 48149325017, plan: temporal-plan, reference: 'temporal-challenge-mrsi-7.28'}
+          - {dataset: freight, group: '7.31', run: 48149325017, plan: temporal-plan, reference: 'temporal-challenge-mrsi-7.31'}
+          - {dataset: freight, group: '8.6', run: 48149325017, plan: temporal-plan, reference: 'temporal-challenge-mrsi-8.6'}
+          - {dataset: metro, group: '20210115', run: 48179756529, plan: metro-window-plan, reference: 'metro-window-20210115'}
+          - {dataset: metro, group: '20210226', run: 48179756529, plan: metro-window-plan, reference: 'metro-window-20210226'}
+          - {dataset: metro, group: '20210305', run: 48179756529, plan: metro-window-plan, reference: 'metro-window-20210305'}
+          - {dataset: metro, group: '20210313', run: 48179756529, plan: metro-window-plan, reference: 'metro-window-20210313'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-trained
+          path: trained
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.plan }}
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.reference }}
+          path: reference
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_temporal_refinement.py evaluate --dataset ${{ matrix.dataset }} --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --bundle trained/heads.pt --receipt trained/receipt.json --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-challenge-${{ matrix.dataset }}-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+  mot:
+    needs: calibration
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        group: ['10','11','13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-trained
+          path: trained
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_temporal_refinement.py evaluate --dataset mot17 --group ${{ matrix.group }} --weights yolov8s.pt --bundle trained/heads.pt --receipt trained/receipt.json --output result.json --root "$RUNNER_TEMP/data"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-challenge-mot17-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+
+  summary:
+    needs: [calibration,challenge,mot]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-trained
+          path: trained
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: temporal-refinement-tune-*
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: temporal-refinement-challenge-*
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-policy
+          path: locked
+      - run: python research/real_video/summarize_temporal_refinement.py --mode summary --runs runs --receipt trained/receipt.json --policy locked/policy.json --output summary.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-summary
+          path: summary.json
+          if-no-files-found: warn
+
