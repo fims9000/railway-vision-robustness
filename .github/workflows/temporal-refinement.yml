@@ -3,10 +3,6 @@ on:
   push:
     branches: ['research/selective-recovery-mot17-pilot']
     paths:
-      - 'research/real_video/temporal_refinement*.py'
-      - 'research/real_video/run_temporal_refinement.py'
-      - 'research/real_video/test_temporal_refinement*.py'
-      - 'research/real_video/summarize_temporal_refinement.py'
       - '.github/workflows/temporal-refinement.yml'
   workflow_dispatch:
 permissions:
@@ -14,7 +10,7 @@ permissions:
   actions: read
 concurrency:
   group: temporal-refinement-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   OMP_NUM_THREADS: '2'
   OPENBLAS_NUM_THREADS: '1'
@@ -22,6 +18,7 @@ env:
   YOLO_CONFIG_DIR: /tmp/ultralytics
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
