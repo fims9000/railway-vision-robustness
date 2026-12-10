@@ -13,6 +13,35 @@ CKAN='https://data.fid-move.de/api/3/action/package_show'
 PACKAGE='3e431e45-4889-41e2-a5f5-503ec48045ad'
 RESOURCE='1f8416ae-c715-4056-9860-951cca6bd5e1'
 SIZE=1583089206
+ARCHIVE_SHA='ebe97caef37e1746b006615e50cda04ef4c48556e092923fd66539fa3e4b2cf6'
+# Locked source-name inventory, observed before reading any image content.
+EXPECTED_GROUPS={
+    "imgs/rosbag2_11_11_00_crossing_55m/2025-09-09_XRAISE_rosbag2_2025_09_09-11_11_00_": 788,
+    "imgs/rosbag2_11_36_27_crossing_25m_hard_negatives/2025-09-09_XRAISE_rosbag2_2025_09_09-11_36_27_": 25,
+    "imgs/rosbag2_11_40_05_crossing_25m/2025-09-09_XRAISE_rosbag2_2025_09_09-11_40_05_": 860,
+    "imgs/rosbag2_12_05_11_walking_towards1/2025-09-09_XRAISE_rosbag2_2025_09_09-12_05_11_": 126,
+    "imgs/rosbag2_12_07_55_walking_towards2/2025-09-09_XRAISE_rosbag2_2025_09_09-12_07_55_": 126,
+    "imgs/rosbag2_12_11_45_walking_towards3/2025-09-09_XRAISE_rosbag2_2025_09_09-12_11_45_": 116,
+    "imgs/rosbag2_12_19_52_sitting/2025-09-09_XRAISE_rosbag2_2025_09_09-12_19_52_": 97,
+    "imgs/rosbag2_12_34_54_sitting_standing1/2025-09-09_XRAISE_rosbag2_2025_09_09-12_34_54_": 97,
+    "imgs/rosbag2_12_40_25_sitting_standing2/2025-09-09_XRAISE_rosbag2_2025_09_09-12_40_25_": 99,
+    "imgs/rosbag2_12_46_19_standing/2025-09-09_XRAISE_rosbag2_2025_09_09-12_46_19_": 121,
+    "imgs/rosbag2_14_21_48_stroller_walking_towards/2025-09-09_XRAISE_rosbag2_2025_09_09-14_21_48_": 65,
+    "imgs/rosbag2_14_24_10_stroller_walking_away/2025-09-09_XRAISE_rosbag2_2025_09_09-14_24_10_": 53,
+    "imgs/rosbag2_14_27_59_stroller_crossing_far/2025-09-09_XRAISE_rosbag2_2025_09_09-14_27_59_": 53,
+    "imgs/rosbag2_14_30_26_stroller_crossing_close/2025-09-09_XRAISE_rosbag2_2025_09_09-14_30_26_": 178,
+    "imgs/rosbag2_14_42_17_lying_adversarial_attack1/2025-09-09_XRAISE_rosbag2_2025_09_09-14_42_17_": 28,
+    "imgs/rosbag2_14_43_24_lying1/2025-09-09_XRAISE_rosbag2_2025_09_09-14_43_24_": 55,
+    "imgs/rosbag2_14_44_43_lying2/2025-09-09_XRAISE_rosbag2_2025_09_09-14_44_43_": 53,
+    "imgs/rosbag2_14_46_03_lying3/2025-09-09_XRAISE_rosbag2_2025_09_09-14_46_03_": 47,
+    "imgs/rosbag2_14_47_29_crouching/2025-09-09_XRAISE_rosbag2_2025_09_09-14_47_29_": 52,
+    "imgs/rosbag2_14_48_48_lying_adversarial_attack2/2025-09-09_XRAISE_rosbag2_2025_09_09-14_48_48_": 58,
+    "imgs/rosbag2_15_03_00_fuzzy1/2025-09-09_XRAISE_rosbag2_2025_09_09-15_03_00_": 105,
+    "imgs/rosbag2_15_10_51_fuzzy2/2025-09-09_XRAISE_rosbag2_2025_09_09-15_10_51_": 115,
+    "imgs/rosbag2_15_25_00_fuzzy3/2025-09-09_XRAISE_rosbag2_2025_09_09-15_25_00_": 98,
+    "imgs/rosbag2_15_28_11_fuzzy4/2025-09-09_XRAISE_rosbag2_2025_09_09-15_28_11_": 86
+}
+CALIBRATION_PREFIX='imgs/rosbag2_11_05_40_calib/'
 CALIB=re.compile(r'calib|checker|chess|schach',re.I)
 FRAME=re.compile(r'^(.*?)([0-9]+)$')
 WINDOW=12
@@ -45,7 +74,7 @@ def acquire(dst):
                     n+=len(chunk);assert n<=SIZE;h.update(chunk);f.write(chunk)
                     if n>=next_log:
                         print('RGB_DOWNLOAD',n,SIZE,flush=True);next_log+=128*1024*1024
-        assert n==SIZE
+        assert n==SIZE and h.hexdigest()==ARCHIVE_SHA
         tmp.replace(dst)
     finally:
         if tmp.exists():tmp.unlink()
@@ -57,10 +86,10 @@ def inventory(infos):
     assert len({i.filename for i in files})==len(files)
     assert all(not PurePosixPath(i.filename).is_absolute() and '..' not in PurePosixPath(i.filename).parts for i in files)
     imgs=[i for i in files if PurePosixPath(i.filename).suffix.lower() in ('.jpg','.jpeg','.png')]
-    calib=[i for i in imgs if CALIB.search(i.filename)]
+    calib=[i for i in imgs if i.filename.startswith(CALIBRATION_PREFIX)]
     groups=defaultdict(list);unparsed=[]
     for i in imgs:
-        if CALIB.search(i.filename):continue
+        if i.filename.startswith(CALIBRATION_PREFIX):continue
         p=PurePosixPath(i.filename);m=FRAME.fullmatch(p.stem)
         if not m:unparsed.append(i.filename);continue
         g=str(p.parent)+'/'+m[1]
@@ -89,9 +118,11 @@ def inventory(infos):
     return stats,eligible
 
 def choose(stats,eligible):
-    # The published count is 3679 including 179 calibration frames.
-    # A name-derived group is not sufficient if it might span the entire archive.
-    if stats['images']!=3679 or stats['calibration_path_candidates']!=179 or stats['unparsed'] or len(eligible)<2:
+    # First acquisition (run 48581508311) confirmed 178 images in the explicit
+    # calibration ROS bag and 3501 in 24 named scene bags. This differs by one
+    # from published prose. No pixels or model predictions were inspected.
+    actual={v['group']:v['frames'] for v in stats['groups']}
+    if stats['images']!=3679 or stats['calibration_path_candidates']!=178 or stats['unparsed'] or actual!=EXPECTED_GROUPS or len(eligible)<2:
         return []
     order=sorted(eligible,key=lambda g:digest([SALT,g]))
     pools={g:sorted(eligible[g][1],key=lambda v:digest([SALT,g,v[0][0]])) for g in order}
@@ -102,10 +133,35 @@ def choose(stats,eligible):
                 rr=pools[g].pop(0);out.append((g,eligible[g][0],rr))
     return out
 
+def sequence_documents(z,windows):
+    # Public acquisition metadata only. Record source timestamps/naming policy
+    # separately from filename regularity; no label files or model outputs.
+    out={};names=set(z.namelist())
+    for group,step,rr in windows:
+        parent=str(PurePosixPath(rr[0][1]).parent)+'/';docs=[]
+        for name in sorted(v for v in names if v.startswith(parent) and v.endswith('.txt') and '/' not in v[len(parent):]):
+            info=z.getinfo(name);assert info.file_size<=2*1024*1024
+            raw=z.read(name);lines=raw.decode('utf-8-sig','replace').splitlines()
+            row=dict(name=PurePosixPath(name).name,sha256=sha(raw),bytes=len(raw),lines=len(lines))
+            # Include only short, public timestamp/naming metadata excerpts.
+            if row['name'].startswith('config_') or row['name'].startswith('naming_policy_'):
+                row['preview']=[l[:240] for l in lines[:12]]
+            else:
+                row['preview']=[l[:240] for l in lines[:4]]
+                row['last']=[l[:240] for l in lines[-2:]]
+                row['selected_index_matches']={str(idx):[l[:240] for l in lines if f'{idx:08d}' in l][:3] for idx,_,_ in rr}
+            docs.append(row)
+        out[group]=docs
+    return out
+
 def prepare(archive,root,inventory_file,source):
     with zipfile.ZipFile(archive) as z:
         stats,eligible=inventory(z.infolist());report=dict(source=source,**stats,status='LAYOUT_REVIEW_REQUIRED')
         windows=choose(stats,eligible);report['selected_windows']=len(windows)
+        report['published_calibration_images']=179
+        report['actual_calibration_images']=stats['calibration_path_candidates']
+        report['calibration_count_discrepancy']=stats['calibration_path_candidates']-179
+        report['sequence_documents']=sequence_documents(z,windows)
         write(inventory_file,report)
         print('RAILGOERL25_INVENTORY',json.dumps(report),flush=True)
         if not windows:return
