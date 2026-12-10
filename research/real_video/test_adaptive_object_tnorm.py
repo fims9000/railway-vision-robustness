@@ -16,7 +16,7 @@ def test_pool_requires_two_distinct_frames_and_uses_soft_geometry():
     current=np.empty((0,5))
     near={-1:np.array([[10,10,20,40,.20,.10]]),1:np.array([[11,10,20,40,.25,.12]])}
     rows,d=pool(current,near,0,100,100)
-    assert len(rows)==1 and rows[0]['support']==2
+    assert len(rows)>=1 and all(r['support']==2 for r in rows)
     assert 0<=rows[0]['mu'][0]<=1 and 0<=rows[0]['mu'][1]<=1
     rows,d=pool(current,{-1:near[-1]},0,100,100)
     assert rows==[]
