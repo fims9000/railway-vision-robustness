@@ -58,7 +58,7 @@ def track_full_scored(images,raw):
         det=sv.Detections(xyxy=b,confidence=p[:,4],class_id=np.zeros(len(b),dtype=int)) if len(b) else sv.Detections.empty()
         out=tracker.update(det)
         if out.tracker_id is None or not len(out.tracker_id):continue
-        tb=np.asarray(out.xyxy,float);sim=iou(tb,b)
+        tb=np.asarray(out.xyxy,float);tb_xywh=np.c_[tb[:,:2],tb[:,2:]-tb[:,:2]];sim=iou(tb_xywh,p[:,:4])
         ri,ci=linear_sum_assignment(-sim) if sim.size else ([],[])
         for r,c in zip(ri,ci):
             if sim[r,c]<.30:continue
