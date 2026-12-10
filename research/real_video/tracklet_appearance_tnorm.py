@@ -139,7 +139,7 @@ def recheck_tracklets(image,rows,infer):
         mean_returned=len(local['mean']),physical_crop_calls=len(cache))
 
 def output(raw,local,base,method,threshold):
-    assert base in BASES and method in ('crop_only','mean','minimum','product','appearance')
+    assert base in BASES and method in ('crop_only','mean','minimum','product','appearance','appearance_pair','temporal_min','temporal_product')
     out=list(raw[raw[:,4]>=base].copy())
     for r in sorted(local['product'],key=lambda q:-q['scores'][method]):
         score=r['scores'][method]
