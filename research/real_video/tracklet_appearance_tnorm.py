@@ -141,7 +141,8 @@ def recheck_tracklets(image,rows,infer):
 def output(raw,local,base,method,threshold):
     assert base in BASES and method in ('crop_only','mean','minimum','product','appearance','appearance_pair','temporal_min','temporal_product')
     out=list(raw[raw[:,4]>=base].copy())
-    for r in sorted(local['product'],key=lambda q:-q['scores'][method]):
+    schedule_name='mean' if method=='mean' else 'product'
+    for r in sorted(local[schedule_name],key=lambda q:-q['scores'][method]):
         score=r['scores'][method]
         if score<threshold or len(out)>=CAP:continue
         if iou(r['box'][:4],np.asarray(out).reshape(-1,5)[:,:4]).max(initial=0)<NMS:
