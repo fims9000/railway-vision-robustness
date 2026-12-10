@@ -23,14 +23,14 @@ def test_tnorm_scores_are_bounded_and_lukasiewicz_is_correct():
     assert all(0<=v<=1 for v in s.values())
     vals=(.8,.8,1.,1.,.7,.6,.9)
     assert s['lukasiewicz']==max(0,sum(vals)-6)
-    assert s['minimum']<=s['product']+1e-12 or s['product']<=s['minimum']
+    assert s['product']<=s['minimum']+1e-12
 
 def test_multiscale_recheck_uses_real_crop_boxes_and_budget():
-    image=np.zeros((160,160,3),np.uint8);image[:]=(0,0,255)
-    image[50:90,60:80]=[0,255,0]
+    image=np.zeros((160,160,3),np.uint8);image[:]=(255,0,0)
+    image[50:90,60:80]=[0,0,255]
     q=query(1,[60,50,20,40],.8)
     def infer(crop,size):
-        mask=(crop[:,:,1]>200)&(crop[:,:,0]<50)&(crop[:,:,2]<50)
+        mask=(crop[:,:,2]>200)&(crop[:,:,0]<50)&(crop[:,:,1]<50)
         y,x=np.nonzero(mask)
         if not len(x):return np.empty((0,5))
         return np.array([[x.min(),y.min(),x.max()-x.min()+1,y.max()-y.min()+1,.8]])
