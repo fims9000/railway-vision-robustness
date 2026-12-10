@@ -47,6 +47,17 @@ def region_for(seed,w,h):
     if x1-x0<16 or y1-y0<16 or x0>x or y0>y or x1<x+bw-1e-6 or y1<y+bh-1e-6:return None
     return x0,y0,x1,y1
 
+def dedupe_track_observations(rows):
+    """Keep the strongest detector match when a tracker emits duplicate IDs."""
+    best={}
+    for r in rows:
+        key=(int(r['frame']),int(r['track']))
+        rank=(float(r.get('association_iou',0.)),float(r.get('score',0.)))
+        old=best.get(key)
+        if old is None or rank>(float(old.get('association_iou',0.)),float(old.get('score',0.))):
+            best[key]=r
+    return [best[k] for k in sorted(best)]
+
 def track_full_scored(images,raw):
     """Run the same frozen ByteTrack association and retain matched detector scores."""
     assert len(images)==len(raw)
@@ -65,9 +76,7 @@ def track_full_scored(images,raw):
             q=p[c];hist=appearance_histogram(images[t],q[:4])
             rows.append(dict(frame=t,track=int(out.tracker_id[r]),box=q[:4].copy(),
                 score=float(q[4]),hist=hist,association_iou=float(sim[r,c])))
-    keys=[(r['frame'],r['track']) for r in rows]
-    assert len(keys)==len(set(keys))
-    return rows
+    return dedupe_track_observations(rows)
 
 def gap_proposals(images,raw,tracks):
     """Build missing-frame queries from a single persistent track identity."""
