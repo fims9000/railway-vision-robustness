@@ -58,22 +58,22 @@ jobs:
       - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
       - uses: actions/download-artifact@v4
         with:
-          run-id: \${{ matrix.run }}
-          github-token: \${{ github.token }}
-          name: \${{ matrix.plan }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.plan }}
           path: locked
       - uses: actions/download-artifact@v4
         with:
-          run-id: \${{ matrix.run }}
-          github-token: \${{ github.token }}
-          name: \${{ matrix.reference }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.reference }}
           path: reference
       - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
-      - run: python research/real_video/run_tracklet_appearance_v2.py --dataset \${{ matrix.dataset }} --group \${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output tracklet-appearance.json --root "$RUNNER_TEMP/data"
+      - run: python research/real_video/run_tracklet_appearance_v2.py --dataset ${{ matrix.dataset }} --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output tracklet-appearance.json --root "$RUNNER_TEMP/data"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tracklet-appearance-tune-\${{ matrix.dataset }}-\${{ matrix.group }}
+          name: tracklet-appearance-tune-${{ matrix.dataset }}-${{ matrix.group }}
           path: tracklet-appearance.json
           if-no-files-found: warn
   calibration:
@@ -90,13 +90,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           run-id: 48149325017
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           pattern: temporal-tune-*
           path: refs
       - uses: actions/download-artifact@v4
         with:
           run-id: 48179756529
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           pattern: metro-window-20*
           path: refs
       - uses: actions/download-artifact@v4
@@ -138,22 +138,22 @@ jobs:
       - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
       - uses: actions/download-artifact@v4
         with:
-          run-id: \${{ matrix.run }}
-          github-token: \${{ github.token }}
-          name: \${{ matrix.plan }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.plan }}
           path: locked
       - uses: actions/download-artifact@v4
         with:
-          run-id: \${{ matrix.run }}
-          github-token: \${{ github.token }}
-          name: \${{ matrix.reference }}
+          run-id: ${{ matrix.run }}
+          github-token: ${{ github.token }}
+          name: ${{ matrix.reference }}
           path: reference
       - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
-      - run: python research/real_video/run_tracklet_appearance_v2.py --dataset \${{ matrix.dataset }} --group \${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output tracklet-appearance.json --root "$RUNNER_TEMP/data"
+      - run: python research/real_video/run_tracklet_appearance_v2.py --dataset ${{ matrix.dataset }} --group ${{ matrix.group }} --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --output tracklet-appearance.json --root "$RUNNER_TEMP/data"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: tracklet-appearance-challenge-\${{ matrix.dataset }}-\${{ matrix.group }}
+          name: tracklet-appearance-challenge-${{ matrix.dataset }}-${{ matrix.group }}
           path: tracklet-appearance.json
           if-no-files-found: warn
   summary:
@@ -170,25 +170,25 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           run-id: 48149325017
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           pattern: temporal-tune-*
           path: refs
       - uses: actions/download-artifact@v4
         with:
           run-id: 48179756529
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           pattern: metro-window-20*
           path: refs
       - uses: actions/download-artifact@v4
         with:
           run-id: 48149325017
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           pattern: temporal-challenge-*
           path: refs
       - uses: actions/download-artifact@v4
         with:
           run-id: 48179756529
-          github-token: \${{ github.token }}
+          github-token: ${{ github.token }}
           pattern: metro-window-20*
           path: refs
       - uses: actions/download-artifact@v4
