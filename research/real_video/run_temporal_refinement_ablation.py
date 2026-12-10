@@ -22,10 +22,11 @@ def score_clip(native,heads,records,name,has_ids,ref=None):
         rows.append(native.infer(im,key,identity,gt));last=key
     if rows:segments.append(rows)
     curves={m:[Counter() for _ in GRID] for m in ['bank',*[f'{h}_{v}' for h in HEADS for v in VARIANTS]]}
-    raw=[Counter() for _ in source.RAW_GRID];stats=defaultdict(lambda:defaultdict(lambda:defaultdict(list)))
+    raw=[Counter() for _ in source.RAW_GRID];diagnostics=Counter();stats=defaultdict(lambda:defaultdict(lambda:defaultdict(list)))
     for seg in segments:
         for t,row in enumerate(seg):
             gt,meta,raw0,bank=row['gt'],row['meta'],row['raw'],row['boxes']
+            diagnostics.update(frames=1,gt=len(gt),native_boxes=len(raw0),bank_boxes=len(bank))
             for j,th in enumerate(source.RAW_GRID):
                 q,_=source.metric(gt,raw0[raw0[:,4]>=th],meta,False);raw[j].update(q)
             bank_out=native_nms(bank)
@@ -63,7 +64,7 @@ def score_clip(native,heads,records,name,has_ids,ref=None):
                     serial[key][label][metric]=np.quantile(x,[0,.1,.5,.9,.99,1]).round(6).tolist() if len(x) else []
     return dict(clip=name,frames=len(ids),identity=ids,identity_sha=digest(ids),
         segments=[len(x) for x in segments],curves=dict(raw=raw,**curves),
-        score_stats=serial,raw_replay_exact=ref is not None)
+        diagnostics=dict(diagnostics),score_stats=serial,raw_replay_exact=ref is not None)
 
 def main():
     a=argparse.ArgumentParser();a.add_argument('--dataset',choices=('freight',),default='freight');a.add_argument('--group',required=True)
