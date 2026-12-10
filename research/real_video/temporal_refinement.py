@@ -218,7 +218,7 @@ def objective(out,p):
     reg=F.smooth_l1_loss(out['delta'][t['reg']],t['delta'][t['reg']],beta=.1) if bool(t['reg'].any()) else zero
     mask=p['assoc_mask']
     if bool(mask.any()):
-        a=F.binary_cross_entropy_with_logits(out['pair_logits'][mask],p['assoc_target'][mask,None].expand(-1,3))
+        a=F.binary_cross_entropy_with_logits(out['pair_logits'][mask],p['assoc_target'][mask][:,None].expand(-1,3))
     else:a=zero
     return cls+.25*q+2*reg+.2*a,dict(cls=float(cls.detach()),quality=float(q.detach()),reg=float(reg.detach()),association=float(a.detach()))
 
