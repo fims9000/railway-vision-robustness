@@ -32,3 +32,12 @@ def test_selector_and_score_are_distinguished():
     d,_=guided_frame(im,np.empty((0,5)),[target],[False],lambda a,size:p)
     assert d["standard640_any_floor"]==1
     assert d["standard640_chosen_operating"]==1
+
+
+def test_subfloor_geometry_is_not_confused_with_no_candidate():
+    im=np.zeros((100,100,3),np.uint8)
+    def infer(crop,size):return np.array([[20.,20.,20.,20.,.005]])
+    d,p=guided_frame(im,np.empty((0,5)),[[40,40,20,20]],[False],infer)
+    assert d["standard640_best_any_iou_sum"]==1.0
+    assert d["standard640_any_floor"]==0
+    assert d["standard640_geometry_only"]==1

@@ -24,7 +24,7 @@ def box_iou(target,boxes):
 
 def clip_crop_predictions(pred,width,height):
     p=np.asarray(pred,dtype=float).reshape(-1,5).copy()
-    keep=np.isfinite(p).all(1)&(p[:,2:4]>0).all(1)&(p[:,4]>=FLOOR)&(p[:,4]<=1)
+    keep=np.isfinite(p).all(1)&(p[:,2:4]>0).all(1)&(p[:,4]>=0)&(p[:,4]<=1)
     p=p[keep]
     if not len(p):return p
     end=np.clip(p[:,:2]+p[:,2:4],[0,0],[width,height])
@@ -43,6 +43,7 @@ def crop_region(box,w,h,factor,minimum,maximum):
 def best_local(target,region,p):
     x,y,X,Y=region
     p=clip_crop_predictions(p,X-x,Y-y)
+    p=p[p[:,4]>=FLOOR]
     if not len(p):return None
     p[:,:2]+=[x,y];sim=box_iou(target,p[:,:4])
     ids=np.flatnonzero(sim>=CROP_IOU)
