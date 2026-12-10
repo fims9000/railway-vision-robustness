@@ -14,7 +14,7 @@ permissions:
   actions: read
 concurrency:
   group: tracklet-appearance-v2-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   OMP_NUM_THREADS: '2'
   OPENBLAS_NUM_THREADS: '1'
