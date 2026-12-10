@@ -36,3 +36,16 @@ def test_gap_and_appearance_are_tnorm_operands():
     tracks[1]['frame']=2
     q=gap_proposals(ims[:3],raw,tracks)[1][0]
     assert q['product']<=q['min_score']<=1
+
+
+def test_duplicate_tracker_ids_keep_strongest_observation_per_frame():
+    from tracklet_appearance_tnorm import dedupe_track_observations
+    rows=[
+        dict(frame=2,track=7,score=.7,association_iou=.8,box=np.array([1,1,10,20])),
+        dict(frame=2,track=7,score=.9,association_iou=.6,box=np.array([2,1,10,20])),
+        dict(frame=2,track=8,score=.4,association_iou=.9,box=np.array([30,1,10,20])),
+        dict(frame=3,track=7,score=.5,association_iou=.7,box=np.array([3,1,10,20])),
+    ]
+    out=dedupe_track_observations(rows)
+    assert [(r['frame'],r['track']) for r in out]==[(2,7),(2,8),(3,7)]
+    assert out[0]['score']==.7 and out[0]['association_iou']==.8
