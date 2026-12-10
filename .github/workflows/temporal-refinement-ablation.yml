@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       max-parallel: 1
-      fail-fast: false
+      fail-fast: true
       matrix:
         include:
           - {group: '7.12'}
