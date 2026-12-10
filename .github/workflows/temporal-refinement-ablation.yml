@@ -1,0 +1,101 @@
+name: Temporal head component ablation
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths:
+      - 'research/real_video/temporal_refinement.py'
+      - 'research/real_video/temporal_refinement_ablation.py'
+      - 'research/real_video/run_temporal_refinement_ablation.py'
+      - 'research/real_video/summarize_temporal_refinement_ablation.py'
+      - 'research/real_video/test_temporal_refinement_ablation.py'
+      - '.github/workflows/temporal-refinement-ablation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: temporal-refinement-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python -m pytest -q research/real_video/test_temporal_refinement_ablation.py research/real_video/test_temporal_refinement.py research/real_video/test_temporal_refinement_native.py
+  ablate:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        include:
+          - {group: '7.12'}
+          - {group: '7.19'}
+          - {group: '7.24'}
+          - {group: '8.3'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48625252051
+          github-token: ${{ github.token }}
+          name: temporal-refinement-trained
+          path: trained
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-plan
+          path: locked
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+          name: temporal-tune-${{ matrix.group }}
+          path: reference
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_temporal_refinement_ablation.py --group '${{ matrix.group }}' --reference reference/result.json --plan locked/plan.json --weights yolov8s.pt --bundle trained/heads.pt --receipt trained/receipt.json --root "$RUNNER_TEMP/data" --output result.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-ablation-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+  summary:
+    needs: ablate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: temporal-refinement-ablation-*
+          path: runs
+      - run: python research/real_video/summarize_temporal_refinement_ablation.py --runs runs --output ablation-summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temporal-refinement-ablation-summary
+          path: ablation-summary.json
+          if-no-files-found: error
