@@ -22,7 +22,8 @@ def summarize_group(d):
         best_tp=max(fp_cap,key=lambda z:(z[1]['tp'],-z[1]['fp'],-z[0])) if fp_cap else None
         out['variants'][method]=dict(at04=curve[d['grid'].index(.4)],
             best_fp_at_tp_floor=None if best_fp is None else dict(threshold=d['grid'][best_fp[0]],**best_fp[1]),
-            best_tp_at_fp_cap=None if best_tp is None else dict(threshold=d['grid'][best_tp[0]],**best_tp[1]))
+            best_tp_at_fp_cap=None if best_tp is None else dict(threshold=d['grid'][best_tp[0]],**best_tp[1]),
+            strict_pooled=bool(best_fp and best_tp and best_fp[1]['fp']<=raw['fp'] and best_fp[1]['tp']>=raw['tp']))
     return out
 
 def main():
@@ -37,24 +38,9 @@ def main():
     pseudo=dict(clips=allclips,grid=next(iter(rows.values()))['grid'],raw_grid=next(iter(rows.values()))['raw_grid'])
     result=dict(status='COMPLETE_DIAGNOSTIC',groups={g:summarize_group(d) for g,d in rows.items()},
         pooled=summarize_group(pseudo),scope='Previously inspected Freight tune groups only; component ablation, not a new selected model.')
-    stats={}
-    for d in rows.values():
-        for c in d['clips']:
-            for h,labels in c['score_stats'].items():
-                stats.setdefault(h,{})
-                for label,metrics0 in labels.items():
-                    stats[h].setdefault(label,{})
-                    for k,v in metrics0.items():
-                        if k=='counts':
-                            q=stats[h][label].setdefault(k,Counter());q.update(v)
-                        else:stats[h][label].setdefault(k,[]).append(v)
-    for h,labels in stats.items():
-        for label,metrics0 in labels.items():
-            for k,v in metrics0.items():
-                if k=='counts':metrics0[k]=dict(v)
-                else:
-                    x=np.asarray(v,float);metrics0[k]=np.quantile(x,[0,.1,.5,.9,.99,1]).round(6).tolist()
-    result['score_stats']=stats
+    # Keep per-clip score quantiles separate; pooling quantiles as if they were
+    # raw candidate scores would be statistically incorrect.
+    result['score_stats_by_group']={g:[c['score_stats'] for c in d['clips']] for g,d in rows.items()}
     atomic(a.output,result)
     base=result['pooled']['baseline']
     print('REFINEMENT_ABLATION',json.dumps({'baseline':[base['tp'],base['fp'],base['fn']],
