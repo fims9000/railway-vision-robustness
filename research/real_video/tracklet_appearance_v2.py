@@ -13,6 +13,8 @@ from tracklet_appearance_tnorm import track_full_scored,gap_proposals,appearance
 
 METHODS=("crop_only","appearance","geometry","support","mean","minimum","product",
          "lukasiewicz","appearance_crop","temporal_min","temporal_product")
+CANDIDATES=("minimum","product","lukasiewicz")
+CONTROLS=("crop_only","appearance","geometry","support","mean","appearance_crop","temporal_min","temporal_product")
 BASES=(.40,.50)
 GRID=(.001,.005,.01,.025,.05,.075,.1,.15,.2,.25,.3,.4,.5,.6,.65,.7,.8,.9,.95,1.01)
 MAX_QUERIES=2
