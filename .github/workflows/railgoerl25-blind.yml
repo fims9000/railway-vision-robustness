@@ -1,0 +1,68 @@
+name: RailGoerl25 blind sample and frozen predictions
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/prepare_railgoerl25.py','research/real_video/railgoerl25_review.html','research/real_video/run_railgoerl25_fixed.py','research/real_video/test_railgoerl25.py','.github/workflows/railgoerl25-blind.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pillow pytest==8.4.2
+      - run: python -m pytest -q research/real_video/test_railgoerl25.py
+      - run: python research/real_video/prepare_railgoerl25.py --archive "$RUNNER_TEMP/rgb.zip" --output blind --inventory inventory.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: railgoerl25-inventory
+          path: inventory.json
+          if-no-files-found: warn
+      - id: sample
+        run: |
+          if [ -f blind/manifest.json ]; then echo "ready=true" >> "$GITHUB_OUTPUT"; else echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.sample.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: railgoerl25-blind-review
+          path: blind
+          retention-days: 7
+          compression-level: 0
+    outputs:
+      ready: ${{ steps.sample.outputs.ready }}
+  capture:
+    needs: acquire
+    if: needs.acquire.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0 numpy==2.3.5 opencv-python==5.1.0.95 scipy==1.17.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: railgoerl25-blind-review
+          path: blind
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_railgoerl25_fixed.py capture --root blind --weights yolov8s.pt --output predictions.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: railgoerl25-predictions-unlabeled
+          path: predictions.json
+          if-no-files-found: warn

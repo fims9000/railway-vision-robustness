@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RailGoerl25 | Независимая разметка</title>
+<style>body{margin:0;font:15px system-ui,sans-serif;background:#f3f5f7;color:#18222c}header,section{padding:12px 20px}header{background:#fff;border-bottom:1px solid #cdd5de}h1{font-size:20px;margin:0 0 6px}button,input,select{font:inherit;padding:7px 10px;margin:3px;border:1px solid #aeb8c3;border-radius:4px;background:white}button{cursor:pointer}button:disabled{opacity:.5}#stage{overflow:auto;max-height:70vh;background:#222;padding:8px}canvas{display:block;touch-action:none;cursor:crosshair;margin:auto;background:#111;max-width:none}#counter{font-weight:bold}#warning{color:#9e3f00}#boxlist{max-height:16vh;overflow:auto}#bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #ccd3da}small{color:#495765}</style>
+<script src="manifest.js"></script>
+<header><h1>RailGoerl25 — слепая разметка</h1><div>Размечайте всех видимых людей рамками по видимой части тела. Не угадывайте полностью закрытых людей; сомнительные области отметьте как «игнор». Метки нейросети не показываются.</div><small>Проверяйте также кадры без людей. Сохраните JSON, даже если работа не закончена.</small></header>
+<section><label>Разметчик <input id="reviewer" placeholder="Имя или идентификатор"></label> <label>Масштаб <select id="zoom"><option value="fit">По ширине</option><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select></label> <label>Тип <select id="kind"><option value="person">Человек</option><option value="ignore">Игнор</option></select></label><span id="counter"></span><div id="warning"></div></section>
+<div id="stage"><canvas id="canvas"></canvas></div>
+<section id="boxlist"></section><section id="bar"><button id="prev">← Предыдущий</button><button id="next">Следующий →</button><button id="undo">Удалить последнюю рамку</button><button id="mark">Кадр проверен →</button><button id="save">Скачать JSON</button><label>Загрузить сохранённое <input id="load" type="file" accept=".json"></label></section>
+<script>
+'use strict';
+const m=window.MANIFEST;
+if(!m||!m.frames.length)throw Error('Missing manifest');
+const $=id=>document.getElementById(id), c=$('canvas'),ctx=c.getContext('2d');
+const rows=m.frames, labels=rows.map(r=>({id:r.id,sha256:r.sha256,reviewed:false,boxes:[]}));
+let i=0,im=null,start=null,current=null,loadToken=0;
+function warn(s){$('warning').textContent=s||'';}
+function size(){if(!im)return; const z=$('zoom').value;const w=z==='fit'?Math.min(im.width,Math.max(300,$('stage').clientWidth-20)):im.width*Number(z);c.style.width=w+'px';c.style.height=(w*im.height/im.width)+'px';}
+function draw(){if(!im)return;ctx.drawImage(im,0,0,c.width,c.height);ctx.lineWidth=Math.max(2,c.width/600);
+function rect(b){ctx.strokeStyle=b.kind==='ignore'?'#ffbf35':'#25ed84';ctx.strokeRect(b.x,b.y,b.w,b.h);}
+labels[i].boxes.forEach(rect);if(current)rect(current);}
+function status(){const n=labels.filter(v=>v.reviewed).length;$('counter').textContent='Кадр '+(i+1)+' / '+rows.length+' · проверено '+n+' · сцена '+(rows[i].clip+1)+(labels[i].reviewed?' · ✓':'');$('boxlist').replaceChildren();labels[i].boxes.forEach((b,j)=>{const a=document.createElement('button');a.textContent=(j+1)+' '+b.kind+' ('+b.w+'×'+b.h+') ×';a.onclick=()=>{labels[i].boxes.splice(j,1);labels[i].reviewed=false;draw();status();};$('boxlist').append(a);});$('prev').disabled=i===0;$('next').disabled=i===rows.length-1;$('mark').disabled=!im;}
+function show(k){i=Math.max(0,Math.min(rows.length-1,k));start=current=null;im=null;warn('Загрузка кадра…');status();const token=++loadToken;const a=new Image();a.onload=()=>{if(token!==loadToken)return;if(a.naturalWidth!==rows[i].width||a.naturalHeight!==rows[i].height){warn('Размер изображения не совпадает с манифестом');return;}im=a;c.width=a.naturalWidth;c.height=a.naturalHeight;size();draw();warn('');status();};a.onerror=()=>{if(token===loadToken)warn('Не удалось открыть '+rows[i].image);};a.src=rows[i].image;}
+function coord(e){const r=c.getBoundingClientRect();return [Math.max(0,Math.min(c.width,Math.round((e.clientX-r.left)*c.width/r.width))),Math.max(0,Math.min(c.height,Math.round((e.clientY-r.top)*c.height/r.height)))];}
+function box(a,b){return {kind:$('kind').value,x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),w:Math.abs(a[0]-b[0]),h:Math.abs(a[1]-b[1])};}
+c.onpointerdown=e=>{if(!im||e.button!==0)return;start=coord(e);current=null;c.setPointerCapture(e.pointerId);};c.onpointermove=e=>{if(start){current=box(start,coord(e));draw();}};c.onpointerup=e=>{if(!start)return;const b=box(start,coord(e));start=current=null;if(b.w>1&&b.h>1){labels[i].boxes.push(b);labels[i].reviewed=false;}draw();status();};c.onpointercancel=()=>{start=current=null;draw();};
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);$('undo').onclick=()=>{if(labels[i].boxes.length){labels[i].boxes.pop();labels[i].reviewed=false;draw();status();}};$('mark').onclick=()=>{if(!im)return;labels[i].reviewed=true;show(i+1);};$('zoom').onchange=size;window.onresize=size;
+$('save').onclick=()=>{const obj={schema:1,manifest_sha:m.manifest_sha,reviewer:$('reviewer').value.trim(),frames:labels};const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='railgoerl25_labels.json';a.click();URL.revokeObjectURL(url);};
+$('load').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(obj.schema!==1||obj.manifest_sha!==m.manifest_sha||obj.frames.length!==rows.length)throw Error('Другой набор кадров');const out=obj.frames.map((v,k)=>{if(v.id!==rows[k].id||v.sha256!==rows[k].sha256||typeof v.reviewed!=='boolean'||!Array.isArray(v.boxes))throw Error('Неверные идентификаторы');for(const b of v.boxes){if(!['person','ignore'].includes(b.kind)||![b.x,b.y,b.w,b.h].every(Number.isInteger)||b.x<0||b.y<0||b.w<=0||b.h<=0||b.x+b.w>rows[k].width||b.y+b.h>rows[k].height)throw Error('Неверная рамка');}return v;});out.forEach((v,k)=>labels[k]=v);$('reviewer').value=obj.reviewer||'';show(Math.max(0,labels.findIndex(v=>!v.reviewed)));}catch(e){warn(e.message);}};
+show(0);
+</script></html>
