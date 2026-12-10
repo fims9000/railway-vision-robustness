@@ -205,7 +205,7 @@ class RefinementHead(nn.Module):
         quality=self.quality(u).squeeze(-1)
         score=z[:n]+8*torch.tanh(self.cls(u).squeeze(-1))+.5*quality
         delta=.25*torch.tanh(self.reg(u))
-        return dict(logit=score,quality=quality,delta=delta,pair_logits=logits,weights=w)
+        return dict(logit=score,base_logit=z[:n],cls_raw=self.cls(u).squeeze(-1),cls_delta=8*torch.tanh(self.cls(u).squeeze(-1)),quality=quality,delta=delta,pair_logits=logits,weights=w)
 
 def objective(out,p):
     t=p['target'];y=t['label'];use=y>=0
