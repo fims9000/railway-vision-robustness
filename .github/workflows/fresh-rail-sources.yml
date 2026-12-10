@@ -1,0 +1,24 @@
+name: New railway source availability and annotation audit
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths: ['research/real_video/audit_fresh_rail_sources.py','research/real_video/test_fresh_rail_sources.py','.github/workflows/fresh-rail-sources.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 pytest==8.4.2
+      - run: python -m pytest -q research/real_video/test_fresh_rail_sources.py
+      - run: python research/real_video/audit_fresh_rail_sources.py --output fresh_rail_sources.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fresh-rail-source-audit
+          path: fresh_rail_sources.json
