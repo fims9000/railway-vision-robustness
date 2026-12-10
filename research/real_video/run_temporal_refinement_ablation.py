@@ -66,7 +66,7 @@ def score_clip(native,heads,records,name,has_ids,ref=None):
         score_stats=serial,raw_replay_exact=ref is not None)
 
 def main():
-    a=argparse.ArgumentParser();a.add_argument('--group',required=True)
+    a=argparse.ArgumentParser();a.add_argument('--dataset',choices=('freight',),default='freight');a.add_argument('--group',required=True)
     for k in ('reference','plan','weights','bundle','receipt','root','output'):a.add_argument('--'+k,type=Path,required=True)
     x=a.parse_args();torch.set_num_threads(2);cv2.setNumThreads(2);assert sha(x.weights)==LARGE_SHA
     model=YOLO(str(x.weights)).model.float().eval();native=Native(model)
