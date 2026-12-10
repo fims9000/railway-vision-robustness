@@ -3,7 +3,8 @@ import argparse,json
 from pathlib import Path
 from collections import Counter
 import numpy as np
-from temporal_refinement_ablation import HEADS,VARIANTS
+HEADS=('spatial_42','spatial_43','attention_42','attention_43','product_42','product_43')
+VARIANTS=('cls_only','quality_only','quality_probability','both_no_reg','cls_only_reg','reg_only','both_reg','cls2_reg')
 from support_shards import atomic,digest
 
 def metrics(clips,method,grid,idx=None):
