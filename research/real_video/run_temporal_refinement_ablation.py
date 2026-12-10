@@ -5,7 +5,7 @@ from pathlib import Path
 import cv2,numpy as np,torch
 from ultralytics import YOLO
 import run_scene_graph_tnorm as source
-from temporal_refinement import context_plan,pack
+from temporal_refinement import context_plan,pack,nms as native_nms
 from temporal_refinement_native import Native
 from temporal_refinement_ablation import HEADS,VARIANTS,ablation_boxes,score_values
 from run_temporal_refinement import read_heads
@@ -28,7 +28,7 @@ def score_clip(native,heads,records,name,has_ids,ref=None):
             gt,meta,raw0,bank=row['gt'],row['meta'],row['raw'],row['boxes']
             for j,th in enumerate(source.RAW_GRID):
                 q,_=source.metric(gt,raw0[raw0[:,4]>=th],meta,False);raw[j].update(q)
-            bank_out=source.nms(bank)
+            bank_out=native_nms(bank)
             for j,th in enumerate(GRID):
                 q,_=source.metric(gt,bank_out[bank_out[:,4]>=th],meta,False);curves['bank'][j].update(q)
             for key,head in heads.items():
