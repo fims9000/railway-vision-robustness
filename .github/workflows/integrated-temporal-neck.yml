@@ -1,0 +1,150 @@
+name: Joint temporal backbone-feature Neck and Detect training V3
+on:
+  push:
+    branches: ['research/selective-recovery-mot17-pilot']
+    paths:
+      - 'research/real_video/integrated_temporal_neck.py'
+      - 'research/real_video/run_integrated_temporal_neck.py'
+      - 'research/real_video/test_integrated_temporal_neck.py'
+      - 'research/real_video/summarize_integrated_temporal_neck.py'
+      - '.github/workflows/integrated-temporal-neck.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: integrated-temporal-neck-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  YOLO_CONFIG_DIR: /tmp/ultralytics
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - run: python -m pytest -q research/real_video/test_integrated_temporal_neck.py research/real_video/test_temporal_refinement_v2.py research/real_video/test_detail_detector.py
+  train:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        seed: [42,43]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: quality-plan
+          path: prior
+          run-id: 48121357220
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: detail-plan
+          path: locked
+          run-id: 48132235323
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-v2-trained
+          path: previous
+          run-id: 48642531897
+          github-token: ${{ github.token }}
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_integrated_temporal_neck.py fit --seed ${{ matrix.seed }} --weights yolov8s.pt --root "$RUNNER_TEMP/data" --cache "$RUNNER_TEMP/v3-cache" --output trained --prior prior/plan.json --plan locked/plan.json --v2-receipt previous/receipt.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-fit-${{ matrix.seed }}
+          path: trained
+          if-no-files-found: warn
+
+  tune:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 1
+      fail-fast: true
+      matrix:
+        group: ['7.12','7.19','7.24','8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3-fit-*
+          path: models
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-plan
+          path: locked
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-tune-${{ matrix.group }}
+          path: reference
+          run-id: 48149325017
+          github-token: ${{ github.token }}
+      - run: python -c "from ultralytics import YOLO; YOLO('yolov8s.pt')"
+      - run: python research/real_video/run_integrated_temporal_neck.py evaluate --group '${{ matrix.group }}' --weights yolov8s.pt --models models --root "$RUNNER_TEMP/data" --output result.json --plan locked/plan.json --reference reference/result.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-tune-${{ matrix.group }}
+          path: result.json
+          if-no-files-found: warn
+
+  calibration:
+    needs: tune
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r research/selective_recovery/requirements.txt trackers==2.7.1 ultralytics==8.3.200 requests==2.32.5 scikit-image==0.25.2 huggingface_hub==0.36.0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3-fit-*
+          path: models
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v3-tune-*
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          name: temporal-refinement-v2-trained
+          path: previous
+          run-id: 48642531897
+          github-token: ${{ github.token }}
+      - run: python research/real_video/summarize_integrated_temporal_neck.py --runs runs --models models --v2-receipt previous/receipt.json --output policy.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-policy
+          path: policy.json
+          if-no-files-found: warn
